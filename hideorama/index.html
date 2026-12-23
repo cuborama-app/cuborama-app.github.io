@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hideorama – Das Wimmelbild-Spiel in 3D</title>
+<meta name="description" content="Hideorama – das Wimmelbild-Spiel in 3D. Support und Datenschutz.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--pink:#1f9d5a;--orange:#f5b62a;--ink:#2a1f3d;--soft:#6b6180;--bg:#f4fbf6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:#16794a}
+header{background:linear-gradient(160deg,#3fae6a,#2b7fbf);color:#fff;text-align:center;padding:28px 20px 56px;position:relative}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto 26px;gap:10px;flex-wrap:wrap}
+nav .links a{color:#fff;text-decoration:none;font-weight:700;margin-right:16px;font-size:15px}
+.langs{display:flex;gap:4px}
+.langs button{border:0;background:rgba(255,255,255,.25);color:#fff;font-weight:800;border-radius:10px;padding:6px 9px;cursor:pointer;font-size:13px}
+.langs button.on{background:#fff;color:var(--pink)}
+header img{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 30px rgba(120,20,60,.35)}
+h1{font-size:44px;margin:16px 0 4px;letter-spacing:.02em}
+header p.tag{font-size:20px;font-weight:700;margin:0 0 18px;opacity:.95}
+.soon{display:inline-block;background:#fff;color:var(--pink);font-weight:800;border-radius:999px;padding:10px 20px;box-shadow:0 6px 0 rgba(150,30,80,.25)}
+main{max-width:860px;margin:-30px auto 0;padding:0 18px 40px;position:relative}
+section{background:#fff;border-radius:24px;padding:26px 26px 20px;margin-bottom:20px;box-shadow:0 8px 28px rgba(120,40,90,.08)}
+h2{margin:0 0 10px;font-size:26px}
+h3{margin:20px 0 4px;font-size:17px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.feat div{background:var(--bg);border-radius:16px;padding:14px 16px}
+.feat b{display:block;font-size:16px;margin-bottom:2px}
+.feat span{color:var(--soft);font-size:15px}
+.mail{display:inline-block;background:linear-gradient(90deg,var(--pink),var(--orange));color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:12px 20px;margin:6px 0 10px}
+.small{color:var(--soft);font-size:14px}
+#privacy p,#privacy li{font-size:15.5px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 20px 40px}
+@media(max-width:520px){h1{font-size:36px}section{padding:20px 18px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="links"><a href="#support" data-t="navSupport">Support</a><a href="#privacy" data-t="navPrivacy">Datenschutz</a></div>
+    <div class="langs" id="langs"></div>
+  </nav>
+  <img src="icon.png" alt="Hideorama App-Icon">
+  <h1>Hideorama</h1>
+  <p class="tag" data-t="tag">Das Wimmelbild-Spiel in 3D</p>
+  <span class="soon" data-t="soon">Bald im Google Play Store und App Store</span>
+</header>
+<main>
+  <section id="about">
+    <h2 data-t="aboutH">Das Spiel</h2>
+    <p data-t="aboutP"></p>
+    <div class="feat">
+      <div><b data-t="f1b"></b><span data-t="f1s"></span></div>
+      <div><b data-t="f2b"></b><span data-t="f2s"></span></div>
+      <div><b data-t="f3b"></b><span data-t="f3s"></span></div>
+    </div>
+  </section>
+  <section id="support">
+    <h2 data-t="supH">Support</h2>
+    <p data-t="supP"></p>
+    <a class="mail" href="mailto:info@samber.ch?subject=Hideorama">info@samber.ch</a>
+    <h3 data-t="q1"></h3><p data-t="a1"></p>
+    <h3 data-t="q2"></h3><p data-t="a2"></p>
+    <h3 data-t="q3"></h3><p data-t="a3"></p>
+  </section>
+  <section id="privacy">
+    <h2 data-t="pH">Datenschutzerklärung</h2>
+    <p class="small" data-t="pDate"></p>
+    <div id="pBody"></div>
+  </section>
+</main>
+<footer>© 2026 samber swiss GmbH · Schweiz · <a href="mailto:info@samber.ch">info@samber.ch</a></footer>
+<script>
+const L={
+de:{navSupport:'Support',navPrivacy:'Datenschutz',tag:'Das Wimmelbild-Spiel in 3D',soon:'Bald im Google Play Store und App Store',
+aboutH:'Das Spiel',aboutP:'Jede Welt ist eine kleine, lebendige Insel. Dreh sie mit zwei Fingern, zoom hinein und finde die Dinge, die unten angezeigt werden. Oder versteck selbst Dinge und schick deinen Freunden einen Code.',
+f1b:'15 Welten',f1s:'Dorf, Strand, Winter, Burg, Unterwasser, Mondbasis, Dinos und viele mehr.',f2b:'Alles lebt',f2s:'Leute spazieren, Karussells drehen sich, Dinos stapfen, Meerjungfrauen schwimmen.',f3b:'Gratis starten',f3s:'Die ersten 3 Welten sind gratis. Weitere Welten kannst du einzeln freischalten.',
+supH:'Support',supP:'Fragen, Probleme oder Ideen? Schreib uns, wir antworten in der Regel innert 2 Werktagen.',
+q1:'Ich habe ein neues Handy. Wie bekomme ich meine Käufe zurück?',a1:'Öffne in Hideorama den Shop und tippe auf «Käufe wiederherstellen». Melde dich dafür mit dem gleichen Google- bzw. Apple-Konto an wie beim Kauf.',
+q2:'Ich habe Glühbirnen gekauft, sie sind aber nicht da.',a2:'Starte die App neu und schau im Shop nach. Hilft das nicht, schreib uns mit dem Datum des Kaufs. Gekaufte Welten kannst du mit «Käufe wiederherstellen» zurückholen.',
+q3:'Wie bekomme ich eine Rückerstattung?',a3:'Zahlungen laufen über Google Play bzw. den App Store. Eine Rückerstattung beantragst du direkt dort (Google Play: play.google.com → Bestellverlauf; Apple: reportaproblem.apple.com).',
+pH:'Datenschutzerklärung',pDate:'Stand: 23. Dezember 2026',
+p:`<h3>1. Wer ist verantwortlich?</h3><p>samber swiss GmbH, 5623 Boswil, Schweiz, E-Mail: <a href="mailto:info@samber.ch">info@samber.ch</a>. Diese Erklärung gilt für die App «Hideorama» auf Android und iOS sowie für diese Webseite.</p>
+<h3>2. Kurz gesagt</h3><p>Du brauchst kein Konto. Wir selbst sammeln keine Namen, E-Mail-Adressen oder Standorte. Dein Spielstand und deine Einstellungen werden nur auf deinem Gerät gespeichert. Für Werbung und Käufe nutzen wir die unten genannten Dienste.</p>
+<h3>3. Werbung (Google AdMob)</h3><p>In der Gratis-Version zeigen wir manchmal beim Start einer Welt eine kurze Werbung. Freiwillig kannst du auch ein Werbevideo anschauen und dafür Glühbirnen bekommen. Dafür nutzen wir Google AdMob (Google Ireland Ltd. / Google LLC). AdMob kann dabei die Werbe-ID deines Geräts, die IP-Adresse, Gerätedaten (z. B. Modell, Betriebssystem, Sprache) und Daten zur Nutzung der Werbung verarbeiten, um Werbung anzuzeigen, Betrug zu verhindern und Werbung zu messen. Personalisierte Werbung gibt es nur mit deiner Einwilligung. Im EWR, in der Schweiz und in Grossbritannien fragt dich die App beim Start danach. Auf iPhones fragt iOS zusätzlich um Erlaubnis für das Tracking. Mehr dazu: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+<h3>4. Käufe (Google Play, App Store, RevenueCat)</h3><p>Käufe bezahlst du über Google Play oder den App Store. Wir erhalten keine Zahlungsdaten wie Kartennummern. Um deine Käufe freizuschalten und wiederherzustellen, nutzen wir RevenueCat, Inc. (USA). RevenueCat verarbeitet dafür eine zufällige, anonyme Nutzer-ID, die gekauften Produkte, Kaufbelege des Stores sowie Gerätedaten (z. B. Betriebssystem, App-Version, Land). Mehr dazu: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</p>
+<h3>5. Spielstand auf dem Gerät</h3><p>Sterne, Bestzeiten, Glühbirnen, freigeschaltete Welten und Einstellungen speichert die App lokal auf deinem Gerät. Wenn du die App löschst, sind diese Daten weg (Käufe kannst du wiederherstellen).</p>
+<h3>6. Datenübermittlung ins Ausland</h3><p>Google und RevenueCat können Daten auch in den USA und anderen Ländern verarbeiten. Diese Anbieter stützen sich dafür auf anerkannte Garantien wie Standardvertragsklauseln bzw. das Data Privacy Framework.</p>
+<h3>7. Kinder</h3><p>Hideorama richtet sich nicht gezielt an Kinder unter 13 Jahren. Wir sammeln wissentlich keine personenbezogenen Daten von Kindern.</p>
+<h3>8. Deine Rechte</h3><p>Du kannst Auskunft, Berichtigung oder Löschung verlangen und eine Einwilligung jederzeit widerrufen. Die Werbe-ID kannst du in den Einstellungen deines Geräts zurücksetzen oder löschen. Schreib uns dafür an <a href="mailto:info@samber.ch">info@samber.ch</a>. Du kannst dich auch an eine Datenschutzbehörde wenden, in der Schweiz an den EDÖB.</p>
+<h3>9. Diese Webseite</h3><p>Die Webseite wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt. GitHub speichert dabei technisch nötige Daten wie deine IP-Adresse in Server-Logs. Wir setzen keine Cookies und keine Analyse-Tools ein.</p>
+<h3>10. Änderungen</h3><p>Wir passen diese Erklärung an, wenn sich die App ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>`},
+en:{navSupport:'Support',navPrivacy:'Privacy',tag:'The hidden object game in 3D',soon:'Coming soon to Google Play and the App Store',
+aboutH:'The game',aboutP:'Every world is a tiny living island. Spin it with two fingers, zoom in and find the things shown at the bottom. Or hide things yourself and send your friends a code.',
+f1b:'15 worlds',f1s:'Village, beach, winter, castle, underwater, moon base, dinos and many more.',f2b:'Everything is alive',f2s:'People stroll, carousels turn, dinos stomp, mermaids swim.',f3b:'Free to start',f3s:'The first 3 worlds are free. You can unlock more worlds one by one.',
+supH:'Support',supP:'Questions, problems or ideas? Write to us, we usually reply within 2 business days.',
+q1:'I have a new phone. How do I get my purchases back?',a1:'Open the shop in Hideorama and tap “Restore purchases”. Use the same Google or Apple account you bought with.',
+q2:'I bought light bulbs but they are not there.',a2:'Restart the app and check the shop. If that doesn’t help, write to us with the date of purchase. Bought worlds come back with “Restore purchases”.',
+q3:'How do I get a refund?',a3:'Payments are handled by Google Play or the App Store. Request a refund directly there (Google Play: play.google.com → Order history; Apple: reportaproblem.apple.com).',
+pH:'Privacy Policy',pDate:'Last updated: 23 December 2026',
+p:`<h3>1. Who is responsible?</h3><p>samber swiss GmbH, 5623 Boswil, Switzerland, email: <a href="mailto:info@samber.ch">info@samber.ch</a>. This policy covers the app “Hideorama” on Android and iOS and this website.</p>
+<h3>2. In short</h3><p>You don’t need an account. We ourselves don’t collect names, email addresses or locations. Your game progress and settings are stored only on your device. For ads and purchases we use the services listed below.</p>
+<h3>3. Advertising (Google AdMob)</h3><p>In the free version we sometimes show a short ad when a world starts. You can also choose to watch an ad video to get light bulbs. For this we use Google AdMob (Google Ireland Ltd. / Google LLC). AdMob may process your device’s advertising ID, IP address, device data (e.g. model, operating system, language) and ad interaction data to show ads, prevent fraud and measure ads. Personalized ads are only shown with your consent; in the EEA, Switzerland and the UK the app asks you at start. On iPhone, iOS also asks for tracking permission. More: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+<h3>4. Purchases (Google Play, App Store, RevenueCat)</h3><p>You pay through Google Play or the App Store; we never receive payment data such as card numbers. To unlock and restore purchases we use RevenueCat, Inc. (USA), which processes a random anonymous user ID, the purchased products, store receipts and device data (e.g. operating system, app version, country). More: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</p>
+<h3>5. Game data on your device</h3><p>Stars, best times, light bulbs, unlocked worlds and settings are stored locally on your device. If you delete the app, this data is gone (purchases can be restored).</p>
+<h3>6. Transfers abroad</h3><p>Google and RevenueCat may process data in the USA and other countries, relying on recognized safeguards such as Standard Contractual Clauses or the Data Privacy Framework.</p>
+<h3>7. Children</h3><p>Hideorama is not specifically directed at children under 13. We do not knowingly collect personal data from children.</p>
+<h3>8. Your rights</h3><p>You can request access, correction or deletion and withdraw consent at any time. You can reset or delete the advertising ID in your device settings. Write to <a href="mailto:info@samber.ch">info@samber.ch</a>. You may also contact a data protection authority (in Switzerland: the FDPIC).</p>
+<h3>9. This website</h3><p>This website is hosted on GitHub Pages (GitHub, Inc., USA), which stores technically necessary data such as your IP address in server logs. We use no cookies and no analytics.</p>
+<h3>10. Changes</h3><p>We update this policy when the app changes. The version published here applies.</p>`},
+fr:{navSupport:'Support',navPrivacy:'Confidentialité',tag:'Le jeu d’objets cachés en 3D',soon:'Bientôt sur Google Play et l’App Store',
+aboutH:'Le jeu',aboutP:'Chaque monde est une petite île pleine de vie. Fais-la tourner avec deux doigts, zoome et trouve les objets affichés en bas. Ou cache toi-même des objets et envoie un code à tes amis.',
+f1b:'15 mondes',f1s:'Village, plage, hiver, château, sous la mer, base lunaire, dinos et bien d’autres.',f2b:'Tout est vivant',f2s:'Les gens se promènent, les manèges tournent, les dinos marchent, les sirènes nagent.',f3b:'Gratuit pour commencer',f3s:'Les 3 premiers mondes sont gratuits. Tu peux débloquer les autres un par un.',
+supH:'Support',supP:'Des questions, un problème ou une idée ? Écris-nous, nous répondons en général sous 2 jours ouvrables.',
+q1:'J’ai un nouveau téléphone. Comment récupérer mes achats ?',a1:'Ouvre la boutique dans Hideorama et touche « Restaurer les achats ». Utilise le même compte Google ou Apple que lors de l’achat.',
+q2:'J’ai acheté des ampoules mais elles ne sont pas là.',a2:'Redémarre l’app et regarde dans la boutique. Si ça ne marche pas, écris-nous avec la date d’achat. Les mondes achetés reviennent avec « Restaurer les achats ».',
+q3:'Comment obtenir un remboursement ?',a3:'Les paiements passent par Google Play ou l’App Store. Demande le remboursement directement là-bas (Google Play : play.google.com → Historique des commandes ; Apple : reportaproblem.apple.com).',
+pH:'Politique de confidentialité',pDate:'Mise à jour : 23 décembre 2026',
+p:`<h3>1. Qui est responsable ?</h3><p>samber swiss GmbH, 5623 Boswil, Suisse, e-mail : <a href="mailto:info@samber.ch">info@samber.ch</a>. Cette politique s’applique à l’app « Hideorama » sur Android et iOS et à ce site.</p>
+<h3>2. En bref</h3><p>Tu n’as pas besoin de compte. Nous ne collectons nous-mêmes ni nom, ni adresse e-mail, ni position. Ta progression et tes réglages sont enregistrés uniquement sur ton appareil. Pour la publicité et les achats, nous utilisons les services ci-dessous.</p>
+<h3>3. Publicité (Google AdMob)</h3><p>Dans la version gratuite, nous affichons parfois une courte pub au début d’un monde. Tu peux aussi regarder une vidéo pub pour gagner des ampoules. Pour cela, nous utilisons Google AdMob (Google Ireland Ltd. / Google LLC). AdMob peut traiter l’identifiant publicitaire de ton appareil, ton adresse IP, des données de l’appareil (modèle, système, langue) et des données d’interaction avec les pubs, pour afficher des pubs, éviter la fraude et mesurer les pubs. Les pubs personnalisées ne sont affichées qu’avec ton consentement ; dans l’EEE, en Suisse et au Royaume-Uni, l’app te le demande au démarrage. Sur iPhone, iOS te demande aussi l’autorisation de suivi. Plus d’infos : <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+<h3>4. Achats (Google Play, App Store, RevenueCat)</h3><p>Tu paies via Google Play ou l’App Store ; nous ne recevons jamais de données de paiement comme les numéros de carte. Pour débloquer et restaurer tes achats, nous utilisons RevenueCat, Inc. (USA), qui traite un identifiant anonyme aléatoire, les produits achetés, les reçus du store et des données de l’appareil (système, version de l’app, pays). Plus d’infos : <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</p>
+<h3>5. Données de jeu sur ton appareil</h3><p>Étoiles, meilleurs temps, ampoules, mondes débloqués et réglages sont enregistrés localement sur ton appareil. Si tu supprimes l’app, ces données disparaissent (les achats peuvent être restaurés).</p>
+<h3>6. Transferts à l’étranger</h3><p>Google et RevenueCat peuvent traiter des données aux USA et dans d’autres pays, en s’appuyant sur des garanties reconnues comme les clauses contractuelles types ou le Data Privacy Framework.</p>
+<h3>7. Enfants</h3><p>Hideorama ne s’adresse pas spécifiquement aux enfants de moins de 13 ans. Nous ne collectons pas sciemment de données personnelles d’enfants.</p>
+<h3>8. Tes droits</h3><p>Tu peux demander l’accès, la rectification ou la suppression de tes données et retirer ton consentement à tout moment. Tu peux réinitialiser ou supprimer l’identifiant publicitaire dans les réglages de ton appareil. Écris-nous à <a href="mailto:info@samber.ch">info@samber.ch</a>. Tu peux aussi t’adresser à une autorité de protection des données (en Suisse : le PFPDT).</p>
+<h3>9. Ce site</h3><p>Ce site est hébergé sur GitHub Pages (GitHub, Inc., USA), qui enregistre des données techniques nécessaires comme ton adresse IP dans les journaux du serveur. Nous n’utilisons ni cookies ni outils d’analyse.</p>
+<h3>10. Modifications</h3><p>Nous mettons cette politique à jour quand l’app change. La version publiée ici fait foi.</p>`},
+it:{navSupport:'Supporto',navPrivacy:'Privacy',tag:'Il gioco di oggetti nascosti in 3D',soon:'Presto su Google Play e App Store',
+aboutH:'Il gioco',aboutP:'Ogni mondo è una piccola isola viva. Girala con due dita, fai zoom e trova gli oggetti mostrati in basso. Oppure nascondi tu degli oggetti e manda un codice agli amici.',
+f1b:'15 mondi',f1s:'Paese, spiaggia, inverno, castello, sott’acqua, base lunare, dinosauri e molto altro.',f2b:'Tutto è vivo',f2s:'La gente passeggia, le giostre girano, i dinosauri camminano, le sirene nuotano.',f3b:'Gratis per iniziare',f3s:'I primi 3 mondi sono gratis. Gli altri si sbloccano uno alla volta.',
+supH:'Supporto',supP:'Domande, problemi o idee? Scrivici, di solito rispondiamo entro 2 giorni lavorativi.',
+q1:'Ho un nuovo telefono. Come recupero i miei acquisti?',a1:'Apri il negozio in Hideorama e tocca «Ripristina acquisti». Usa lo stesso account Google o Apple dell’acquisto.',
+q2:'Ho comprato delle lampadine ma non ci sono.',a2:'Riavvia l’app e guarda nel negozio. Se non funziona, scrivici con la data dell’acquisto. I mondi comprati tornano con «Ripristina acquisti».',
+q3:'Come ottengo un rimborso?',a3:'I pagamenti passano da Google Play o dall’App Store. Richiedi il rimborso direttamente lì (Google Play: play.google.com → Cronologia ordini; Apple: reportaproblem.apple.com).',
+pH:'Informativa sulla privacy',pDate:'Aggiornata al 23 dicembre 2026',
+p:`<h3>1. Chi è responsabile?</h3><p>samber swiss GmbH, 5623 Boswil, Svizzera, e-mail: <a href="mailto:info@samber.ch">info@samber.ch</a>. Questa informativa vale per l’app «Hideorama» su Android e iOS e per questo sito.</p>
+<h3>2. In breve</h3><p>Non serve un account. Noi non raccogliamo nomi, indirizzi e-mail o posizioni. I tuoi progressi e le impostazioni sono salvati solo sul tuo dispositivo. Per pubblicità e acquisti usiamo i servizi indicati sotto.</p>
+<h3>3. Pubblicità (Google AdMob)</h3><p>Nella versione gratuita a volte mostriamo una breve pubblicità all’inizio di un mondo. Puoi anche guardare un video pubblicitario per ricevere lampadine. Per questo usiamo Google AdMob (Google Ireland Ltd. / Google LLC). AdMob può trattare l’ID pubblicitario del dispositivo, l’indirizzo IP, dati del dispositivo (modello, sistema operativo, lingua) e dati di interazione con gli annunci, per mostrare annunci, prevenire frodi e misurarli. Gli annunci personalizzati sono mostrati solo con il tuo consenso; nel SEE, in Svizzera e nel Regno Unito l’app te lo chiede all’avvio. Su iPhone, iOS chiede anche il permesso di tracciamento. Info: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+<h3>4. Acquisti (Google Play, App Store, RevenueCat)</h3><p>Paghi tramite Google Play o l’App Store; non riceviamo mai dati di pagamento come numeri di carta. Per sbloccare e ripristinare gli acquisti usiamo RevenueCat, Inc. (USA), che tratta un ID utente anonimo casuale, i prodotti acquistati, le ricevute dello store e dati del dispositivo (sistema operativo, versione dell’app, paese). Info: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</p>
+<h3>5. Dati di gioco sul dispositivo</h3><p>Stelle, tempi migliori, lampadine, mondi sbloccati e impostazioni sono salvati localmente sul tuo dispositivo. Se elimini l’app, questi dati vanno persi (gli acquisti si possono ripristinare).</p>
+<h3>6. Trasferimenti all’estero</h3><p>Google e RevenueCat possono trattare dati negli USA e in altri paesi, sulla base di garanzie riconosciute come le clausole contrattuali standard o il Data Privacy Framework.</p>
+<h3>7. Bambini</h3><p>Hideorama non è rivolta specificamente a bambini sotto i 13 anni. Non raccogliamo consapevolmente dati personali di bambini.</p>
+<h3>8. I tuoi diritti</h3><p>Puoi chiedere accesso, rettifica o cancellazione e revocare il consenso in qualsiasi momento. Puoi reimpostare o eliminare l’ID pubblicitario nelle impostazioni del dispositivo. Scrivici a <a href="mailto:info@samber.ch">info@samber.ch</a>. Puoi anche rivolgerti a un’autorità per la protezione dei dati (in Svizzera: l’IFPDT).</p>
+<h3>9. Questo sito</h3><p>Il sito è ospitato su GitHub Pages (GitHub, Inc., USA), che salva dati tecnici necessari come il tuo indirizzo IP nei log del server. Non usiamo cookie né strumenti di analisi.</p>
+<h3>10. Modifiche</h3><p>Aggiorniamo questa informativa quando l’app cambia. Vale la versione pubblicata qui.</p>`},
+es:{navSupport:'Soporte',navPrivacy:'Privacidad',tag:'El juego de objetos ocultos en 3D',soon:'Pronto en Google Play y App Store',
+aboutH:'El juego',aboutP:'Cada mundo es una pequeña isla llena de vida. Gírala con dos dedos, haz zoom y encuentra los objetos que aparecen abajo. O esconde tú objetos y envía un código a tus amigos.',
+f1b:'15 mundos',f1s:'Pueblo, playa, invierno, castillo, bajo el mar, base lunar, dinos y muchos más.',f2b:'Todo está vivo',f2s:'La gente pasea, los carruseles giran, los dinos caminan, las sirenas nadan.',f3b:'Gratis para empezar',f3s:'Los 3 primeros mundos son gratis. Puedes desbloquear los demás uno a uno.',
+supH:'Soporte',supP:'¿Preguntas, problemas o ideas? Escríbenos, normalmente respondemos en 2 días hábiles.',
+q1:'Tengo un móvil nuevo. ¿Cómo recupero mis compras?',a1:'Abre la tienda en Hideorama y toca «Restaurar compras». Usa la misma cuenta de Google o Apple con la que compraste.',
+q2:'Compré bombillas pero no aparecen.',a2:'Reinicia la app y mira en la tienda. Si no funciona, escríbenos con la fecha de compra. Los mundos comprados vuelven con «Restaurar compras».',
+q3:'¿Cómo pido un reembolso?',a3:'Los pagos se gestionan en Google Play o en la App Store. Pide el reembolso directamente allí (Google Play: play.google.com → Historial de pedidos; Apple: reportaproblem.apple.com).',
+pH:'Política de privacidad',pDate:'Actualizada: 23 de diciembre de 2026',
+p:`<h3>1. ¿Quién es responsable?</h3><p>samber swiss GmbH, 5623 Boswil, Suiza, correo: <a href="mailto:info@samber.ch">info@samber.ch</a>. Esta política se aplica a la app «Hideorama» en Android e iOS y a este sitio web.</p>
+<h3>2. En resumen</h3><p>No necesitas cuenta. Nosotros no recopilamos nombres, correos ni ubicación. Tu progreso y ajustes se guardan solo en tu dispositivo. Para anuncios y compras usamos los servicios indicados abajo.</p>
+<h3>3. Publicidad (Google AdMob)</h3><p>En la versión gratuita a veces mostramos un anuncio corto al empezar un mundo. También puedes ver un vídeo publicitario para conseguir bombillas. Para ello usamos Google AdMob (Google Ireland Ltd. / Google LLC). AdMob puede tratar el ID de publicidad de tu dispositivo, la dirección IP, datos del dispositivo (modelo, sistema operativo, idioma) y datos de interacción con anuncios para mostrarlos, evitar fraudes y medirlos. Los anuncios personalizados solo se muestran con tu consentimiento; en el EEE, Suiza y el Reino Unido la app te lo pregunta al iniciar. En iPhone, iOS también pide permiso de seguimiento. Más: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</p>
+<h3>4. Compras (Google Play, App Store, RevenueCat)</h3><p>Pagas a través de Google Play o la App Store; nunca recibimos datos de pago como números de tarjeta. Para desbloquear y restaurar compras usamos RevenueCat, Inc. (EE. UU.), que trata un ID de usuario anónimo aleatorio, los productos comprados, los recibos de la tienda y datos del dispositivo (sistema operativo, versión de la app, país). Más: <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">revenuecat.com/privacy</a>.</p>
+<h3>5. Datos de juego en tu dispositivo</h3><p>Estrellas, mejores tiempos, bombillas, mundos desbloqueados y ajustes se guardan localmente en tu dispositivo. Si borras la app, estos datos se pierden (las compras se pueden restaurar).</p>
+<h3>6. Transferencias al extranjero</h3><p>Google y RevenueCat pueden tratar datos en EE. UU. y otros países, apoyándose en garantías reconocidas como las cláusulas contractuales tipo o el Data Privacy Framework.</p>
+<h3>7. Menores</h3><p>Hideorama no está dirigida específicamente a menores de 13 años. No recopilamos a sabiendas datos personales de menores.</p>
+<h3>8. Tus derechos</h3><p>Puedes pedir acceso, rectificación o supresión y retirar tu consentimiento en cualquier momento. Puedes restablecer o eliminar el ID de publicidad en los ajustes del dispositivo. Escríbenos a <a href="mailto:info@samber.ch">info@samber.ch</a>. También puedes acudir a una autoridad de protección de datos (en Suiza: el FDPIC).</p>
+<h3>9. Este sitio web</h3><p>Este sitio está alojado en GitHub Pages (GitHub, Inc., EE. UU.), que guarda datos técnicos necesarios como tu IP en los registros del servidor. No usamos cookies ni herramientas de análisis.</p>
+<h3>10. Cambios</h3><p>Actualizamos esta política cuando cambia la app. Se aplica la versión publicada aquí.</p>`}};
+const NAMES={de:'DE',en:'EN',fr:'FR',it:'IT',es:'ES'};
+function pick(){try{const q=new URLSearchParams(location.search).get('lang');if(q&&L[q])return q}catch(e){}const n=(navigator.language||'de').slice(0,2).toLowerCase();return L[n]?n:'en'}
+function set(l){document.documentElement.lang=l;const T=L[l];document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(T[k]!=null)e.textContent=T[k]});document.getElementById('pBody').innerHTML=T.p;
+ document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));document.title='Hideorama – '+T.tag}
+const box=document.getElementById('langs');Object.keys(L).forEach(l=>{const b=document.createElement('button');b.textContent=NAMES[l];b.dataset.l=l;b.onclick=()=>{set(l);try{history.replaceState(null,'','?lang='+l+location.hash)}catch(e){}};box.appendChild(b)});
+set(pick());
+</script>
+</body>
+</html>
