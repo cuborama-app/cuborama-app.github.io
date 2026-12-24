@@ -77,6 +77,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 .pbtn svg{stroke:#1a140c}
 .sbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:1px solid var(--line);border-radius:25px;margin-top:10px;background:transparent;font-weight:600;font-size:15px}
 .hdl{font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:var(--gold,#e2c27c);text-align:center;margin:6px 0 2px}.hint{font-size:12px;color:var(--mut);margin-top:6px}.err{color:#ff8a8a;font-size:13px;min-height:18px;margin-top:8px}.atw{position:relative}.atw b{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:500}.atw .f{padding-left:30px}#bMe{display:none;font-weight:600;font-size:17px;font-family:Inter,sans-serif}
+.pad{display:block;width:100%;border-radius:6px;background:#f6ecd8;box-shadow:inset 0 0 40px rgba(140,100,50,.12);touch-action:none;cursor:crosshair}.padbar{display:flex;gap:8px;align-items:center;margin-top:8px}.padbar span:first-child{flex:1;font-size:12px;color:var(--mut)}
 #lnk{font-size:12px;color:var(--mut);word-break:break-all;max-height:3.6em;overflow:hidden;margin-top:10px}
 /* Erlebnis-Ebenen */
 #xp{position:fixed;inset:0;z-index:2}
@@ -147,7 +148,10 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 <!-- Brief schreiben -->
 <div class="sheet" id="sheet"><div class="sh"><div class="grab"></div><h3 id="shT"></h3>
  <div id="meWrap"><label id="lMe"></label><input class="f" id="iMe" maxlength="24"></div><div id="toWrap"><label id="lTo"></label><input class="f" id="iTo" maxlength="24"></div>
- <label id="lMsg"></label><textarea id="iMsg" maxlength="600"></textarea>
+ <label id="lMsg"></label><div class="chips" id="inkMode" style="margin-bottom:10px"></div><textarea id="iMsg" maxlength="600"></textarea>
+ <div id="inkWrap" style="display:none"><canvas id="inkPad" class="pad"></canvas><div class="padbar"><span id="inkH"></span><button class="chip" id="bUndo"><span id="tUndo"></span></button><button class="chip" id="bClr"><span id="tClr"></span></button></div></div>
+ <div class="chips" style="margin-top:10px"><button class="chip" id="bSig"><span id="tSig"></span></button></div>
+ <div id="sigWrap" style="display:none;margin-top:8px"><canvas id="sigPad" class="pad"></canvas><div class="padbar"><span id="sigH"></span><button class="chip" id="bSClr"><span id="tSClr"></span></button></div></div>
  <label id="lBote"></label><div class="motes" id="motes"></div>
  <label id="lWhen"></label><div class="chips" id="when"></div><input type="datetime-local" class="f" id="iAt" style="display:none;margin-top:8px">
  <button class="pbtn" id="bSend"><svg class="i"><use href="#i-seal"/></svg><span id="tSend"></span></button>
@@ -168,7 +172,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 <div id="wait" class="gl"><div id="wT"></div><div id="wC"></div><div id="wS"></div><div class="bar"><i id="wP"></i></div><button class="sbtn" id="bSkip"><svg class="i" style="width:16px;height:16px"><use href="#i-fwd"/></svg><span id="tSkip"></span></button></div>
 <div id="env"><div class="to" id="envTo"></div></div>
 <div id="seal"><svg id="sL" viewBox="0 0 120 120"><defs><radialGradient id="wx" cx="40%" cy="35%"><stop offset="0" stop-color="#d8414b"/><stop offset="1" stop-color="#7a0f1a"/></radialGradient><clipPath id="cl"><path d="M0 0H62L54 30 66 55 52 82 63 120H0Z"/></clipPath><clipPath id="cr"><path d="M62 0H120V120H63L52 82 66 55 54 30Z"/></clipPath></defs><g clip-path="url(#cl)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">F</text></g></svg><svg id="sR" viewBox="0 0 120 120"><g clip-path="url(#cr)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">F</text></g></svg></div>
-<div id="letter"><div id="paper"><div id="pTo"></div><div id="pTxt"></div><div id="pFrom"></div><div id="pMeta"></div></div><div id="lAct"><button class="pbtn" id="bReply" style="margin:0"><svg class="i"><use href="#i-pen"/></svg><span id="tReply"></span></button><button class="sbtn" id="bAgain" style="margin:0;height:56px;flex:.5"><svg class="i" style="width:18px;height:18px"><use href="#i-fwd"/></svg></button></div></div>
+<div id="letter"><div id="paper"><div id="pTo"></div><div id="pTxt"></div><canvas id="pInk" style="display:none;width:100%"></canvas><div id="pFrom"></div><canvas id="pSig" style="display:none;width:62%;margin-left:38%"></canvas><div id="pMeta"></div></div><div id="lAct"><button class="pbtn" id="bReply" style="margin:0"><svg class="i"><use href="#i-pen"/></svg><span id="tReply"></span></button><button class="sbtn" id="bAgain" style="margin:0;height:56px;flex:.5"><svg class="i" style="width:18px;height:18px"><use href="#i-fwd"/></svg></button></div></div>
 <div id="lg"><div id="lgl"></div></div>
 <div id="toast"></div>
 
@@ -215,8 +219,8 @@ const S={flap:()=>nz(.09,{v:.09,f:700}),coo:()=>{osc(330,.35,{v:.07,to:270,att:.
 // ---------- Brief im Link ----------
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
-function readLink(){const h=location.hash.slice(1);if(!h.startsWith('b='))return null;try{const o=JSON.parse(b64d(h.slice(2)));return o&&o.x?o:null}catch(e){return null}}
-function makeLink(o){return location.href.split('#')[0]+'#b='+b64e(JSON.stringify({f:o.f,t:o.t,x:o.x,m:o.m,a:o.a,c:o.c}))}
+function readLink(){const h=location.hash.slice(1);if(!h.startsWith('b='))return null;try{const o=JSON.parse(b64d(h.slice(2)));return o&&(o.x||o.i)?o:null}catch(e){return null}}
+function makeLink(o){return location.href.split('#')[0]+'#b='+b64e(JSON.stringify(Object.assign({f:o.f,t:o.t,x:o.x,m:o.m,a:o.a,c:o.c},o.ink?{i:o.ink}:{},o.sig?{s:o.sig}:{})))}
 
 // ---------- 3D: Zimmer mit Fenster, Himmel draussen ----------
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(renderer.domElement);
@@ -370,7 +374,7 @@ function load(){try{DB=JSON.parse(LS.getItem('fp_db'))}catch(e){}if(!DB){DB={};c
   add('Mama',{dir:'in',m:'owl',x:'Mein Schatz,\nich bin so stolz auf dich. Schlaf gut und vergiss nicht, morgen anzurufen.\nIn Liebe',a:now-2*H,c:now-9*H,op:0});
   add('Jonas',{dir:'out',m:'dove',x:'Hey Jonas, bist du am Freitag dabei? Die Taube wartet auf deine Antwort.',a:now-26*H,c:now-28*H});for(const k in DB)DB[k].demo=1;save()}}
 function save(){LS.setItem('fp_db',JSON.stringify(DB))}
-function add(name,l){if(!DB[name])DB[name]={col:Object.keys(DB).length%COLS.length,L:[]};l.id=l.id||Math.random().toString(36).slice(2,10);l.f=l.f||(l.dir==='in'?name:me);l.t=l.t||(l.dir==='in'?me:name);if(!DB[name].L.some(x=>x.c===l.c&&x.x===l.x))DB[name].L.push(l);return DB[name].L.find(x=>x.c===l.c&&x.x===l.x)}
+function add(name,l){if(!DB[name])DB[name]={col:Object.keys(DB).length%COLS.length,L:[]};l.id=l.id||Math.random().toString(36).slice(2,10);l.f=l.f||(l.dir==='in'?name:me);l.t=l.t||(l.dir==='in'?me:name);if(!DB[name].L.some(x=>x.c===l.c&&x.x===l.x&&(x.ink||'')===(l.ink||'')))DB[name].L.push(l);return DB[name].L.find(x=>x.c===l.c&&x.x===l.x&&(x.ink||'')===(l.ink||''))}
 function saveLetter(l){for(const n in DB){const i=DB[n].L.findIndex(x=>x.id===l.id);if(i>=0)DB[n].L[i]=Object.assign(DB[n].L[i],{a:l.a,op:l.op})}save()}
 function markOpened(l){l.op=1;saveLetter(l)}
 function av(name,size){const c=COLS[(DB[name]||{col:0}).col];return'background:linear-gradient(135deg,'+c[0]+','+c[1]+')'}
@@ -383,7 +387,7 @@ function renderList(){const q=($('q').value||'').toLowerCase();const box=$('chat
  const names=Object.keys(DB).filter(n=>DB[n].L.length&&dn(n).toLowerCase().includes(q)).sort((a,b)=>last(b).c-last(a).c);
  if(!names.length){box.innerHTML='<div style="padding:40px 24px;text-align:center;color:var(--mut)">'+T.empty+'</div>'}
  names.forEach(n=>{const l=last(n),st=status(l),unread=DB[n].L.some(x=>x.dir==='in'&&!x.op&&x.a<=Date.now());const d=document.createElement('div');d.className='it';
-  d.innerHTML='<div class="av" style="'+av(n)+'">'+esc(dn(n)[0]||'?')+'<span class="bd">'+ICON(l.m)+'</span></div><div class="mid"><div class="nm"><span>'+esc(dn(n))+'</span><small>'+shortT(Math.min(l.a||l.c,Date.now())>l.c?Math.min(l.a,Date.now()):l.c)+'</small></div><div class="pv'+(st.neu?' new':'')+'">'+ICON(st.ic)+'<span style="overflow:hidden;text-overflow:ellipsis">'+(st.neu||l.dir==='out'?esc(st.t):esc((l.x||'').replace(/\n/g,' ')))+'</span>'+(unread?'<span class="dot"></span>':'')+'</div></div>';
+  d.innerHTML='<div class="av" style="'+av(n)+'">'+esc(dn(n)[0]||'?')+'<span class="bd">'+ICON(l.m)+'</span></div><div class="mid"><div class="nm"><span>'+esc(dn(n))+'</span><small>'+shortT(Math.min(l.a||l.c,Date.now())>l.c?Math.min(l.a,Date.now()):l.c)+'</small></div><div class="pv'+(st.neu?' new':'')+'">'+ICON(st.ic)+'<span style="overflow:hidden;text-overflow:ellipsis">'+(st.neu||l.dir==='out'?esc(st.t):esc((l.x||(l.ink?IT().hl:'')).replace(/\n/g,' ')))+'</span>'+(unread?'<span class="dot"></span>':'')+'</div></div>';
   d.onclick=()=>{S.tap();openChat(n)};box.appendChild(d)})}
 const last=n=>DB[n].L.slice().sort((a,b)=>b.c-a.c)[0];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -393,7 +397,7 @@ function renderChat(){const n=curChat;$('cAv').textContent=dn(n)[0]||'?';$('cAv'
  DB[n].L.slice().sort((a,b)=>a.c-b.c).forEach(l=>{const day=new Date(l.c).toDateString();if(day!==lastDay){lastDay=day;const d=document.createElement('div');d.className='day';d.textContent=when(new Date(l.c)).replace(/\s\d.*$/,'');th.appendChild(d)}
   const st=status(l),b=document.createElement('div');b.className='lt '+l.dir;
   if(l.dir==='in'&&(!l.op||l.a>Date.now())){b.innerHTML='<div class="sealed"><div class="env"></div><div><b>'+T.sealedIn+'</b><span>'+(l.a>Date.now()?esc(st.t):T.tapOpen)+'</span></div></div>'+(l.a>Date.now()?'<div class="bar"><i style="width:'+Math.min(100,100*(Date.now()-l.c)/(l.a-l.c))+'%"></i></div>':'');b.onclick=()=>{S.tap();playLetter(l)}}
-  else{b.innerHTML='<div class="tx">'+esc(l.x||'…')+'</div><div class="ft">'+ICON(l.m)+'<span>'+esc(st.t)+'</span></div>'+(l.dir==='out'&&l.a>Date.now()?'<div class="bar"><i style="width:'+Math.min(100,100*(Date.now()-l.c)/(l.a-l.c))+'%"></i></div>':'');
+  else{b.innerHTML=inkImg(l)+'<div class="tx">'+esc(l.x||(l.ink?'':'…'))+'</div><div class="ft">'+ICON(l.m)+'<span>'+esc(st.t)+'</span></div>'+(l.dir==='out'&&l.a>Date.now()?'<div class="bar"><i style="width:'+Math.min(100,100*(Date.now()-l.c)/(l.a-l.c))+'%"></i></div>':'');
    b.onclick=()=>{S.tap();playLetter(Object.assign({},l,{a:0,id:l.dir==='in'?l.id:null}))}}
   th.appendChild(b)});th.scrollTop=th.scrollHeight}
 $('bBack').onclick=()=>{curChat=null;$('sChat').classList.remove('on');$('sList').classList.add('on');renderList()};
@@ -403,14 +407,14 @@ $('q').oninput=renderList;
 let mote='dove',whenK='m6',lastL=null;
 function openSheet(to){$('sheet').classList.add('on');$('done').style.display='none';$('bSend').style.display='flex';$('iTo').value=to||'';$('toWrap').style.display=to?'none':'block';$('meWrap').style.display=me?'none':'block';$('iMsg').value='';sheetTexts();setTimeout(()=>(to?$('iMsg'):$('iTo')).focus(),350)}
 function closeSheet(){$('sheet').classList.remove('on')}
-function sheetTexts(){$('shT').textContent=T.neu;$('lMe').textContent={de:'Dein Name',en:'Your name',fr:'Ton prénom',it:'Il tuo nome',es:'Tu nombre'}[lang];$('lTo').textContent=T.to;$('iTo').placeholder=ct().toPh;$('lMsg').textContent=T.msg;$('iMsg').placeholder=T.ph;$('lBote').textContent=T.bote;$('lWhen').textContent=T.when;$('tSend').textContent=T.send;$('tShare').textContent=T.share;$('tPrev').textContent=T.prev;$('tClose').textContent=T.close;
+function sheetTexts(){$('shT').textContent=T.neu;$('lMe').textContent={de:'Dein Name',en:'Your name',fr:'Ton prénom',it:'Il tuo nome',es:'Tu nombre'}[lang];$('lTo').textContent=T.to;$('iTo').placeholder=ct().toPh;inkTexts();$('lMsg').textContent=T.msg;$('iMsg').placeholder=T.ph;$('lBote').textContent=T.bote;$('lWhen').textContent=T.when;$('tSend').textContent=T.send;$('tShare').textContent=T.share;$('tPrev').textContent=T.prev;$('tClose').textContent=T.close;
  const ms=$('motes');ms.innerHTML='';['dove','owl','smoke','dragon'].forEach(k=>{const lock=k==='smoke'||k==='dragon';const b=document.createElement('button');b.className='mo'+(k===mote?' on':'')+(lock?' lock':'');b.innerHTML=ICON(k)+'<b>'+T.M[k][0]+'</b>'+T.M[k][1];
   b.onclick=()=>{if(lock){toast(T.soon);return}S.tap();mote=k;whenK=k==='owl'?(whenK==='m6'?'mid':whenK):(whenK==='mid'?'m6':whenK);sheetTexts()};ms.appendChild(b)});
  const w=$('when');w.innerHTML='';[['now',T.now],[mote==='owl'?'mid':'m6',mote==='owl'?T.mid:T.m6],['own',T.own]].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(k===whenK?' on':'');b.textContent=t;b.onclick=()=>{S.tap();whenK=k;sheetTexts()};w.appendChild(b)});
  $('iAt').style.display=whenK==='own'?'block':'none'}
 function arrival(){const d=new Date();if(whenK==='m6'){d.setDate(d.getDate()+1);d.setHours(6,0,0,0);return+d}if(whenK==='mid'){d.setDate(d.getDate()+1);d.setHours(0,0,0,0);return+d}if(whenK==='own'&&$('iAt').value)return+new Date($('iAt').value);return Date.now()}
-$('bSend').onclick=()=>{ac();if(!me){const v=$('iMe').value.trim();if(!v){$('iMe').focus();return}me=v;LS.setItem('fp_me',me)}const to=$('iTo').value.trim(),x=$('iMsg').value.trim();if(!to){$('iTo').focus();return}if(!x){$('iMsg').focus();return}
- lastL=add(to,{dir:'out',m:mote,x,a:arrival(),c:Date.now(),f:me,t:to});save();$('lnk').textContent=makeLink(lastL);$('bSend').style.display='none';$('done').style.display='block';S.paper();setTimeout(mote==='owl'?S.hoot:S.coo,300);if(curChat===to)renderChat()};
+$('bSend').onclick=()=>{ac();if(!me){const v=$('iMe').value.trim();if(!v){$('iMe').focus();return}me=v;LS.setItem('fp_me',me)}const to=$('iTo').value.trim(),x=$('iMsg').value.trim();if(!to){$('iTo').focus();return}const ink=INK.get(),sig=INK.sig();if(!x&&!ink){$('iMsg').focus();return}if(ink.length>INK_MAX){toast(IT().big);return}
+ lastL=add(to,{dir:'out',m:mote,x,ink,sig,a:arrival(),c:Date.now(),f:me,t:to});save();$('lnk').textContent=makeLink(lastL);$('bSend').style.display='none';$('done').style.display='block';S.paper();setTimeout(mote==='owl'?S.hoot:S.coo,300);if(curChat===to)renderChat()};
 $('bShare').onclick=async()=>{const url=makeLink(lastL);try{if(navigator.share){await navigator.share({title:'Federpost',text:T.M[lastL.m][0]+' → '+lastL.t,url});return}}catch(e){}try{await navigator.clipboard.writeText(url);toast(T.copied)}catch(e){toast(url)}};
 $('bPrev').onclick=()=>{closeSheet();playLetter(Object.assign({},lastL,{id:null}))};
 $('bClose').onclick=()=>{closeSheet();if(curChat)renderChat();renderList()};
@@ -422,6 +426,61 @@ $('bSnd').onclick=$('bSnd2').onclick=()=>{SND=!SND;LS.setItem('fp_snd',SND?'1':'
 $('bLang').onclick=()=>{const l=$('lgl');l.innerHTML='';Object.keys(L).forEach(k=>{const b=document.createElement('button');b.textContent=L[k].n;b.onclick=()=>{lang=k;T=L[k];LS.setItem('fp_lang',k);document.documentElement.lang=k;$('lg').style.display='none';texts()};l.appendChild(b)});$('lg').style.display='flex'};
 $('lg').onclick=e=>{if(e.target.id==='lg')$('lg').style.display='none'};
 function texts(){$('q').placeholder=T.search;$('tNew').textContent=T.neu;sndIcons();renderList();if(curChat)renderChat();if($('sheet').classList.contains('on'))sheetTexts()}
+
+
+// ---------- Handschrift: Brief von Hand und Unterschrift ----------
+const IKT={
+ de:{type:'Tippen',hand:'Von Hand',undo:'Zurück',clear:'Löschen',sign:'Unterschreiben',signed:'Mit Unterschrift',sigH:'Unterschreib hier',padH:'Schreib hier mit dem Finger',hl:'Handgeschriebener Brief',big:'Der Brief ist zu lang. Bitte etwas weniger schreiben.'},
+ en:{type:'Type',hand:'By hand',undo:'Undo',clear:'Clear',sign:'Sign',signed:'With signature',sigH:'Sign here',padH:'Write here with your finger',hl:'Handwritten letter',big:'The letter is too long. Please write a little less.'},
+ fr:{type:'Taper',hand:'À la main',undo:'Annuler',clear:'Effacer',sign:'Signer',signed:'Avec signature',sigH:'Signe ici',padH:'Écris ici avec ton doigt',hl:'Lettre manuscrite',big:'La lettre est trop longue. Écris un peu moins.'},
+ it:{type:'Scrivi',hand:'A mano',undo:'Annulla',clear:'Cancella',sign:'Firma',signed:'Con firma',sigH:'Firma qui',padH:'Scrivi qui con il dito',hl:'Lettera scritta a mano',big:'La lettera è troppo lunga. Scrivi un po’ meno.'},
+ es:{type:'Escribir',hand:'A mano',undo:'Deshacer',clear:'Borrar',sign:'Firmar',signed:'Con firma',sigH:'Firma aquí',padH:'Escribe aquí con el dedo',hl:'Carta escrita a mano',big:'La carta es demasiado larga. Escribe un poco menos.'}};
+function IT(){return IKT[lang]||IKT.en}
+const INK_COL='#1e2747',LETTER_AR=1.25,SIG_AR=.36,INK_MAX=100000;
+// Kodierung: Punkte 0..1000 (x), Striche mit ";" getrennt, Zahlen als Differenzen
+function inkEnc(strokes){return strokes.filter(s=>s.length).map(s=>{let px=0,py=0;return s.map(([x,y])=>{const r=(x-px)+','+(y-py);px=x;py=y;return r}).join(',')}).join(';')}
+function inkDec(str){if(!str)return[];return String(str).split(';').map(s=>{const n=s.split(',').map(Number),o=[];let x=0,y=0;for(let i=0;i+1<n.length;i+=2){x+=n[i];y+=n[i+1];if(isFinite(x)&&isFinite(y))o.push([x,y])}return o}).filter(s=>s.length)}
+function inkPts(strokes){return strokes.reduce((a,s)=>a+s.length,0)}
+// Zeichnen mit weichen Kurven; upto = Anzahl Punkte (für Animation)
+function inkDraw(ctx,strokes,W,upto,lw){const k=W/1000;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=INK_COL;ctx.fillStyle=INK_COL;ctx.lineWidth=lw;let left=upto==null?Infinity:upto;
+ for(const s of strokes){if(left<=0)break;const n=Math.min(s.length,left);left-=n;if(n===1){ctx.beginPath();ctx.arc(s[0][0]*k,s[0][1]*k,lw*.55,0,7);ctx.fill();continue}
+  ctx.beginPath();ctx.moveTo(s[0][0]*k,s[0][1]*k);for(let i=1;i<n-1;i++){const mx=(s[i][0]+s[i+1][0])/2,my=(s[i][1]+s[i+1][1])/2;ctx.quadraticCurveTo(s[i][0]*k,s[i][1]*k,mx*k,my*k)}ctx.lineTo(s[n-1][0]*k,s[n-1][1]*k);ctx.stroke()}}
+function fitCanvas(c,ar){const r=c.getBoundingClientRect(),d=Math.min(2.5,window.devicePixelRatio||1),w=Math.max(1,Math.round(r.width*d));c.width=w;c.height=Math.round(w*ar);c.style.height=(r.width*ar)+'px';return w}
+// Zeichenfläche
+function makePad(c,ar,onEnd){const P={strokes:[],ar};let cur=null,W=0;
+ function redraw(){const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);inkDraw(ctx,P.strokes,c.width,null,c.width*(ar<.5?.009:.0065))}
+ P.fit=()=>{W=fitCanvas(c,ar);redraw()};P.redraw=redraw;
+ const pt=e=>{const r=c.getBoundingClientRect();return[Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*1000),Math.round(Math.max(0,Math.min(ar,(e.clientY-r.top)/r.width))*1000)]};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);cur=[pt(e)];P.strokes.push(cur);redraw()});
+ c.addEventListener('pointermove',e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of evs){const p=pt(ev),l=cur[cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>=4)cur.push(p)}redraw()});
+ const up=()=>{if(!cur)return;cur=null;if(Math.random()<.5)S.pen();onEnd&&onEnd(P)};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ P.undo=()=>{P.strokes.pop();redraw();onEnd&&onEnd(P)};P.clear=()=>{P.strokes=[];redraw();onEnd&&onEnd(P)};P.has=()=>P.strokes.length>0;P.enc=()=>inkEnc(P.strokes);P.set=s=>{P.strokes=inkDec(s);redraw()};return P}
+// Brief-Fläche und Unterschrift im Schreibfenster
+let inkMode='type';const LP=makePad($('inkPad'),LETTER_AR,()=>{}),SP=makePad($('sigPad'),SIG_AR,p=>{LS.setItem('fp_sig',p.enc());sigLbl()});
+SP.set(LS.getItem('fp_sig')||'');let sigOn=!!LS.getItem('fp_sig');
+const INK={has:()=>inkMode==='hand'&&LP.has(),get:()=>inkMode==='hand'&&LP.has()?LP.enc():'',sig:()=>sigOn&&SP.has()?SP.enc():'',reset:()=>{LP.clear();inkModeSet('type')}};
+function inkModeSet(m){inkMode=m;$('iMsg').style.display=m==='hand'?'none':'block';$('inkWrap').style.display=m==='hand'?'block':'none';if(m==='hand')requestAnimationFrame(LP.fit);inkTexts()}
+function sigLbl(){$('tSig').textContent=sigOn&&SP.has()?'✓ '+IT().signed:IT().sign;$('bSig').classList.toggle('on',sigOn&&SP.has())}
+function inkTexts(){const t=IT(),b=$('inkMode');b.innerHTML='';[['type',t.type],['hand',t.hand]].forEach(([k,v])=>{const e=document.createElement('button');e.className='chip'+(k===inkMode?' on':'');e.textContent=v;e.onclick=()=>{S.tap();inkModeSet(k)};b.appendChild(e)});
+ $('tUndo').textContent=t.undo;$('tClr').textContent=t.clear;$('tSClr').textContent=t.clear;$('inkH').textContent=t.padH;$('sigH').textContent=t.sigH;sigLbl()}
+$('bUndo').onclick=()=>LP.undo();$('bClr').onclick=()=>LP.clear();$('bSClr').onclick=()=>{SP.clear();LS.removeItem('fp_sig');sigOn=false;sigLbl()};
+$('bSig').onclick=()=>{S.tap();const w=$('sigWrap');if(w.style.display==='block'){w.style.display='none';return}w.style.display='block';sigOn=true;requestAnimationFrame(SP.fit);sigLbl()};
+window.addEventListener('resize',()=>{if($('inkWrap').style.display==='block')LP.fit();if($('sigWrap').style.display==='block')SP.fit()});
+const _os=openSheet;openSheet=function(to){_os(to);LP.clear();$('sigWrap').style.display='none';inkModeSet('type')};
+// Beim Öffnen: Handschrift entsteht Strich für Strich
+let inkAnim=0;
+function animInk(c,strokes,ar,dur,lwF,done){c.style.display='block';const W=fitCanvas(c,ar),ctx=c.getContext('2d'),N=inkPts(strokes),t0=performance.now();let last=0;
+ cancelAnimationFrame(inkAnim);(function step(t){const u=Math.min(1,(t-t0)/dur),n=Math.ceil(N*u);ctx.clearRect(0,0,c.width,c.height);inkDraw(ctx,strokes,W,n,W*lwF);if(n-last>25){last=n;S.pen()}if(u<1&&phase==='open')inkAnim=requestAnimationFrame(step);else done&&done()})(t0)}
+const _sh=showLetter;showLetter=function(){const l=letter,ink=inkDec(l.ink),sig=inkDec(l.sig);$('pInk').style.display='none';$('pSig').style.display='none';$('tReply').textContent=T.reply||'';_sh();tip('');$('pTxt').style.display=(l.x||!l.ink)?'':'none';
+ if(!ink.length&&!sig.length)return;
+ const drawSig=()=>{if(sig.length)setTimeout(()=>animInk($('pSig'),sig,SIG_AR,1400,.012),300)};
+ if(ink.length){setTimeout(()=>{if(phase!=='open')return;animInk($('pInk'),ink,LETTER_AR,Math.min(9000,Math.max(2500,inkPts(ink)*9)),.0065,()=>{if(!l.x)drawSig()})},900);if(l.x)setTimeout(drawSig,900+l.x.length*45)}
+ else setTimeout(drawSig,900+(l.x||'').length*45)};
+const _rx=resetXP;resetXP=function(){cancelAnimationFrame(inkAnim);$('pInk').style.display='none';$('pSig').style.display='none';_rx()};
+// Kleine Vorschau im Chat
+const inkCache=new Map();
+function inkImg(l){if(!l.ink)return'';let u=inkCache.get(l.ink);if(!u){const c=document.createElement('canvas');c.width=480;c.height=Math.round(480*LETTER_AR);const x=c.getContext('2d');x.fillStyle='#f6ecd8';x.fillRect(0,0,c.width,c.height);inkDraw(x,inkDec(l.ink),480,null,480*.0075);u=c.toDataURL('image/jpeg',.8);inkCache.set(l.ink,u)}
+ return'<img src="'+u+'" alt="" style="width:100%;max-width:240px;display:block;border-radius:6px;margin-bottom:6px">'}
 
 
 // ---------- Cloud: echte Briefe zwischen Handys (Firebase Gratis-Tarif, ohne Kreditkarte) ----------
@@ -469,20 +528,20 @@ $('bInv').onclick=async()=>{const url=location.href.split('#')[0]+'#u='+myH,text
 // Senden
 async function findH(h){const C=await cloud();const s=await C.F.getDoc(C.F.doc(C.db,'handles',h));return s.exists()?s.data().uid:null}
 async function userOf(uid){const C=await cloud();try{const s=await C.F.getDoc(C.F.doc(C.db,'users',uid));return s.exists()?s.data():null}catch(e){return null}}
-async function cloudSend(uid,toName,x,m,a){const C=await cloud(),F=C.F;const id=F.doc(F.collection(C.db,'letters')).id;const at=F.Timestamp.fromMillis(Math.max(a,Date.now()+20000));
+async function cloudSend(uid,toName,x,m,a,ink,sig){const C=await cloud(),F=C.F;const id=F.doc(F.collection(C.db,'letters')).id;const at=F.Timestamp.fromMillis(Math.max(a,Date.now()+20000));
  const b=F.writeBatch(C.db);b.set(F.doc(C.db,'letters',id),{from:C.uid,fromName:me.slice(0,40),to:uid,toName:String(toName).slice(0,40),carrier:m,sentAt:F.serverTimestamp(),arriveAt:at,opened:false});
- b.set(F.doc(C.db,'bodies',id),{from:C.uid,to:uid,arriveAt:at,text:x});await b.commit();return{id,a:at.toMillis()}}
+ const bd={from:C.uid,to:uid,arriveAt:at,text:x};if(ink)bd.ink=ink;if(sig)bd.sig=sig;b.set(F.doc(C.db,'bodies',id),bd);await b.commit();return{id,a:at.toMillis()}}
 function chatKey(uid,nm,h){const k='u:'+uid;if(!DB[k])DB[k]={col:Object.keys(DB).length%COLS.length,L:[]};DB[k].uid=uid;if(nm)DB[k].nm=nm;if(h)DB[k].h=h;return k}
 function upsert(k,l){const L=DB[k].L;const o=L.find(x=>x.cid===l.cid);if(o){Object.assign(o,l,{x:l.x||o.x,op:Math.max(o.op||0,l.op||0)});return o}l.id=Math.random().toString(36).slice(2,10);l.k=k;L.push(l);return l}
 const _send=$('bSend').onclick;
 $('bSend').onclick=async()=>{const raw=$('iTo').value.trim(),x=$('iMsg').value.trim();const toKey=raw.startsWith('u:')?raw:null,h=raw.startsWith('@')?cleanH(raw):'';
  if(!toKey&&!h)return _send();ac();
- if(!x){$('iMsg').focus();return}
+ const ink=INK.get(),sig=INK.sig();if(!x&&!ink){$('iMsg').focus();return}if(ink.length>INK_MAX){toast(IT().big);return}
  if(!myH){openReg(()=>$('bSend').onclick());return}
  const c=ct();$('bSend').disabled=true;
  try{let uid,k;if(toKey){k=toKey;uid=DB[k].uid}else{uid=await findH(h);if(!uid){toast(fmt(c.noH,{h}));$('iTo').value=h;$('bSend').disabled=false;return}const u=await userOf(uid);k=chatKey(uid,u&&u.name||h,h)}
   if(uid===CL.uid){$('bSend').disabled=false;return}
-  const r=await cloudSend(uid,dn(k),x,mote,arrival());lastL=upsert(k,{cid:r.id,dir:'out',m:mote,x,a:r.a,c:Date.now(),f:me,t:dn(k),op:0});save();
+  const r=await cloudSend(uid,dn(k),x,mote,arrival(),ink,sig);lastL=upsert(k,{cid:r.id,dir:'out',m:mote,x,ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0});save();
   closeSheet();toast(fmt(c.sent,{h:DB[k].h||dn(k)}));S.paper();setTimeout(mote==='owl'?S.hoot:S.coo,300);openChat(k)}
  catch(e){console.warn(e);toast(c.off)}finally{$('bSend').disabled=false}};
 // Empfangen
@@ -490,20 +549,20 @@ let synced=false;
 async function startSync(){if(synced||!myH)return;synced=true;try{const C=await cloud(),F=C.F,col=F.collection(C.db,'letters');
  const on=(dir)=>snap=>{let ch=false;snap.docChanges().forEach(d=>{if(d.type==='removed')return;const v=d.data();const other=dir==='in'?v.from:v.to,nm=dir==='in'?v.fromName:v.toName;const k=chatKey(other,nm);
    const l=upsert(k,{cid:d.id,dir,m:v.carrier,a:v.arriveAt.toMillis(),c:v.sentAt?v.sentAt.toMillis():Date.now(),f:v.fromName,t:v.toName,op:v.opened?1:0});ch=true;
-   if(dir==='in')arm(l);if(dir==='out'&&!l.x)ensureBody(l)});
+   if(dir==='in')arm(l);if(dir==='out'&&!l.x&&!l.ink)ensureBody(l)});
   if(ch){save();if(!$('xbar').classList.contains('on')){renderList();if(curChat)renderChat()}}};
  F.onSnapshot(F.query(col,F.where('to','==',C.uid)),on('in'),e=>console.warn(e));
  F.onSnapshot(F.query(col,F.where('from','==',C.uid)),on('out'),e=>console.warn(e))}catch(e){synced=false}}
-function arm(l){if(timers.has(l.cid))return;const ms=l.a-Date.now();if(ms<=0){if(!l.x)ensureBody(l);return}if(ms>20*864e5)return;
+function arm(l){if(timers.has(l.cid))return;const ms=l.a-Date.now();if(ms<=0){if(!l.x&&!l.ink)ensureBody(l);return}if(ms>20*864e5)return;
  timers.set(l.cid,setTimeout(()=>{timers.delete(l.cid);ensureBody(l).then(()=>{if(!$('xbar').classList.contains('on')){note(ct().arr,fmt(T.nS,{f:l.f||'?'}),l.m);l.m==='owl'?S.hoot():S.coo();renderList();if(curChat)renderChat()}})},ms+1500))}
-function ensureBody(l){if(l.x)return Promise.resolve(l);if(bodyP.has(l.cid))return bodyP.get(l.cid);
- const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){l.x=s.data().text;saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
+function ensureBody(l){if(l.x||l.ink)return Promise.resolve(l);if(bodyP.has(l.cid))return bodyP.get(l.cid);
+ const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
  bodyP.set(l.cid,p);return p}
-function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o)o.x=l.x}save()}
+function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig}}save()}
 // Erlebnis anpassen: Inhalt kommt erst bei Ankunft vom Server
 const _pl=playLetter;playLetter=function(l){_pl(l);$('bSkip').style.display=(l.cid&&l.dir==='in')?'none':''};
-const _sa=startArrival;startArrival=function(){if(letter&&letter.cid&&!letter.x)ensureBody(letter);return _sa()};
-const _sl=showLetter;showLetter=function(){const l=letter;if(l&&l.cid&&!l.x){ensureBody(l).then(()=>{if(letter===l&&phase==='open'){if(!l.x)toast(fmt(ct().stillWay,{t:when(new Date(l.a))}));_sl()}});return}_sl()};
+const _sa=startArrival;startArrival=function(){if(letter&&letter.cid&&!letter.x&&!letter.ink)ensureBody(letter);return _sa()};
+const _sl=showLetter;showLetter=function(){const l=letter;if(l&&l.cid&&!l.x&&!l.ink){ensureBody(l).then(()=>{if(letter===l&&phase==='open'){if(!l.x&&!l.ink)toast(fmt(ct().stillWay,{t:when(new Date(l.a))}));_sl()}});return}_sl()};
 const _mo=markOpened;markOpened=function(l){_mo(l);if(l.cid&&l.dir==='in')cloud().then(C=>C.F.updateDoc(C.F.doc(C.db,'letters',l.cid),{opened:true})).catch(()=>{})};
 $('bReply').onclick=()=>{const who=letter.k||letter.f;closeXP();openChat(who);openSheet(who)};
 // Start Cloud
@@ -516,7 +575,7 @@ const clock=new THREE.Clock();let tt=0;
 function frame(){const dt=Math.min(clock.getDelta(),.05);tt+=dt;if($('xbar').classList.contains('on')){update(tt,dt);renderer.render(scene,camera)}requestAnimationFrame(frame)}
 mood(false);load();texts();requestAnimationFrame(frame);
 setInterval(()=>{if(!$('xbar').classList.contains('on')){renderList();if(curChat)renderChat()}},30000);
-{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',{dir:'in',m:inc.m,x:inc.x,a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0});save();renderList();setTimeout(()=>playLetter(l),400)}}
+{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',{dir:'in',m:inc.m,x:inc.x||'',ink:inc.i||'',sig:inc.s||'',a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0});save();renderList();setTimeout(()=>playLetter(l),400)}}
 window.__fp={playLetter,openWindow,breakSeal,openChat,openSheet,get phase(){return phase},DB:()=>DB,cloud,ensureBody};
 
 </script>
