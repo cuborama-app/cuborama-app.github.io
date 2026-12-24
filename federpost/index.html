@@ -76,7 +76,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 .pbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border:0;border-radius:28px;margin-top:18px;font-size:17px;font-weight:600;color:#1a140c;background:linear-gradient(135deg,var(--gold2),var(--gold))}
 .pbtn svg{stroke:#1a140c}
 .sbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:1px solid var(--line);border-radius:25px;margin-top:10px;background:transparent;font-weight:600;font-size:15px}
-.hdl{font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:var(--gold,#e2c27c);text-align:center;margin:6px 0 2px}.hint{font-size:12px;color:var(--mut);margin-top:6px}.err{color:#ff8a8a;font-size:13px;min-height:18px;margin-top:8px}.atw{position:relative}.atw b{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:500}.atw .f{padding-left:30px}#bMe{display:none;font-weight:600;font-size:17px;font-family:Inter,sans-serif}
+.hdl{font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:var(--gold,#e2c27c);text-align:center;margin:6px 0 2px}.hint{font-size:12px;color:var(--mut);margin-top:6px}.err{color:#ff8a8a;font-size:13px;min-height:18px;margin-top:8px}.atw{position:relative}.atw b{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:500}.atw .f{padding-left:30px}#acc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0 6px}#acc h4{margin:0 0 4px;font-size:15px}#accS{color:#ffb4a0;font-size:13px;line-height:1.4;margin:0}#accS.ok{color:var(--gold2)}#bMe{position:relative}#bMe.warn::after{content:;position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 2px var(--bg,#0e0d12)}#bMe{display:none;font-weight:600;font-size:17px;font-family:Inter,sans-serif}
 .pad{display:block;width:100%;border-radius:6px;background:#f6ecd8;box-shadow:inset 0 0 40px rgba(140,100,50,.12);touch-action:none;cursor:crosshair}.padbar{display:flex;gap:8px;align-items:center;margin-top:8px}.padbar span:first-child{flex:1;font-size:12px;color:var(--mut)}#wr{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;background:#121017;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom))}#wr.on{display:flex}.wrbar{display:flex;gap:8px;align-items:center;padding:4px 2px 10px}#wrSc{flex:1;overflow-y:auto;border-radius:6px}#wrHint{font-size:12px;color:var(--mut);text-align:center;padding-top:8px}#abc{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(5,5,10,.85);padding:16px}#abc.on{display:flex}.abcbox{width:min(100%,440px);max-height:100%;overflow-y:auto;background:#121017;border:1px solid var(--line);border-radius:22px;padding:16px 18px 18px}.abcbox p{color:var(--mut);font-size:14px;line-height:1.45;margin:4px 0 10px}.abcbar{display:flex;justify-content:space-between;align-items:baseline}#abcCh{font-family:Caveat,cursive;font-size:44px;color:var(--gold2)}#abcN{font-size:12px;color:var(--mut)}.abcprog{height:4px;border-radius:2px;background:var(--line);margin:4px 0 12px;overflow:hidden}.abcprog i{display:block;height:100%;width:0;background:var(--gold)}
 
 .pp-gold1{background:#fbf5e6!important;box-shadow:inset 0 0 0 7px #fbf5e6,inset 0 0 0 9px #c9a24a,inset 0 0 0 12px #fbf5e6,inset 0 0 0 13px #c9a24a,0 30px 70px rgba(0,0,0,.55)!important}
@@ -181,10 +181,13 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 </div></div>
 
 <div class="sheet" id="reg"><div class="sh"><div class="grab"></div><h3 id="rT"></h3><p id="rS" style="color:var(--mut);font-size:14px;line-height:1.45;margin:4px 0 6px"></p>
- <label id="rLn"></label><input class="f" id="rN" maxlength="24" autocomplete="given-name">
+ <div id="regForm"><label id="rLn"></label><input class="f" id="rN" maxlength="24" autocomplete="given-name">
  <label id="rLh"></label><div class="atw"><b>@</b><input class="f" id="rH" maxlength="21" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div class="hint" id="rHint"></div><div class="err" id="rErr"></div>
- <button class="pbtn" id="bGo"><svg class="i"><use href="#i-dove"/></svg><span id="tGo"></span></button><button class="sbtn" id="bLater"><span id="tLater"></span></button></div></div>
+ <button class="pbtn" id="bGo"><svg class="i"><use href="#i-dove"/></svg><span id="tGo"></span></button><p class="hint" id="regHint" style="text-align:center;margin-top:10px"></p></div>
+ <div id="logForm" style="display:none"><label id="lLogM"></label><input class="f" id="iLogM" type="email" autocomplete="email"><label id="lLogP"></label><input class="f" id="iLogP" type="password" autocomplete="current-password"><div class="err" id="logErr"></div><button class="pbtn" id="bLogin"><span id="tLogin"></span></button><button class="sbtn" id="bForgot" style="border:0;height:36px"><span id="tForgot"></span></button></div>
+ <button class="sbtn" id="bHave"><span id="tHave"></span></button><button class="sbtn" id="bLater"><span id="tLater"></span></button></div></div>
 <div class="sheet" id="pm"><div class="sh"><div class="grab"></div><h3 id="pmT"></h3><div class="hdl" id="pmH"></div><div id="pmN" style="text-align:center;color:var(--mut);margin-bottom:8px"></div>
+ <div id="acc"><h4 id="accT"></h4><p id="accS"></p><div id="accForm"><label id="lAccM"></label><input class="f" id="iAccM" type="email" autocomplete="email"><label id="lAccP"></label><input class="f" id="iAccP" type="password" autocomplete="new-password"><div class="err" id="accErr"></div><button class="sbtn" id="bAccSave" style="border-color:var(--gold);color:var(--gold2)"><span id="tAccSave"></span></button></div></div>
  <button class="pbtn" id="bInv"><svg class="i"><use href="#i-share"/></svg><span id="tInv"></span></button><button class="sbtn" id="bPmAbc"><span id="tPmAbc"></span></button><button class="sbtn" id="bPmClose"><span id="tPmClose"></span></button></div></div>
 <div id="wr"><div class="wrbar"><button class="chip" id="bWrDone" style="border-color:var(--gold);color:var(--gold2)"><span id="tWrDone"></span></button><span style="flex:1"></span><button class="chip" id="bWrUndo"><span id="tWrUndo"></span></button><button class="chip" id="bWrFmt"><span id="tWrFmt"></span></button><button class="chip" id="bWrClr"><span id="tWrClr"></span></button></div>
  <div id="wrSc"><canvas id="wrPad" class="pad"></canvas></div><div id="wrHint"></div></div>
@@ -757,10 +760,10 @@ const ct=()=>CT[lang]||CT.en;
 let CL=null,CLp=null,myH=LS.getItem('fp_h')||'';const bodyP=new Map(),timers=new Map();
 function cloud(){if(CL)return Promise.resolve(CL);if(CLp)return CLp;CLp=(async()=>{
   const [A,Au,F]=await Promise.all([import(FURL('app')),import(FURL('auth')),import(FURL('firestore'))]);
-  const app=A.initializeApp(FBC),auth=Au.getAuth(app),db=F.getFirestore(app);
+  const app=A.initializeApp(FBC),auth=Au.getAuth(app);let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
   let u=await new Promise(r=>{const un=Au.onAuthStateChanged(auth,x=>{un();r(x)})});
   if(!u)u=(await Au.signInAnonymously(auth)).user;
-  CL={F,db,uid:u.uid};return CL})().catch(e=>{CLp=null;console.warn('cloud',e);throw e});return CLp}
+  CL={F,db,uid:u.uid,Au,auth};return CL})().catch(e=>{CLp=null;console.warn('cloud',e);throw e});return CLp}
 const isH=s=>/^[a-z0-9_.]{3,20}$/.test(s);
 const cleanH=s=>String(s||'').trim().replace(/^@/,'').toLowerCase();
 const dn=k=>(DB[k]&&DB[k].nm)||k;
@@ -812,8 +815,11 @@ async function startSync(){if(synced||!myH)return;synced=true;try{const C=await 
    const l=upsert(k,{cid:d.id,dir,m:v.carrier,a:v.arriveAt.toMillis(),c:v.sentAt?v.sentAt.toMillis():Date.now(),f:v.fromName,t:v.toName,op:v.opened?1:0});ch=true;
    if(dir==='in')arm(l);if(dir==='out'&&!l.x&&!l.ink)ensureBody(l)});
   if(ch){save();if(!$('xbar').classList.contains('on')){renderList();if(curChat)renderChat()}}};
- F.onSnapshot(F.query(col,F.where('to','==',C.uid)),on('in'),e=>console.warn(e));
- F.onSnapshot(F.query(col,F.where('from','==',C.uid)),on('out'),e=>console.warn(e))}catch(e){synced=false}}
+ const listen=dir=>{const fld=dir==='in'?'to':'from',key='fp_sync_'+dir+'_'+C.uid,since=+LS.getItem(key)||0,h=on(dir),
+   wrap=snap=>{h(snap);let mx=0;snap.docs.forEach(d=>{const v=d.data();if(v.sentAt&&v.sentAt.toMillis)mx=Math.max(mx,v.sentAt.toMillis())});if(mx){const m=mx-3*864e5;if(m>(+LS.getItem(key)||0))LS.setItem(key,String(m))}},
+   q=use=>use?F.query(col,F.where(fld,'==',C.uid),F.where('sentAt','>=',F.Timestamp.fromMillis(since))):F.query(col,F.where(fld,'==',C.uid));
+  let un=F.onSnapshot(q(!!since),wrap,e=>{console.warn(e);if(since){try{un()}catch(_){}un=F.onSnapshot(q(false),wrap,er=>console.warn(er))}})};
+ listen('in');listen('out')}catch(e){synced=false}}
 function arm(l){if(timers.has(l.cid))return;const ms=l.a-Date.now();if(ms<=0){if(!l.x&&!l.ink)ensureBody(l);return}if(ms>20*864e5)return;
  timers.set(l.cid,setTimeout(()=>{timers.delete(l.cid);ensureBody(l).then(()=>{if(!$('xbar').classList.contains('on')){note(ct().arr,fmt(T.nS,{f:l.f||'?'}),l.m);voice(l.m);renderList();if(curChat)renderChat()}})},ms+1500))}
 function ensureBody(l){if(l.x||l.ink)return Promise.resolve(l);if(bodyP.has(l.cid))return bodyP.get(l.cid);
@@ -830,6 +836,41 @@ $('bReply').onclick=()=>{const who=letter.k||letter.f;closeXP();openChat(who);op
 meBtn();if(myH)startSync();
 {const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m){const h=m[1];history.replaceState(null,'',location.pathname+location.search);const go=()=>{openSheet('');$('iTo').value='@'+h;$('iMsg').focus()};setTimeout(()=>myH?go():openReg(go),500)}
  else if(!myH&&!readLink())setTimeout(()=>{if(!$('xbar').classList.contains('on'))openReg()},1800)}
+
+
+// ---------- Konto sichern (freiwillig): E-Mail + Passwort, damit Briefe ein neues Handy überleben ----------
+const ACT={
+ de:{secT:'Konto sichern',secS:'Ohne Sicherung bleiben deine Briefe nur auf diesem Handy. Wechselst du das Handy oder löschst die App, sind sie weg.',mail:'E-Mail',pw:'Passwort (mind. 6 Zeichen)',save:'Konto sichern',ok:'Gesichert mit {m}',have:'Ich habe schon ein Konto',login:'Anmelden',forgot:'Passwort vergessen?',sent:'E-Mail zum Zurücksetzen ist unterwegs.',hint:'Anmelden ist freiwillig. Ohne Konto werden deine Briefe nur auf diesem Handy gespeichert.',
+  e_used:'Diese E-Mail hat schon ein Konto. Melde dich damit an.',e_mail:'Diese E-Mail stimmt nicht.',e_weak:'Das Passwort braucht mindestens 6 Zeichen.',e_wrong:'E-Mail oder Passwort stimmt nicht.',e_many:'Zu viele Versuche. Warte kurz.',e_none:'Zu diesem Konto gibt es noch keinen Waxwing-Namen.',e_net:'Keine Verbindung. Versuch es gleich nochmal.',welcome:'Willkommen zurück, {n}!'},
+ en:{secT:'Secure your account',secS:'Without a backup your letters only live on this phone. If you switch phones or delete the app, they are gone.',mail:'Email',pw:'Password (at least 6 characters)',save:'Secure account',ok:'Secured with {m}',have:'I already have an account',login:'Sign in',forgot:'Forgot password?',sent:'A reset email is on its way.',hint:'Signing in is optional. Without an account your letters are only saved on this phone.',
+  e_used:'This email already has an account. Sign in with it.',e_mail:'This email is not valid.',e_weak:'The password needs at least 6 characters.',e_wrong:'Email or password is wrong.',e_many:'Too many attempts. Please wait a moment.',e_none:'This account has no Waxwing name yet.',e_net:'No connection. Please try again.',welcome:'Welcome back, {n}!'},
+ fr:{secT:'Sécuriser ton compte',secS:'Sans sauvegarde, tes lettres restent seulement sur ce téléphone. Si tu changes de téléphone ou supprimes l’app, elles sont perdues.',mail:'E-mail',pw:'Mot de passe (6 caractères min.)',save:'Sécuriser le compte',ok:'Sécurisé avec {m}',have:'J’ai déjà un compte',login:'Se connecter',forgot:'Mot de passe oublié ?',sent:'Un e-mail de réinitialisation est en route.',hint:'Te connecter est facultatif. Sans compte, tes lettres sont seulement enregistrées sur ce téléphone.',
+  e_used:'Cet e-mail a déjà un compte. Connecte-toi avec.',e_mail:'Cet e-mail n’est pas valide.',e_weak:'Le mot de passe doit avoir au moins 6 caractères.',e_wrong:'E-mail ou mot de passe incorrect.',e_many:'Trop d’essais. Attends un peu.',e_none:'Ce compte n’a pas encore de nom Waxwing.',e_net:'Pas de connexion. Réessaie dans un instant.',welcome:'Bon retour, {n} !'},
+ it:{secT:'Proteggi il tuo account',secS:'Senza backup le tue lettere restano solo su questo telefono. Se cambi telefono o cancelli l’app, sono perse.',mail:'E-mail',pw:'Password (almeno 6 caratteri)',save:'Proteggi account',ok:'Protetto con {m}',have:'Ho già un account',login:'Accedi',forgot:'Password dimenticata?',sent:'Un’e-mail per reimpostarla è in arrivo.',hint:'Accedere è facoltativo. Senza account le tue lettere sono salvate solo su questo telefono.',
+  e_used:'Questa e-mail ha già un account. Accedi con quella.',e_mail:'Questa e-mail non è valida.',e_weak:'La password deve avere almeno 6 caratteri.',e_wrong:'E-mail o password errate.',e_many:'Troppi tentativi. Aspetta un momento.',e_none:'Questo account non ha ancora un nome Waxwing.',e_net:'Nessuna connessione. Riprova tra poco.',welcome:'Bentornato, {n}!'},
+ es:{secT:'Protege tu cuenta',secS:'Sin copia de seguridad tus cartas solo están en este móvil. Si cambias de móvil o borras la app, se pierden.',mail:'Correo',pw:'Contraseña (mínimo 6 caracteres)',save:'Proteger cuenta',ok:'Protegida con {m}',have:'Ya tengo una cuenta',login:'Iniciar sesión',forgot:'¿Olvidaste la contraseña?',sent:'Te enviamos un correo para restablecerla.',hint:'Iniciar sesión es opcional. Sin cuenta, tus cartas solo se guardan en este móvil.',
+  e_used:'Este correo ya tiene una cuenta. Inicia sesión con él.',e_mail:'Este correo no es válido.',e_weak:'La contraseña necesita al menos 6 caracteres.',e_wrong:'Correo o contraseña incorrectos.',e_many:'Demasiados intentos. Espera un momento.',e_none:'Esta cuenta aún no tiene nombre de Waxwing.',e_net:'Sin conexión. Inténtalo de nuevo.',welcome:'¡Bienvenido de nuevo, {n}!'}};
+function AT(){return ACT[lang]||ACT.en}
+function accErr(e){const c=String(e&&e.code||''),t=AT();if(c.includes('email-already')||c.includes('credential-already'))return t.e_used;if(c.includes('invalid-email'))return t.e_mail;if(c.includes('weak-password'))return t.e_weak;if(c.includes('wrong-password')||c.includes('invalid-credential')||c.includes('user-not-found'))return t.e_wrong;if(c.includes('too-many'))return t.e_many;return t.e_net}
+const isSecured=()=>!!LS.getItem('fp_mail');
+function accDot(){$('bMe').classList.toggle('warn',!!myH&&!isSecured())}
+function accRender(){const t=AT();$('accT').textContent=t.secT;$('lAccM').textContent=t.mail;$('lAccP').textContent=t.pw;$('tAccSave').textContent=t.save;$('accErr').textContent='';
+ const sec=isSecured();$('accS').textContent=sec?fmt(t.ok,{m:LS.getItem('fp_mail')}):t.secS;$('accS').classList.toggle('ok',sec);$('accForm').style.display=sec?'none':'block'}
+const _bMe=$('bMe').onclick;$('bMe').onclick=()=>{_bMe();if(myH)accRender()};
+$('bAccSave').onclick=async()=>{const m=$('iAccM').value.trim(),p=$('iAccP').value;$('accErr').textContent='';if(!m){$('iAccM').focus();return}if(p.length<6){$('accErr').textContent=AT().e_weak;return}
+ $('bAccSave').disabled=true;try{const C=await cloud(),Au=C.Au;const cred=Au.EmailAuthProvider.credential(m,p);await Au.linkWithCredential(C.auth.currentUser,cred);LS.setItem('fp_mail',m);$('iAccP').value='';S.chime();accRender();accDot()}
+ catch(e){console.warn(e);$('accErr').textContent=accErr(e)}finally{$('bAccSave').disabled=false}};
+// Anmelden auf einem neuen Handy
+function loginTexts(){const t=AT();$('tHave').textContent=t.have;$('lLogM').textContent=t.mail;$('lLogP').textContent=t.pw;$('tLogin').textContent=t.login;$('tForgot').textContent=t.forgot;$('regHint').textContent=t.hint}
+const _openReg=openReg;openReg=function(after){_openReg(after);loginTexts();$('logForm').style.display='none';$('regForm').style.display='block'};
+$('bHave').onclick=()=>{S.tap();const on=$('logForm').style.display==='block';$('logForm').style.display=on?'none':'block';$('regForm').style.display=on?'block':'none'};
+$('bLogin').onclick=async()=>{const m=$('iLogM').value.trim(),p=$('iLogP').value;$('logErr').textContent='';if(!m||!p)return;$('bLogin').disabled=true;
+ try{const C=await cloud(),Au=C.Au,F=C.F;const r=await Au.signInWithEmailAndPassword(C.auth,m,p);const uid=r.user.uid;const s=await F.getDoc(F.doc(C.db,'users',uid));
+  if(!s.exists()){$('logErr').textContent=AT().e_none;return}const d=s.data();CL.uid=uid;me=d.name;myH=d.handle;LS.setItem('fp_me',me);LS.setItem('fp_h',myH);LS.setItem('fp_mail',m);
+  DB={};save();synced=false;$('reg').classList.remove('on');toast(fmt(AT().welcome,{n:me}));S.chime();renderList();accDot();startSync()}
+ catch(e){console.warn(e);$('logErr').textContent=accErr(e)}finally{$('bLogin').disabled=false}};
+$('bForgot').onclick=async()=>{const m=$('iLogM').value.trim();if(!m){$('iLogM').focus();return}try{const C=await cloud();await C.Au.sendPasswordResetEmail(C.auth,m);$('logErr').textContent=AT().sent}catch(e){$('logErr').textContent=accErr(e)}};
+const _meBtnA=meBtn;meBtn=function(){_meBtnA();accDot()};accDot();
 
 
 // ---------- Laden: Boten und goldenes Briefpapier (RevenueCat in der App) + Weg in den Store ----------
