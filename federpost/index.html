@@ -97,6 +97,12 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 .mo i{display:block;font-style:normal;font-size:10px;color:var(--gold2);margin-top:2px}
 #app,#buy{z-index:12}
 
+#wMap{position:relative;margin:-4px -4px 12px;border-radius:14px;overflow:hidden;height:120px}#wMap svg{display:block;width:100%;height:120px}.mlab{position:absolute;bottom:6px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}.mlab.l{left:10px}.mlab.r{right:10px}.mpct{position:absolute;top:6px;left:10px;font-size:11px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#exPrev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.exi{position:relative}.exi img{height:74px;border-radius:8px;display:block}.exx{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#2a2633;color:#fff;font-size:11px}.exa{display:flex;align-items:center}
+#pMedia{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:12px}.polar{background:#fff;padding:8px 8px 22px;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:rotate(-2.5deg);max-width:86%}.polar img{display:block;max-width:100%;max-height:280px}
+.vbtn{display:flex;align-items:center;gap:8px;border:1px solid rgba(0,0,0,.2);background:rgba(255,255,255,.55);color:inherit;border-radius:20px;padding:8px 14px;font:inherit;font-size:14px}.vbtn svg{width:18px;height:18px}.vbtn.on{background:rgba(216,183,122,.5)}
+#box{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;background:#0e0d12;padding:calc(10px + env(safe-area-inset-top)) 14px 14px}#box.on{display:flex}.boxh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.boxh h3{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:var(--gold2)}#boxN{font-size:12px;color:var(--mut)}
+#boxG{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:start;padding-bottom:20px}.bcard{position:relative;text-align:left;border:0;border-radius:6px;padding:14px 12px 12px;min-height:130px;background:#f6ecd8;color:#2a2420;font:inherit;box-shadow:0 8px 20px rgba(0,0,0,.4)}.bcard b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px}.bcard i{display:block;font-style:normal;font-size:11px;opacity:.65;margin:2px 0 6px}.bcard em{display:block;font-style:normal;font-size:12px;opacity:.8;line-height:1.35;max-height:48px;overflow:hidden}.bic{position:absolute;top:10px;right:10px;width:26px;height:26px;opacity:.6}.bic svg{width:26px;height:26px}.boxE{grid-column:1/3;color:var(--mut);text-align:center;margin-top:40px}
 #lnk{font-size:12px;color:var(--mut);word-break:break-all;max-height:3.6em;overflow:hidden;margin-top:10px}
 /* Erlebnis-Ebenen */
 #xp{position:fixed;inset:0;z-index:2}
@@ -134,7 +140,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <symbol id="i-dove" viewBox="0 0 32 32"><path d="M4 19c4 1 7 0 9.5-2.5L17 13c1.5-1.5 1.5-4 3.5-5.2 1.5-.9 3.5-.6 4.5.6l2.5.6-2.2 1.4c.2 3.6-1.8 7-5 8.8-1.8 1-3.8 1.4-5.8 1.3"/><path d="M13.5 16.5C11 13 8 11.5 4 11.5c1.5 3.5 4 5.4 7 6"/><path d="M14.5 18.5 9 24l-3 .5 1-2.8"/><circle cx="23.3" cy="9.3" r=".6"/></symbol>
  <symbol id="i-owl" viewBox="0 0 32 32"><path d="M8 5l3 4h10l3-4v13a8 8 0 0 1-16 0z"/><circle cx="12.5" cy="14" r="3"/><circle cx="19.5" cy="14" r="3"/><path d="M16 17.5l-1 1.5h2z"/><path d="M11 24c1.5 1.3 3.2 2 5 2s3.5-.7 5-2"/><path d="M13 29v-2M19 29v-2"/></symbol>
  <symbol id="i-smoke" viewBox="0 0 32 32"><path d="M10 27c-3-2-3-6 0-8s3-6 0-8"/><path d="M17 27c-3-2-3-6 0-8s3-6 0-8 3-6 0-7"/><path d="M24 27c-3-2-3-6 0-8"/></symbol>
- <symbol id="i-phoenix" viewBox="0 0 32 32"><path d="M16 27c-2-3-2-6 0-9 2 3 2 6 0 9z"/><path d="M16 18c-5-1-9-5-12-11 4 1 7 3 9 6-1-4 0-7 3-10 3 3 4 6 3 10 2-3 5-5 9-6-3 6-7 10-12 11"/><path d="M13 27c-3 1-5 3-6 4M19 27c3 1 5 3 6 4"/></symbol><symbol id="i-butterfly" viewBox="0 0 32 32"><path d="M16 10v15"/><path d="M16 13c-3-6-9-8-11-6s0 8 6 9c-4 1-5 5-3 7s6 0 8-6"/><path d="M16 13c3-6 9-8 11-6s0 8-6 9c4 1 5 5 3 7s-6 0-8-6"/><path d="M15 9l-2-3M17 9l2-3"/></symbol><symbol id="i-dragon" viewBox="0 0 32 32"><path d="M4 22c4-1 6-4 7-8l1-5 3 4 3-7 2 6 4-3-1 6c3 0 5 2 5 4-3-1-5 0-7 2-3 3-8 4-12 3"/><path d="M9 25c-2 1-3 3-3 4"/><circle cx="22.5" cy="17" r=".6"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 10a5 5 0 0 1 10 0v9H4z"/><path d="M9 5h7a4 4 0 0 1 4 4v10h-6"/><path d="M14 10h6"/><path d="M17 5V2h3"/></symbol><symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></symbol><symbol id="i-phoenix" viewBox="0 0 32 32"><path d="M16 27c-2-3-2-6 0-9 2 3 2 6 0 9z"/><path d="M16 18c-5-1-9-5-12-11 4 1 7 3 9 6-1-4 0-7 3-10 3 3 4 6 3 10 2-3 5-5 9-6-3 6-7 10-12 11"/><path d="M13 27c-3 1-5 3-6 4M19 27c3 1 5 3 6 4"/></symbol><symbol id="i-butterfly" viewBox="0 0 32 32"><path d="M16 10v15"/><path d="M16 13c-3-6-9-8-11-6s0 8 6 9c-4 1-5 5-3 7s6 0 8-6"/><path d="M16 13c3-6 9-8 11-6s0 8-6 9c4 1 5 5 3 7s-6 0-8-6"/><path d="M15 9l-2-3M17 9l2-3"/></symbol><symbol id="i-dragon" viewBox="0 0 32 32"><path d="M4 22c4-1 6-4 7-8l1-5 3 4 3-7 2 6 4-3-1 6c3 0 5 2 5 4-3-1-5 0-7 2-3 3-8 4-12 3"/><path d="M9 25c-2 1-3 3-3 4"/><circle cx="22.5" cy="17" r=".6"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -153,7 +159,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 
 <!-- Chat-Liste -->
 <div class="scr on" id="sList">
- <div class="hd"><div class="brand">Waxwing</div><button class="ib" id="bMe">@</button><button class="ib" id="bLang"><svg class="i"><use href="#i-globe"/></svg></button><button class="ib" id="bSnd"><svg class="i"><use href="#i-snd"/></svg></button></div>
+ <div class="hd"><div class="brand">Waxwing</div><button class="ib" id="bBox"><svg class="i"><use href="#i-box"/></svg></button><button class="ib" id="bMe">@</button><button class="ib" id="bLang"><svg class="i"><use href="#i-globe"/></svg></button><button class="ib" id="bSnd"><svg class="i"><use href="#i-snd"/></svg></button></div>
  <div class="search"><svg class="i" style="width:18px;height:18px"><use href="#i-search"/></svg><input id="q"></div>
  <div class="list" id="chats"></div>
  <button class="fab" id="bNewC"><svg class="i"><use href="#i-pen"/></svg><span id="tNew"></span></button>
@@ -170,6 +176,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <label id="lMsg"></label><div class="chips" id="inkMode" style="margin-bottom:10px"></div><textarea id="iMsg" maxlength="600"></textarea>
  <div class="chips" id="abcRow" style="margin-top:8px"><button class="chip" id="bAbc"><span id="tAbc"></span></button><button class="chip" id="bAbcEdit"><span id="tAbcEdit"></span></button></div>
  <div id="inkWrap" style="display:none"><canvas id="inkPad" class="pad"></canvas><div class="padbar"><span id="inkH"></span><button class="chip" id="bWrOpen"><span id="tWrOpen"></span></button><button class="chip" id="bClr"><span id="tClr"></span></button></div></div>
+ <div class="chips" style="margin-top:10px"><button class="chip" id="bPhoto"><svg class="i" style="width:15px;height:15px;margin-right:4px"><use href="#i-cam"/></svg><span id="tPhoto"></span></button><button class="chip" id="bVoice"><svg class="i" style="width:15px;height:15px;margin-right:4px"><use href="#i-mic"/></svg><span id="tVoice"></span></button></div><div id="exPrev"></div><input type="file" id="iPhoto" accept="image/*" hidden>
  <div class="chips" style="margin-top:10px"><button class="chip" id="bSig"><span id="tSig"></span></button></div>
  <div id="sigWrap" style="display:none;margin-top:8px"><canvas id="sigPad" class="pad"></canvas><div class="padbar"><span id="sigH"></span><button class="chip" id="bSClr"><span id="tSClr"></span></button></div></div>
  <label id="lBote"></label><div class="motes" id="motes"></div>
@@ -187,6 +194,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <div id="logForm" style="display:none"><label id="lLogM"></label><input class="f" id="iLogM" type="email" autocomplete="email"><label id="lLogP"></label><input class="f" id="iLogP" type="password" autocomplete="current-password"><div class="err" id="logErr"></div><button class="pbtn" id="bLogin"><span id="tLogin"></span></button><button class="sbtn" id="bForgot" style="border:0;height:36px"><span id="tForgot"></span></button></div>
  <button class="sbtn" id="bHave"><span id="tHave"></span></button><button class="sbtn" id="bLater"><span id="tLater"></span></button></div></div>
 <div class="sheet" id="pm"><div class="sh"><div class="grab"></div><h3 id="pmT"></h3><div class="hdl" id="pmH"></div><div id="pmN" style="text-align:center;color:var(--mut);margin-bottom:8px"></div>
+ <div id="qrBox" style="display:none;text-align:center;margin:4px 0 8px"><canvas id="qr" style="width:176px;height:176px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)"></canvas><p id="qrT" class="hint" style="margin-top:8px"></p></div>
  <div id="acc"><h4 id="accT"></h4><p id="accS"></p><div id="accForm"><label id="lAccM"></label><input class="f" id="iAccM" type="email" autocomplete="email"><label id="lAccP"></label><input class="f" id="iAccP" type="password" autocomplete="new-password"><div class="err" id="accErr"></div><button class="sbtn" id="bAccSave" style="border-color:var(--gold);color:var(--gold2)"><span id="tAccSave"></span></button></div></div>
  <button class="pbtn" id="bInv"><svg class="i"><use href="#i-share"/></svg><span id="tInv"></span></button><button class="sbtn" id="bPmAbc"><span id="tPmAbc"></span></button><button class="sbtn" id="bPmClose"><span id="tPmClose"></span></button></div></div>
 <div id="wr"><div class="wrbar"><button class="chip" id="bWrDone" style="border-color:var(--gold);color:var(--gold2)"><span id="tWrDone"></span></button><span style="flex:1"></span><button class="chip" id="bWrUndo"><span id="tWrUndo"></span></button><button class="chip" id="bWrFmt"><span id="tWrFmt"></span></button><button class="chip" id="bWrClr"><span id="tWrClr"></span></button></div>
@@ -198,14 +206,15 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <button class="pbtn" id="bBuy"><span id="tBuy"></span></button><button class="sbtn" id="bRestore"><span id="tRestore"></span></button><button class="sbtn" id="bByClose"><span id="tByClose"></span></button></div></div>
 <div class="sheet" id="app"><div class="sh"><div class="grab"></div><div style="display:flex;justify-content:center;margin:6px 0 8px"><svg class="i" style="width:56px;height:56px;color:var(--gold2)"><use href="#i-dove"/></svg></div><h3 id="apT" style="text-align:center"></h3><p id="apS" style="color:var(--mut);font-size:14px;line-height:1.45;text-align:center;margin:4px 0 6px"></p>
  <div style="display:flex;flex-direction:column"><button class="pbtn" id="bApA"><span id="tApA"></span></button><button class="pbtn" id="bApI"><span id="tApI"></span></button></div><button class="sbtn" id="bApClose"><span id="tApClose"></span></button></div></div>
+<div id="box"><div class="boxh"><div><h3 id="boxT"></h3><span id="boxN"></span></div><button class="ib" id="bBoxX"><svg class="i"><use href="#i-x"/></svg></button></div><div id="boxG"></div></div>
 <!-- Erlebnis -->
 <div class="xbar" id="xbar"><button class="ib gl" id="bXback"><svg class="i"><use href="#i-x"/></svg></button><button class="ib gl" id="bSnd2"><svg class="i"><use href="#i-snd"/></svg></button></div>
 <div id="note" class="gl"><div class="ic"><svg class="i" style="width:26px;height:26px"><use id="nIc" href="#i-dove"/></svg></div><div><strong id="nT"></strong><span id="nS"></span></div></div>
 <div id="tip"><span class="gl" id="tipT"></span></div>
-<div id="wait" class="gl"><div id="wT"></div><div id="wC"></div><div id="wS"></div><div class="bar"><i id="wP"></i></div><button class="sbtn" id="bSkip"><svg class="i" style="width:16px;height:16px"><use href="#i-fwd"/></svg><span id="tSkip"></span></button></div>
+<div id="wait" class="gl"><div id="wMap" style="display:none"></div><div id="wT"></div><div id="wC"></div><div id="wS"></div><div class="bar"><i id="wP"></i></div><button class="sbtn" id="bSkip"><svg class="i" style="width:16px;height:16px"><use href="#i-fwd"/></svg><span id="tSkip"></span></button></div>
 <div id="env"><div class="to" id="envTo"></div></div>
 <div id="seal"><svg id="sL" viewBox="0 0 120 120"><defs><radialGradient id="wx" cx="40%" cy="35%"><stop offset="0" stop-color="#d8414b"/><stop offset="1" stop-color="#7a0f1a"/></radialGradient><clipPath id="cl"><path d="M0 0H62L54 30 66 55 52 82 63 120H0Z"/></clipPath><clipPath id="cr"><path d="M62 0H120V120H63L52 82 66 55 54 30Z"/></clipPath></defs><g clip-path="url(#cl)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">F</text></g></svg><svg id="sR" viewBox="0 0 120 120"><g clip-path="url(#cr)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">F</text></g></svg></div>
-<div id="letter"><div id="paper"><div id="pTo"></div><div id="pTxt"></div><canvas id="pInk" style="display:none;width:100%"></canvas><div id="pFrom"></div><canvas id="pSig" style="display:none;width:62%;margin-left:38%"></canvas><div id="pMeta"></div></div><div id="lAct"><button class="pbtn" id="bReply" style="margin:0"><svg class="i"><use href="#i-pen"/></svg><span id="tReply"></span></button><button class="sbtn" id="bAgain" style="margin:0;height:56px;flex:.5"><svg class="i" style="width:18px;height:18px"><use href="#i-fwd"/></svg></button></div></div>
+<div id="letter"><div id="paper"><div id="pTo"></div><div id="pTxt"></div><canvas id="pInk" style="display:none;width:100%"></canvas><div id="pFrom"></div><canvas id="pSig" style="display:none;width:62%;margin-left:38%"></canvas><div id="pMedia"></div><div id="pMeta"></div></div><div id="lAct"><button class="pbtn" id="bReply" style="margin:0"><svg class="i"><use href="#i-pen"/></svg><span id="tReply"></span></button><button class="sbtn" id="bAgain" style="margin:0;height:56px;flex:.5"><svg class="i" style="width:18px;height:18px"><use href="#i-fwd"/></svg></button></div></div>
 <div id="lg"><div id="lgl"></div></div>
 <div id="toast"></div>
 
@@ -537,7 +546,7 @@ function load(){try{DB=JSON.parse(LS.getItem('fp_db'))}catch(e){}if(!DB){DB={};c
   add('Lea',{dir:'out',m:'dove',x:'Liebe Lea,\nmorgen früh klopft es an deinem Fenster.',a:+tm,c:now-.2*H});
   add('Mama',{dir:'in',m:'owl',x:'Mein Schatz,\nich bin so stolz auf dich. Schlaf gut und vergiss nicht, morgen anzurufen.\nIn Liebe',a:now-2*H,c:now-9*H,op:0});
   add('Jonas',{dir:'out',m:'dove',x:'Hey Jonas, bist du am Freitag dabei? Die Taube wartet auf deine Antwort.',a:now-26*H,c:now-28*H});for(const k in DB)DB[k].demo=1;save()}}
-function save(){LS.setItem('fp_db',JSON.stringify(DB))}
+function save(){try{LS.setItem('fp_db',JSON.stringify(DB,(k,v)=>k==='photo'||k==='voice'?undefined:v))}catch(e){console.warn('save',e)}}
 function add(name,l){if(!DB[name])DB[name]={col:Object.keys(DB).length%COLS.length,L:[]};l.id=l.id||Math.random().toString(36).slice(2,10);l.f=l.f||(l.dir==='in'?name:me);l.t=l.t||(l.dir==='in'?me:name);if(!DB[name].L.some(x=>x.c===l.c&&x.x===l.x&&(x.ink||'')===(l.ink||'')))DB[name].L.push(l);return DB[name].L.find(x=>x.c===l.c&&x.x===l.x&&(x.ink||'')===(l.ink||''))}
 function saveLetter(l){for(const n in DB){const i=DB[n].L.findIndex(x=>x.id===l.id);if(i>=0)DB[n].L[i]=Object.assign(DB[n].L[i],{a:l.a,op:l.op})}save()}
 function markOpened(l){l.op=1;saveLetter(l)}
@@ -577,7 +586,7 @@ function sheetTexts(){$('shT').textContent=T.neu;$('lMe').textContent={de:'Dein 
  const w=$('when');w.innerHTML='';[['now',T.now],[mote==='owl'?'mid':'m6',mote==='owl'?T.mid:T.m6],['own',T.own]].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(k===whenK?' on':'');b.textContent=t;b.onclick=()=>{S.tap();whenK=k;sheetTexts()};w.appendChild(b)});
  $('iAt').style.display=whenK==='own'?'block':'none';paperTexts()}
 function arrival(){const d=new Date();if(whenK==='m6'){d.setDate(d.getDate()+1);d.setHours(6,0,0,0);return+d}if(whenK==='mid'){d.setDate(d.getDate()+1);d.setHours(0,0,0,0);return+d}if(whenK==='own'&&$('iAt').value)return+new Date($('iAt').value);return Date.now()}
-$('bSend').onclick=()=>{ac();if(!me){const v=$('iMe').value.trim();if(!v){$('iMe').focus();return}me=v;LS.setItem('fp_me',me)}const to=$('iTo').value.trim(),x=$('iMsg').value.trim();if(!to){$('iTo').focus();return}const ink=INK.get(),sig=INK.sig(),xs=INK.txt(x);if(!xs&&!ink){$('iMsg').focus();return}if(ink.length>INK_MAX){toast(IT().big);return}
+$('bSend').onclick=()=>{ac();if(!me){const v=$('iMe').value.trim();if(!v){$('iMe').focus();return}me=v;LS.setItem('fp_me',me)}const to=$('iTo').value.trim(),x=$('iMsg').value.trim();if(!to){$('iTo').focus();return}const ink=INK.get(),sig=INK.sig(),xs=INK.txt(x);if(!xs&&!ink){$('iMsg').focus();return}if(ink.length>INK_MAX){toast(IT().big);return}if(EX.photo||EX.voice)toast(XX().mediaOnly);
  lastL=add(to,{dir:'out',m:mote,x:xs,p:paper,ink,sig,a:arrival(),c:Date.now(),f:me,t:to});save();$('lnk').textContent=makeLink(lastL);$('bSend').style.display='none';$('done').style.display='block';S.paper();setTimeout(()=>voice(mote),300);if(curChat===to)renderChat()};
 $('bShare').onclick=async()=>{const url=makeLink(lastL);try{if(navigator.share){await navigator.share({title:'Waxwing',text:T.M[lastL.m][0]+' → '+lastL.t,url});return}}catch(e){}try{await navigator.clipboard.writeText(url);toast(T.copied)}catch(e){toast(url)}};
 $('bPrev').onclick=()=>{closeSheet();playLetter(Object.assign({},lastL,{id:null}))};
@@ -794,7 +803,7 @@ async function findH(h){const C=await cloud();const s=await C.F.getDoc(C.F.doc(C
 async function userOf(uid){const C=await cloud();try{const s=await C.F.getDoc(C.F.doc(C.db,'users',uid));return s.exists()?s.data():null}catch(e){return null}}
 async function cloudSend(uid,toName,x,m,a,ink,sig,pap){const C=await cloud(),F=C.F;const id=F.doc(F.collection(C.db,'letters')).id;const at=F.Timestamp.fromMillis(Math.max(a,Date.now()+20000));
  const b=F.writeBatch(C.db);b.set(F.doc(C.db,'letters',id),{from:C.uid,fromName:me.slice(0,40),to:uid,toName:String(toName).slice(0,40),carrier:m,sentAt:F.serverTimestamp(),arriveAt:at,opened:false});
- const bd={from:C.uid,to:uid,arriveAt:at,text:x};if(ink)bd.ink=ink;if(sig)bd.sig=sig;if(pap&&pap!=='classic')bd.paper=pap;b.set(F.doc(C.db,'bodies',id),bd);await b.commit();return{id,a:at.toMillis()}}
+ const bd={from:C.uid,to:uid,arriveAt:at,text:x};if(ink)bd.ink=ink;if(sig)bd.sig=sig;if(pap&&pap!=='classic')bd.paper=pap;if(EX.photo)bd.photo=EX.photo;if(EX.voice)bd.voice=EX.voice;b.set(F.doc(C.db,'bodies',id),bd);await b.commit();return{id,a:at.toMillis()}}
 function chatKey(uid,nm,h){const k='u:'+uid;if(!DB[k])DB[k]={col:Object.keys(DB).length%COLS.length,L:[]};DB[k].uid=uid;if(nm)DB[k].nm=nm;if(h)DB[k].h=h;return k}
 function upsert(k,l){const L=DB[k].L;const o=L.find(x=>x.cid===l.cid);if(o){Object.assign(o,l,{x:l.x||o.x,op:Math.max(o.op||0,l.op||0)});return o}l.id=Math.random().toString(36).slice(2,10);l.k=k;L.push(l);return l}
 const _send=$('bSend').onclick;
@@ -805,7 +814,7 @@ $('bSend').onclick=async()=>{const raw=$('iTo').value.trim(),x=$('iMsg').value.t
  const c=ct();$('bSend').disabled=true;
  try{let uid,k;if(toKey){k=toKey;uid=DB[k].uid}else{uid=await findH(h);if(!uid){toast(fmt(c.noH,{h}));$('iTo').value=h;$('bSend').disabled=false;return}const u=await userOf(uid);k=chatKey(uid,u&&u.name||h,h)}
   if(uid===CL.uid){$('bSend').disabled=false;return}
-  const r=await cloudSend(uid,dn(k),xs,mote,arrival(),ink,sig,paper);lastL=upsert(k,{cid:r.id,dir:'out',m:mote,x:xs,p:paper,ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0});save();
+  const r=await cloudSend(uid,dn(k),xs,mote,arrival(),ink,sig,paper);lastL=upsert(k,{cid:r.id,dir:'out',m:mote,x:xs,p:paper,pm:EX.photo?1:0,vm:EX.voice?1:0,photo:EX.photo,voice:EX.voice,ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0});save();
   closeSheet();toast(fmt(c.sent,{h:DB[k].h||dn(k)}));S.paper();setTimeout(()=>voice(mote),300);openChat(k)}
  catch(e){console.warn(e);toast(c.off)}finally{$('bSend').disabled=false}};
 // Empfangen
@@ -823,9 +832,9 @@ async function startSync(){if(synced||!myH)return;synced=true;try{const C=await 
 function arm(l){if(timers.has(l.cid))return;const ms=l.a-Date.now();if(ms<=0){if(!l.x&&!l.ink)ensureBody(l);return}if(ms>20*864e5)return;
  timers.set(l.cid,setTimeout(()=>{timers.delete(l.cid);ensureBody(l).then(()=>{if(!$('xbar').classList.contains('on')){note(ct().arr,fmt(T.nS,{f:l.f||'?'}),l.m);voice(l.m);renderList();if(curChat)renderChat()}})},ms+1500))}
 function ensureBody(l){if(l.x||l.ink)return Promise.resolve(l);if(bodyP.has(l.cid))return bodyP.get(l.cid);
- const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';l.p=d.paper||'';saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
+ const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';l.p=d.paper||'';l.photo=d.photo||'';l.voice=d.voice||'';l.pm=d.photo?1:0;l.vm=d.voice?1:0;saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
  bodyP.set(l.cid,p);return p}
-function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig;o.p=l.p}}save()}
+function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig;o.p=l.p;o.pm=l.pm;o.vm=l.vm;o.photo=l.photo;o.voice=l.voice}}save()}
 // Erlebnis anpassen: Inhalt kommt erst bei Ankunft vom Server
 const _pl=playLetter;playLetter=function(l){_pl(l);$('bSkip').style.display=(l.cid&&l.dir==='in')?'none':''};
 const _sa=startArrival;startArrival=function(){if(letter&&letter.cid&&!letter.x&&!letter.ink)ensureBody(letter);return _sa()};
@@ -946,6 +955,125 @@ iapInit().then(()=>{if($('sheet').classList.contains('on')){sheetTexts()}});
 
 const PINK={classic:'#1e2747',gold1:'#2a2a4a',gold2:'#3a2412',gold3:'#f3d58a',gold4:'#5a2a3a',gold5:'#e2bf6e'};
 const PBG={classic:'#f6ecd8',gold1:'#fbf5e6',gold2:'#ead39f',gold3:'#141a3c',gold4:'#f7e4de',gold5:'#15130f'};
+
+
+// ---------- Extras: Willkommensbrief, QR-Code, Flugkarte, Foto + Stimme, Briefkasten, Gruppenbrief, Jahreszeiten ----------
+const XT={
+ de:{welT:'Willkommen bei Waxwing',welX:'Ich bin dein erster Brief. So funktioniert Waxwing:\n\n• Du bestimmst, wann dein Brief ankommt, zum Beispiel morgen um 06:00 oder um Mitternacht zum Geburtstag.\n• Am Tag fliegt die Taube, in der Nacht die Eule. Oder ein Drache.\n• Schreib von Hand oder lass dein eigenes ABC für dich schreiben.\n• Bis zur Ankunft bleibt jeder Brief versiegelt.\n\nSchick jetzt deinem liebsten Menschen einen Brief.\n\nDein Waxwing',
+  qr:'Lass diesen Code scannen, dann kann man dir schreiben.',add:'@{h} wartet auf deinen Brief',addS:'Hol dir Waxwing gratis und schreib zurück. Dein Freund heisst dort @{h}.',
+  map:'{p} % des Weges',from:'Von {f}',to:'Zu dir',photo:'Foto',voice:'Stimme',rec:'Aufnahme … tippe zum Stoppen',recNo:'Das Mikrofon ist nicht erlaubt.',play:'Stimme von {f} anhören',mediaOnly:'Fotos und Stimme gehen nur an @Namen.',tooBig:'Das Foto ist zu gross.',
+  box:'Briefkasten',boxN:'{n} Briefe',boxE:'Hier sammeln sich alle Briefe, die du geöffnet hast.',group:'Unterwegs zu {n} Freunden',groupMiss:'Diese @Namen gibt es nicht: {h}'},
+ en:{welT:'Welcome to Waxwing',welX:'I’m your very first letter. This is how Waxwing works:\n\n• You decide when your letter arrives, for example tomorrow at 6 am or at midnight for a birthday.\n• By day the pigeon flies, at night the owl. Or a dragon.\n• Write by hand or let your own ABC write for you.\n• Every letter stays sealed until it arrives.\n\nNow send a letter to someone you love.\n\nYour Waxwing',
+  qr:'Let someone scan this code to write to you.',add:'@{h} is waiting for your letter',addS:'Get Waxwing for free and write back. Your friend is @{h} there.',
+  map:'{p}% of the way',from:'From {f}',to:'To you',photo:'Photo',voice:'Voice',rec:'Recording … tap to stop',recNo:'The microphone is not allowed.',play:'Listen to {f}’s voice',mediaOnly:'Photos and voice only go to @names.',tooBig:'The photo is too big.',
+  box:'Mailbox',boxN:'{n} letters',boxE:'All the letters you have opened are collected here.',group:'On its way to {n} friends',groupMiss:'These @names don’t exist: {h}'},
+ fr:{welT:'Bienvenue sur Waxwing',welX:'Je suis ta toute première lettre. Voici comment marche Waxwing :\n\n• Tu décides quand ta lettre arrive, par exemple demain à 6 h ou à minuit pour un anniversaire.\n• Le jour, c’est le pigeon qui vole, la nuit le hibou. Ou un dragon.\n• Écris à la main ou laisse ton propre ABC écrire pour toi.\n• Chaque lettre reste scellée jusqu’à son arrivée.\n\nEnvoie maintenant une lettre à quelqu’un que tu aimes.\n\nTon Waxwing',
+  qr:'Fais scanner ce code pour qu’on puisse t’écrire.',add:'@{h} attend ta lettre',addS:'Prends Waxwing gratuitement et réponds. Ton ami s’appelle @{h} là-bas.',
+  map:'{p} % du chemin',from:'De {f}',to:'Vers toi',photo:'Photo',voice:'Voix',rec:'Enregistrement … touche pour arrêter',recNo:'Le micro n’est pas autorisé.',play:'Écouter la voix de {f}',mediaOnly:'Les photos et la voix vont seulement aux @noms.',tooBig:'La photo est trop grande.',
+  box:'Boîte aux lettres',boxN:'{n} lettres',boxE:'Toutes les lettres que tu as ouvertes sont rangées ici.',group:'En route vers {n} amis',groupMiss:'Ces @noms n’existent pas : {h}'},
+ it:{welT:'Benvenuto su Waxwing',welX:'Sono la tua prima lettera. Ecco come funziona Waxwing:\n\n• Decidi tu quando arriva la lettera, per esempio domani alle 6 o a mezzanotte per un compleanno.\n• Di giorno vola il piccione, di notte il gufo. O un drago.\n• Scrivi a mano o lascia scrivere il tuo ABC.\n• Ogni lettera resta sigillata fino all’arrivo.\n\nOra manda una lettera a una persona cara.\n\nIl tuo Waxwing',
+  qr:'Fai scansionare questo codice per ricevere lettere.',add:'@{h} aspetta la tua lettera',addS:'Scarica Waxwing gratis e rispondi. Il tuo amico lì è @{h}.',
+  map:'{p} % del viaggio',from:'Da {f}',to:'A te',photo:'Foto',voice:'Voce',rec:'Registrazione … tocca per fermare',recNo:'Il microfono non è consentito.',play:'Ascolta la voce di {f}',mediaOnly:'Foto e voce vanno solo ai @nomi.',tooBig:'La foto è troppo grande.',
+  box:'Cassetta delle lettere',boxN:'{n} lettere',boxE:'Qui si raccolgono tutte le lettere che hai aperto.',group:'In viaggio verso {n} amici',groupMiss:'Questi @nomi non esistono: {h}'},
+ es:{welT:'Bienvenido a Waxwing',welX:'Soy tu primera carta. Así funciona Waxwing:\n\n• Tú decides cuándo llega tu carta, por ejemplo mañana a las 6 o a medianoche por un cumpleaños.\n• De día vuela la paloma, de noche el búho. O un dragón.\n• Escribe a mano o deja que tu propio ABC escriba por ti.\n• Cada carta queda sellada hasta que llega.\n\nAhora envía una carta a alguien que quieras.\n\nTu Waxwing',
+  qr:'Deja que escaneen este código para escribirte.',add:'@{h} espera tu carta',addS:'Consigue Waxwing gratis y responde. Tu amigo allí es @{h}.',
+  map:'{p} % del camino',from:'De {f}',to:'Para ti',photo:'Foto',voice:'Voz',rec:'Grabando … toca para parar',recNo:'El micrófono no está permitido.',play:'Escuchar la voz de {f}',mediaOnly:'Las fotos y la voz solo van a @nombres.',tooBig:'La foto es demasiado grande.',
+  box:'Buzón',boxN:'{n} cartas',boxE:'Aquí se guardan todas las cartas que has abierto.',group:'En camino a {n} amigos',groupMiss:'Estos @nombres no existen: {h}'}};
+function XX(){return XT[lang]||XT.en}
+
+// ---- 3. Willkommensbrief: die erste Taube kommt sofort ----
+function welcome(){if(LS.getItem('fp_wel'))return;LS.setItem('fp_wel','1');const now=Date.now();
+ const l=add('Waxwing',{dir:'in',m:'dove',x:fmt(XX().welX,{n:me||'du'}),a:now+600,c:now-60000,f:'Waxwing',t:me||'',op:0,p:'gold1'});DB.Waxwing.nm='Waxwing';save();renderList();
+ setTimeout(()=>{if(!$('xbar').classList.contains('on'))playLetter(l)},1400)}
+{const g=$('bGo').onclick;$('bGo').onclick=async()=>{await g();if(myH)welcome()};const lt=$('bLater').onclick;$('bLater').onclick=()=>{lt();if(!WEB_ONLY_READ)welcome()}}
+{const r=$('bReply').onclick;$('bReply').onclick=()=>{if(letter&&(letter.k==='Waxwing'||letter.f==='Waxwing')){closeXP();openSheet('');return}r()}}
+
+// ---- 4. QR-Code im @-Menü ----
+const QRURL='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm';let QRM=null;
+async function drawQR(text){try{if(!QRM)QRM=(await import(QRURL)).default;const q=QRM(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=$('qr'),px=Math.floor(220/(n+4))*(window.devicePixelRatio>1?2:1);
+ c.width=c.height=px*(n+4);const g=c.getContext('2d');g.fillStyle='#f6ecd8';g.fillRect(0,0,c.width,c.height);g.fillStyle='#1e2747';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){g.beginPath();g.roundRect?g.roundRect((x+2)*px,(y+2)*px,px,px,px*.3):g.rect((x+2)*px,(y+2)*px,px,px);g.fill()}
+ $('qrBox').style.display='block';$('qrT').textContent=XX().qr}catch(e){console.warn('qr',e);$('qrBox').style.display='none'}}
+{const m=$('bMe').onclick;$('bMe').onclick=()=>{m();if(myH)drawQR((typeof pubBase==='function'?pubBase():location.href.split('#')[0].split('?')[0])+'#u='+myH)}}
+// Im Browser: Einladung über QR/Link zeigt, wer schreiben will
+if(WEB_ONLY_READ){const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m)setTimeout(()=>{openApp();$('apT').textContent=fmt(XX().add,{h:m[1]});$('apS').textContent=fmt(XX().addS,{h:m[1]})},600)}
+
+// ---- 5. Flugkarte beim Warten ----
+function mapSVG(night){const sky=night?['#0f1834','#25315e']:['#9fd3f2','#e8f4ff'],hill=night?'#1b2a3a':'#6fae6a',hill2=night?'#142131':'#4f8f4f',snow=night?'#c8d2e6':'#ffffff',lake=night?'#2a3d6a':'#5aa6d8';
+ return'<svg viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs>'+
+ '<rect width="320" height="120" fill="url(#mgS)"/>'+(night?'<circle cx="270" cy="22" r="9" fill="#f4ecd0"/><circle cx="60" cy="18" r="1" fill="#fff"/><circle cx="120" cy="30" r="1" fill="#fff"/><circle cx="200" cy="14" r="1.2" fill="#fff"/>':'<circle cx="270" cy="24" r="11" fill="#ffe9a0"/>')+
+ '<path d="M0 92 L40 60 L62 78 L96 40 L130 80 L160 56 L196 84 L232 46 L268 82 L300 64 L320 76 L320 120 L0 120Z" fill="'+hill+'"/><path d="M96 40 L106 52 L88 52Z M232 46 L242 58 L222 58Z" fill="'+snow+'"/>'+
+ '<path d="M0 104 Q80 90 160 100 T320 98 L320 120 L0 120Z" fill="'+hill2+'"/><ellipse cx="190" cy="108" rx="34" ry="5" fill="'+lake+'"/>'+
+ '<path id="mRoute" d="M28 96 C 90 20, 230 20, 292 92" fill="none" stroke="'+(night?'#e8d7a0':'#fff')+'" stroke-width="2" stroke-dasharray="4 5" opacity=".9"/>'+
+ '<circle cx="28" cy="96" r="5" fill="#d8202e" stroke="#fff" stroke-width="1.5"/><circle cx="292" cy="92" r="5" fill="#f2c230" stroke="#fff" stroke-width="1.5"/>'+
+ '<g id="mBird"><circle r="9" fill="#fff" opacity=".9"/><path d="M-5 1 Q0 -6 6 -1 Q1 0 -5 1Z M-1 -1 Q-4 -7 -8 -6 Q-4 -3 -1 -1Z" fill="#7a5a3a"/></g></svg>'}
+let mapTimer=0;
+const _sw=startWait;startWait=function(){_sw();const night=letter.m==='owl',w=$('wMap');w.innerHTML=mapSVG(night)+'<div class="mlab l">'+esc(fmt(XX().from,{f:letter.f||'?'}))+'</div><div class="mlab r">'+esc(XX().to)+'</div><div class="mpct" id="mPct"></div>';w.style.display='block';
+ const path=w.querySelector('#mRoute'),bd=w.querySelector('#mBird'),L=path.getTotalLength();clearInterval(mapTimer);
+ const st=()=>{const tot=Math.max(1,letter.a-letter.c),u=Math.max(0,Math.min(1,1-(letter.a-Date.now())/tot)),p=path.getPointAtLength(L*u),q=path.getPointAtLength(Math.min(L,L*u+2));
+  bd.setAttribute('transform','translate('+p.x+' '+(p.y+Math.sin(Date.now()/300)*1.5)+') rotate('+(Math.atan2(q.y-p.y,q.x-p.x)*57.3)+')');$('mPct').textContent=fmt(XX().map,{p:Math.round(u*100)});if(u>=1)clearInterval(mapTimer)};st();mapTimer=setInterval(st,250)};
+{const r=resetXP;resetXP=function(){clearInterval(mapTimer);$('wMap').style.display='none';r()}}
+
+// ---- 6. Foto und Stimme im Brief ----
+const EX={photo:'',voice:''};let mrec=null,mchunks=[],mtimer=0;
+function exRender(){const t=XX();$('tPhoto').textContent=t.photo;$('tVoice').textContent=mrec?t.rec:t.voice;$('bVoice').classList.toggle('on',!!mrec||!!EX.voice);$('bPhoto').classList.toggle('on',!!EX.photo);
+ let h='';if(EX.photo)h+='<div class="exi"><img src="'+EX.photo+'"><button class="exx" data-k="photo">✕</button></div>';if(EX.voice)h+='<div class="exi exa"><button class="chip" id="exPlay">▶ '+esc(t.voice)+'</button><button class="exx" data-k="voice">✕</button></div>';$('exPrev').innerHTML=h;
+ $('exPrev').querySelectorAll('.exx').forEach(b=>b.onclick=()=>{EX[b.dataset.k]='';exRender()});const pl=$('exPlay');if(pl)pl.onclick=()=>{new Audio(EX.voice).play().catch(()=>{})}}
+$('bPhoto').onclick=()=>{S.tap();$('iPhoto').click()};
+$('iPhoto').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+ let W=900,q=.74,out='';for(let k=0;k<6;k++){const s=Math.min(1,W/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<380000)break;W*=.8;q-=.06}
+ if(out.length>=380000){toast(XX().tooBig);return}EX.photo=out;exRender()}catch(err){console.warn(err)}};
+$('bVoice').onclick=async()=>{S.tap();if(mrec){mrec.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+  mchunks=[];mrec=new MediaRecorder(st,Object.assign({audioBitsPerSecond:24000},mt?{mimeType:mt}:{}));mrec.ondataavailable=e=>{if(e.data.size)mchunks.push(e.data)};
+  mrec.onstop=()=>{clearTimeout(mtimer);st.getTracks().forEach(t=>t.stop());const b=new Blob(mchunks,{type:mrec.mimeType||mt||'audio/webm'});mrec=null;const fr=new FileReader();fr.onload=()=>{if(String(fr.result).length<400000)EX.voice=fr.result;else toast(XX().tooBig);exRender()};fr.readAsDataURL(b)};
+  mrec.start();mtimer=setTimeout(()=>{if(mrec)mrec.stop()},30000);exRender()}catch(e){console.warn(e);toast(XX().recNo);mrec=null;exRender()}};
+{const os=openSheet;openSheet=function(to){os(to);EX.photo='';EX.voice='';if(mrec)try{mrec.stop()}catch(e){}exRender()}}
+// Brief öffnen: Foto eingeklebt, Stimme zum Anhören
+{const sl=showLetter;showLetter=function(){const l=letter;const box=$('pMedia');box.innerHTML='';
+ if(l&&l.cid&&((l.pm&&!l.photo)||(l.vm&&!l.voice))){mediaFetch(l).then(()=>{if(letter===l)mediaShow(l)})}else mediaShow(l);sl()}}
+function mediaShow(l){const box=$('pMedia');let h='';if(l.photo)h+='<div class="polar"><img src="'+l.photo+'"></div>';if(l.voice)h+='<button class="vbtn" id="vPlay"><svg class="i"><use href="#i-snd"/></svg><span>'+esc(fmt(XX().play,{f:l.f||'?'}))+'</span></button>';box.innerHTML=h;
+ const v=$('vPlay');if(v)v.onclick=()=>{const a=new Audio(l.voice);a.play().catch(()=>{});v.classList.add('on');a.onended=()=>v.classList.remove('on')}}
+async function mediaFetch(l){try{const C=await cloud();const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.photo=d.photo||'';l.voice=d.voice||''}}catch(e){}}
+
+// ---- 7. Briefkasten: alle geöffneten Briefe als Sammlung ----
+function openBox(){S.tap();const t=XX(),all=[];for(const k in DB)(DB[k].L||[]).forEach(l=>{if(l.dir==='in'&&l.op)all.push([k,l])});all.sort((a,b)=>(b[1].a||b[1].c)-(a[1].a||a[1].c));
+ $('boxT').textContent=t.box;$('boxN').textContent=fmt(t.boxN,{n:all.length});const g=$('boxG');g.innerHTML=all.length?'':'<p class="boxE">'+esc(t.boxE)+'</p>';
+ all.forEach(([k,l])=>{const d=document.createElement('button');d.className='bcard pp-'+(l.p&&PINK[l.p]?l.p:'classic');const dt=new Date(l.a||l.c);
+  d.innerHTML='<span class="bic">'+ICON(l.m)+'</span><b>'+esc(dn(k))+'</b><i>'+dt.toLocaleDateString(lang,{day:'numeric',month:'short',year:'numeric'})+'</i><em>'+esc((l.x||(l.ink?IT().hl:'')).slice(0,60))+'</em>';
+  d.onclick=()=>{$('box').classList.remove('on');playLetter(Object.assign({},l,{a:0,id:null}))};g.appendChild(d)});$('box').classList.add('on')}
+$('bBox').onclick=()=>{if(WEB_ONLY_READ){openApp();return}openBox()};$('bBoxX').onclick=()=>{S.tap();$('box').classList.remove('on')};
+
+// ---- 9. Gruppenbrief: an mehrere @Namen auf einmal ----
+{const sd=$('bSend').onclick;$('bSend').onclick=async()=>{const raw=$('iTo').value.trim();const hs=raw.split(/[,;\s]+/).filter(Boolean);
+ if(hs.length<2||!hs.every(h=>h.startsWith('@')))return sd();ac();const x=$('iMsg').value.trim(),ink=INK.get(),sig=INK.sig(),xs=INK.txt(x);if(!xs&&!ink){$('iMsg').focus();return}if(!myH){openReg();return}
+ $('bSend').disabled=true;try{const miss=[],done=[];for(const h0 of hs){const h=cleanH(h0);const uid=await findH(h);if(!uid||uid===CL.uid){miss.push('@'+h);continue}const u=await userOf(uid);const k=chatKey(uid,u&&u.name||h,h);
+   const r=await cloudSend(uid,dn(k),xs,mote,arrival(),ink,sig,paper);upsert(k,{cid:r.id,dir:'out',m:mote,x:xs,p:paper,ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0,pm:EX.photo?1:0,vm:EX.voice?1:0});done.push(k)}
+  save();const mt=miss.length?fmt(XX().groupMiss,{h:miss.join(', ')}):'';if(!done.length&&mt)toast(mt);if(done.length){closeSheet();toast(fmt(XX().group,{n:done.length})+(mt?' · '+mt:''));S.paper();setTimeout(()=>voice(mote),300);renderList()}}
+ catch(e){console.warn(e);toast(ct().off)}finally{$('bSend').disabled=false}}}
+
+// ---- 10. Kleine Details: Jahreszeit am Fenster, Federn beim Landen ----
+const MON=new Date().getMonth(),SEASON=[11,0,1].includes(MON)?'winter':[2,3,4].includes(MON)?'spring':[8,9,10].includes(MON)?'autumn':'summer';
+const seasonFx=SEASON==='winter'?makePuffs(420,0xffffff,false):SEASON==='spring'?makePuffs(160,0xffc8dc,false):SEASON==='autumn'?makePuffs(120,0xe8892a,false):makePuffs(90,0xfff2a0,true);
+const seasonHolder=new THREE.Group();scene.add(seasonHolder);seasonHolder.add(seasonFx.pts);
+if(SEASON==='winter'){const cap=mk(new THREE.BoxGeometry(WW+.48,.035,.42),new THREE.MeshStandardMaterial({color:0xf8fbff,roughness:.9}),0,SILL_Y+.018,-.28);cap.receiveShadow=true;
+ for(let i=0;i<14;i++){const b=mk(new THREE.SphereGeometry(.05+Math.random()*.05,10,8),new THREE.MeshStandardMaterial({color:0xf8fbff,roughness:.9}),(Math.random()-.5)*(WW+.3),SILL_Y+.02,-.2-Math.random()*.25);b.scale.y=.35}}
+const feathers=[];const fGeo=new THREE.PlaneGeometry(.035,.09);fGeo.translate(0,.045,0);
+function dropFeathers(){if(!bird||!['dove','owl','phoenix'].includes(bird.userData.kind||letter&&letter.m))return;const col=letter.m==='owl'?0xb89a72:letter.m==='phoenix'?0xffa030:0xe8ecf2;
+ bird.getWorldPosition(_wp);for(let i=0;i<3;i++){const m=new THREE.Mesh(fGeo,new THREE.MeshStandardMaterial({color:col,side:THREE.DoubleSide,roughness:.8}));m.position.set(_wp.x+(Math.random()-.5)*.2,_wp.y+.1,_wp.z+(Math.random()-.5)*.2);scene.add(m);feathers.push({m,vx:(Math.random()-.5)*.15,ph:Math.random()*6,life:4})}}
+let lastPhase='';
+{const up=update;update=function(t,dt){up(t,dt);
+ // Jahreszeit draussen vor dem Fenster
+ const n=SEASON==='winter'?Math.ceil(60*dt):SEASON==='summer'?(mood&&stars.material.opacity>.5?(Math.random()<dt*6?1:0):0):(Math.random()<dt*5?1:0);
+ for(let i=0;i<n;i++){const x=(Math.random()-.5)*6,z=-.6-Math.random()*5;
+  if(SEASON==='winter')seasonFx.emit(1,x,2.4,z,{vy:-.35,vx:.05,spread:.08,s0:.025,s1:.035,life:7,a:.9,up:0,drag:1,jit:.1});
+  else if(SEASON==='summer')seasonFx.emit(1,x,.2+Math.random()*1.2,z,{spread:.1,s0:.02,s1:.05,life:3,a:.9,up:.02});
+  else seasonFx.emit(1,x,2.4,z,{vy:-.25,vx:.12,spread:.15,s0:.03,s1:.05,life:8,a:.95,up:0,drag:1,jit:.1})}
+ seasonFx.step(dt,seasonHolder);
+ if(phase==='land'&&lastPhase!=='land')dropFeathers();lastPhase=phase;
+ for(let i=feathers.length-1;i>=0;i--){const f=feathers[i];f.life-=dt;f.m.position.y-=dt*.12;f.m.position.x+=Math.sin(t*2+f.ph)*dt*.15+f.vx*dt;f.m.rotation.set(Math.sin(t*3+f.ph)*.8,t+f.ph,Math.cos(t*2+f.ph)*.6);
+  if(f.life<=0||f.m.position.y<SILL_Y-1){scene.remove(f.m);feathers.splice(i,1)}}}}
+setTimeout(()=>{if(window.__fp)Object.assign(window.__fp,{closeSheet,closeXP,playL:l=>playLetter(l)})},0);
 
 // ---------- Start ----------
 const clock=new THREE.Clock();let tt=0;
