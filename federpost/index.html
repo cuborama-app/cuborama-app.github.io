@@ -64,12 +64,12 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stro
 label{display:block;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:14px 2px 7px}
 input.f{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:16px;background:var(--card);color:var(--txt);font-family:inherit;outline:none}
 textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,cursive;font-size:25px;line-height:1.15;min-height:150px;resize:none;color:var(--ink);background:#f6ecd8;box-shadow:inset 0 0 40px rgba(140,100,50,.12);outline:none}
-.motes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.motes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .mo{border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;background:var(--card);text-align:center;font-size:12px;color:var(--mut)}
 .mo svg{width:34px;height:34px;display:block;margin:0 auto 6px;color:var(--txt);stroke-width:1.2}
 .mo b{display:block;color:var(--txt);font-weight:600;font-size:13px}
 .mo.on{border-color:var(--gold);background:rgba(216,183,122,.08)}.mo.on svg,.mo.on b{color:var(--gold2)}
-.mo.lock{opacity:.4}
+.mo.lock{opacity:.85}.mo.lock svg{opacity:.6}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:13px;background:var(--card)}
 .chip.on{border-color:var(--gold);color:var(--gold2);background:rgba(216,183,122,.1)}
@@ -78,6 +78,25 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 .sbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:1px solid var(--line);border-radius:25px;margin-top:10px;background:transparent;font-weight:600;font-size:15px}
 .hdl{font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;color:var(--gold,#e2c27c);text-align:center;margin:6px 0 2px}.hint{font-size:12px;color:var(--mut);margin-top:6px}.err{color:#ff8a8a;font-size:13px;min-height:18px;margin-top:8px}.atw{position:relative}.atw b{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:500}.atw .f{padding-left:30px}#bMe{display:none;font-weight:600;font-size:17px;font-family:Inter,sans-serif}
 .pad{display:block;width:100%;border-radius:6px;background:#f6ecd8;box-shadow:inset 0 0 40px rgba(140,100,50,.12);touch-action:none;cursor:crosshair}.padbar{display:flex;gap:8px;align-items:center;margin-top:8px}.padbar span:first-child{flex:1;font-size:12px;color:var(--mut)}#wr{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;background:#121017;padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom))}#wr.on{display:flex}.wrbar{display:flex;gap:8px;align-items:center;padding:4px 2px 10px}#wrSc{flex:1;overflow-y:auto;border-radius:6px}#wrHint{font-size:12px;color:var(--mut);text-align:center;padding-top:8px}#abc{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(5,5,10,.85);padding:16px}#abc.on{display:flex}.abcbox{width:min(100%,440px);max-height:100%;overflow-y:auto;background:#121017;border:1px solid var(--line);border-radius:22px;padding:16px 18px 18px}.abcbox p{color:var(--mut);font-size:14px;line-height:1.45;margin:4px 0 10px}.abcbar{display:flex;justify-content:space-between;align-items:baseline}#abcCh{font-family:Caveat,cursive;font-size:44px;color:var(--gold2)}#abcN{font-size:12px;color:var(--mut)}.abcprog{height:4px;border-radius:2px;background:var(--line);margin:4px 0 12px;overflow:hidden}.abcprog i{display:block;height:100%;width:0;background:var(--gold)}
+
+.pp-gold1{background:#fbf5e6!important;box-shadow:inset 0 0 0 7px #fbf5e6,inset 0 0 0 9px #c9a24a,inset 0 0 0 12px #fbf5e6,inset 0 0 0 13px #c9a24a,0 30px 70px rgba(0,0,0,.55)!important}
+.pp-gold2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cg fill='none' stroke='%23b8892e' stroke-width='1.6'%3E%3Cpath d='M4 66V20Q4 4 20 4h46'/%3E%3Cpath d='M10 60V24Q10 10 24 10h36'/%3E%3Cpath d='M18 18q14 4 18 18M18 18q4 14 18 18'/%3E%3C/g%3E%3Ccircle cx='18' cy='18' r='3' fill='%23b8892e'/%3E%3C/svg%3E") no-repeat top 6px left 6px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cg transform='translate(70 0) scale(-1 1)' fill='none' stroke='%23b8892e' stroke-width='1.6'%3E%3Cpath d='M4 66V20Q4 4 20 4h46'/%3E%3Cpath d='M10 60V24Q10 10 24 10h36'/%3E%3Cpath d='M18 18q14 4 18 18M18 18q4 14 18 18'/%3E%3C/g%3E%3Ccircle transform='translate(70 0) scale(-1 1)' cx='18' cy='18' r='3' fill='%23b8892e'/%3E%3C/svg%3E") no-repeat top 6px right 6px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cg transform='translate(0 70) scale(1 -1)' fill='none' stroke='%23b8892e' stroke-width='1.6'%3E%3Cpath d='M4 66V20Q4 4 20 4h46'/%3E%3Cpath d='M10 60V24Q10 10 24 10h36'/%3E%3Cpath d='M18 18q14 4 18 18M18 18q4 14 18 18'/%3E%3C/g%3E%3Ccircle transform='translate(0 70) scale(1 -1)' cx='18' cy='18' r='3' fill='%23b8892e'/%3E%3C/svg%3E") no-repeat bottom 6px left 6px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cg transform='translate(70 70) scale(-1 -1)' fill='none' stroke='%23b8892e' stroke-width='1.6'%3E%3Cpath d='M4 66V20Q4 4 20 4h46'/%3E%3Cpath d='M10 60V24Q10 10 24 10h36'/%3E%3Cpath d='M18 18q14 4 18 18M18 18q4 14 18 18'/%3E%3C/g%3E%3Ccircle transform='translate(70 70) scale(-1 -1)' cx='18' cy='18' r='3' fill='%23b8892e'/%3E%3C/svg%3E") no-repeat bottom 6px right 6px,radial-gradient(ellipse at center,#f4e4bd 0%,#e4c68e 100%)!important}
+.pp-gold3{background:radial-gradient(circle at 12% 8%,#f3d58a 0 1.2px,transparent 2.2px),radial-gradient(circle at 30% 22%,#f3d58a 0 1px,transparent 2px),radial-gradient(circle at 52% 10%,#f3d58a 0 1.6px,transparent 2.6px),radial-gradient(circle at 78% 18%,#f3d58a 0 1.1px,transparent 2.1px),radial-gradient(circle at 90% 40%,#f3d58a 0 1.3px,transparent 2.3px),radial-gradient(circle at 68% 52%,#f3d58a 0 1px,transparent 2px),radial-gradient(circle at 20% 48%,#f3d58a 0 1.4px,transparent 2.4px),radial-gradient(circle at 40% 70%,#f3d58a 0 1px,transparent 2px),radial-gradient(circle at 84% 76%,#f3d58a 0 1.5px,transparent 2.5px),radial-gradient(circle at 10% 88%,#f3d58a 0 1.1px,transparent 2.1px),radial-gradient(circle at 58% 90%,#f3d58a 0 1.2px,transparent 2.2px),radial-gradient(circle at 34% 36%,#f3d58a 0 0.8px,transparent 1.8px),radial-gradient(circle at 72% 32%,#f3d58a 0 0.9px,transparent 1.9px),linear-gradient(170deg,#1c2552,#0f1430)!important;color:#f1dfae!important;box-shadow:inset 0 0 0 6px #141a3c,inset 0 0 0 7px #c9a24a,0 30px 70px rgba(0,0,0,.6)!important}
+.pp-gold4{background:radial-gradient(circle at 8% 6%,rgba(201,162,74,.75) 0 2px,transparent 2.8px),radial-gradient(circle at 92% 10%,rgba(201,162,74,.75) 0 1.6px,transparent 2.4000000000000004px),radial-gradient(circle at 14% 94%,rgba(201,162,74,.75) 0 1.8px,transparent 2.6px),radial-gradient(circle at 88% 90%,rgba(201,162,74,.75) 0 2.2px,transparent 3.0px),radial-gradient(circle at 50% 4%,rgba(201,162,74,.75) 0 1.2px,transparent 2.0px),radial-gradient(circle at 4% 50%,rgba(201,162,74,.75) 0 1.3px,transparent 2.1px),radial-gradient(circle at 96% 55%,rgba(201,162,74,.75) 0 1.4px,transparent 2.2px),radial-gradient(circle at 60% 96%,rgba(201,162,74,.75) 0 1.1px,transparent 1.9000000000000001px),linear-gradient(160deg,#fbece7,#f2d6cf)!important;color:#5a2a3a!important;box-shadow:inset 0 0 0 8px transparent,inset 0 0 0 9px rgba(201,162,74,.8),0 30px 70px rgba(0,0,0,.55)!important}
+.pp-gold5{background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(201,162,74,.08) 22px 23px),linear-gradient(#15130f,#15130f)!important;color:#e9d6a6!important;box-shadow:inset 0 0 0 6px #15130f,inset 0 0 0 7px #c9a24a,inset 0 0 0 11px #15130f,inset 0 0 0 12px #c9a24a,0 30px 70px rgba(0,0,0,.6)!important}
+#paper.pp-gold3 #pMeta,#paper.pp-gold5 #pMeta{opacity:.6}
+.papers{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pch{flex:0 0 auto;width:74px;border:1px solid var(--line);border-radius:14px;padding:8px 4px;background:var(--card);text-align:center;font-size:11px;color:var(--mut);position:relative}
+.pch b{display:block;color:var(--txt);font-weight:600;font-size:11px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pch i{display:block;font-style:normal;font-size:10px;color:var(--gold2)}
+.pch.on{border-color:var(--gold);background:rgba(216,183,122,.08)}
+.psw{display:block;width:34px;height:44px;margin:0 auto;border-radius:3px;background:#f6ecd8;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.psw.pp-gold1,.psw.pp-gold3,.psw.pp-gold4,.psw.pp-gold5{box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px #c9a24a,0 2px 6px rgba(0,0,0,.4)!important}
+.psw.pp-gold2{background-size:14px 14px,14px 14px,14px 14px,14px 14px,auto!important;background-position:top 2px left 2px,top 2px right 2px,bottom 2px left 2px,bottom 2px right 2px,center!important}
+#byIc{display:flex;justify-content:center;gap:8px;margin:6px 0 8px}#byIc svg{width:56px;height:56px;color:var(--gold2);stroke-width:1.1}
+.mo i{display:block;font-style:normal;font-size:10px;color:var(--gold2);margin-top:2px}
+#app,#buy{z-index:12}
+
 #lnk{font-size:12px;color:var(--mut);word-break:break-all;max-height:3.6em;overflow:hidden;margin-top:10px}
 /* Erlebnis-Ebenen */
 #xp{position:fixed;inset:0;z-index:2}
@@ -115,7 +134,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <symbol id="i-dove" viewBox="0 0 32 32"><path d="M4 19c4 1 7 0 9.5-2.5L17 13c1.5-1.5 1.5-4 3.5-5.2 1.5-.9 3.5-.6 4.5.6l2.5.6-2.2 1.4c.2 3.6-1.8 7-5 8.8-1.8 1-3.8 1.4-5.8 1.3"/><path d="M13.5 16.5C11 13 8 11.5 4 11.5c1.5 3.5 4 5.4 7 6"/><path d="M14.5 18.5 9 24l-3 .5 1-2.8"/><circle cx="23.3" cy="9.3" r=".6"/></symbol>
  <symbol id="i-owl" viewBox="0 0 32 32"><path d="M8 5l3 4h10l3-4v13a8 8 0 0 1-16 0z"/><circle cx="12.5" cy="14" r="3"/><circle cx="19.5" cy="14" r="3"/><path d="M16 17.5l-1 1.5h2z"/><path d="M11 24c1.5 1.3 3.2 2 5 2s3.5-.7 5-2"/><path d="M13 29v-2M19 29v-2"/></symbol>
  <symbol id="i-smoke" viewBox="0 0 32 32"><path d="M10 27c-3-2-3-6 0-8s3-6 0-8"/><path d="M17 27c-3-2-3-6 0-8s3-6 0-8 3-6 0-7"/><path d="M24 27c-3-2-3-6 0-8"/></symbol>
- <symbol id="i-dragon" viewBox="0 0 32 32"><path d="M4 22c4-1 6-4 7-8l1-5 3 4 3-7 2 6 4-3-1 6c3 0 5 2 5 4-3-1-5 0-7 2-3 3-8 4-12 3"/><path d="M9 25c-2 1-3 3-3 4"/><circle cx="22.5" cy="17" r=".6"/></symbol>
+ <symbol id="i-phoenix" viewBox="0 0 32 32"><path d="M16 27c-2-3-2-6 0-9 2 3 2 6 0 9z"/><path d="M16 18c-5-1-9-5-12-11 4 1 7 3 9 6-1-4 0-7 3-10 3 3 4 6 3 10 2-3 5-5 9-6-3 6-7 10-12 11"/><path d="M13 27c-3 1-5 3-6 4M19 27c3 1 5 3 6 4"/></symbol><symbol id="i-butterfly" viewBox="0 0 32 32"><path d="M16 10v15"/><path d="M16 13c-3-6-9-8-11-6s0 8 6 9c-4 1-5 5-3 7s6 0 8-6"/><path d="M16 13c3-6 9-8 11-6s0 8-6 9c4 1 5 5 3 7s-6 0-8-6"/><path d="M15 9l-2-3M17 9l2-3"/></symbol><symbol id="i-dragon" viewBox="0 0 32 32"><path d="M4 22c4-1 6-4 7-8l1-5 3 4 3-7 2 6 4-3-1 6c3 0 5 2 5 4-3-1-5 0-7 2-3 3-8 4-12 3"/><path d="M9 25c-2 1-3 3-3 4"/><circle cx="22.5" cy="17" r=".6"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -154,6 +173,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <div class="chips" style="margin-top:10px"><button class="chip" id="bSig"><span id="tSig"></span></button></div>
  <div id="sigWrap" style="display:none;margin-top:8px"><canvas id="sigPad" class="pad"></canvas><div class="padbar"><span id="sigH"></span><button class="chip" id="bSClr"><span id="tSClr"></span></button></div></div>
  <label id="lBote"></label><div class="motes" id="motes"></div>
+ <label id="lPaper"></label><div class="papers" id="papers"></div>
  <label id="lWhen"></label><div class="chips" id="when"></div><input type="datetime-local" class="f" id="iAt" style="display:none;margin-top:8px">
  <button class="pbtn" id="bSend"><svg class="i"><use href="#i-seal"/></svg><span id="tSend"></span></button>
  <div id="done" style="display:none"><div id="lnk"></div><button class="pbtn" id="bShare"><svg class="i"><use href="#i-share"/></svg><span id="tShare"></span></button><button class="sbtn" id="bPrev"><svg class="i" style="width:18px;height:18px"><use href="#i-eye"/></svg><span id="tPrev"></span></button></div>
@@ -171,6 +191,10 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 <div id="abc"><div class="abcbox"><h3 id="abcT"></h3><p id="abcS"></p><div class="abcbar"><span id="abcCh"></span><span id="abcN"></span></div><div class="abcprog"><i id="abcP"></i></div>
  <canvas id="abcPad" class="pad"></canvas><div class="padbar" style="justify-content:space-between"><button class="chip" id="bAbcPrev"><span id="tAbcPrev"></span></button><button class="chip" id="bAbcClr"><span id="tAbcClr"></span></button><button class="chip" id="bAbcNext" style="border-color:var(--gold);color:var(--gold2)"><span id="tAbcNext"></span></button></div>
  <button class="pbtn" id="bAbcDone"><span id="tAbcDone"></span></button></div></div>
+<div class="sheet" id="buy"><div class="sh"><div class="grab"></div><div id="byIc"></div><h3 id="byT" style="text-align:center"></h3><p id="byS" style="color:var(--mut);font-size:14px;line-height:1.45;text-align:center;margin:4px 0 6px"></p>
+ <button class="pbtn" id="bBuy"><span id="tBuy"></span></button><button class="sbtn" id="bRestore"><span id="tRestore"></span></button><button class="sbtn" id="bByClose"><span id="tByClose"></span></button></div></div>
+<div class="sheet" id="app"><div class="sh"><div class="grab"></div><div style="display:flex;justify-content:center;margin:6px 0 8px"><svg class="i" style="width:56px;height:56px;color:var(--gold2)"><use href="#i-dove"/></svg></div><h3 id="apT" style="text-align:center"></h3><p id="apS" style="color:var(--mut);font-size:14px;line-height:1.45;text-align:center;margin:4px 0 6px"></p>
+ <div style="display:flex;flex-direction:column"><button class="pbtn" id="bApA"><span id="tApA"></span></button><button class="pbtn" id="bApI"><span id="tApI"></span></button></div><button class="sbtn" id="bApClose"><span id="tApClose"></span></button></div></div>
 <!-- Erlebnis -->
 <div class="xbar" id="xbar"><button class="ib gl" id="bXback"><svg class="i"><use href="#i-x"/></svg></button><button class="ib gl" id="bSnd2"><svg class="i"><use href="#i-snd"/></svg></button></div>
 <div id="note" class="gl"><div class="ic"><svg class="i" style="width:26px;height:26px"><use id="nIc" href="#i-dove"/></svg></div><div><strong id="nT"></strong><span id="nS"></span></div></div>
@@ -226,7 +250,7 @@ const S={flap:()=>nz(.09,{v:.09,f:700}),coo:()=>{osc(330,.35,{v:.07,to:270,att:.
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 function readLink(){const h=location.hash.slice(1);if(!h.startsWith('b='))return null;try{const o=JSON.parse(b64d(h.slice(2)));return o&&(o.x||o.i)?o:null}catch(e){return null}}
-function makeLink(o){return location.href.split('#')[0]+'#b='+b64e(JSON.stringify(Object.assign({f:o.f,t:o.t,x:o.x,m:o.m,a:o.a,c:o.c},o.ink?{i:o.ink}:{},o.sig?{s:o.sig}:{})))}
+function makeLink(o){return location.href.split('#')[0]+'#b='+b64e(JSON.stringify(Object.assign({f:o.f,t:o.t,x:o.x,m:o.m,a:o.a,c:o.c},o.ink?{i:o.ink}:{},o.sig?{s:o.sig}:{},o.p&&o.p!=='classic'?{p:o.p}:{})))}
 
 // ---------- 3D: Zimmer mit Fenster, Himmel draussen ----------
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(renderer.domElement);
@@ -394,6 +418,49 @@ function _poseBirdDragon(b,t,dt){const u=b.userData,fold=u.fold;
  if(phase!=='land'&&phase!=='knock'&&phase!=='open')dragonFireT=-9;
  pf.step(dt,b)}
 
+// ---------- Phönix: glühender Feuervogel ----------
+function makePhoenix(){const g=_makeBird('dove');const u=g.userData;
+ const fire=(c,e,ei)=>new THREE.MeshStandardMaterial({color:c,emissive:e,emissiveIntensity:ei,roughness:.4,metalness:.2,side:THREE.DoubleSide});
+ const mBody=fire(0xff6a1a,0xff3a00,.55),mWing=fire(0xffb02a,0xff6a00,.7),mBelly=fire(0xffd36a,0xffa000,.6);
+ g.traverse(o=>{if(!o.isMesh)return;const c=o.material&&o.material.color?o.material.color.getHex():0;
+  if(o.material.side===THREE.DoubleSide)o.material=mWing;else if(c===0xb8c2d2)o.material=mBelly;else if(c===0x9aa6b8||c===0x8a96aa||c===0x7c8aa2)o.material=mBody;else if(o.material.metalness>.5)o.material=mBelly});
+ // lange Schwanzfedern und Krone
+ for(let i=-2;i<=2;i++){const f=mk(new THREE.ConeGeometry(.025,.55,5),mWing,i*.04,-.06,-.48,u.body);f.rotation.x=-1.75+Math.abs(i)*.08;f.rotation.z=i*.12;f.scale.z=.35}
+ for(let i=-1;i<=1;i++){const c=mk(new THREE.ConeGeometry(.012,.11,5),mBelly,i*.025,.08,-.01,u.head);c.rotation.x=-.5;c.rotation.z=-i*.3}
+ const glow=new THREE.PointLight(0xff7a20,1.2,2.2,2);u.body.add(glow);
+ const pf=makePuffs(320,0xffc040,true);g.add(pf.pts);u.kind='phoenix';u.puffs=pf;u.glow=glow;return g}
+let phxBurst=-9;
+function posePhoenix(b,t,dt){_poseBird(b,t,dt);const u=b.userData,pf=u.puffs;u.body.getWorldPosition(_wp);u.glow.intensity=1+Math.sin(t*9)*.3;
+ if(phase==='fly'||phase==='far'){if(b.visible)pf.emit(Math.ceil(90*dt),_wp.x,_wp.y,_wp.z,{spread:.15,s0:.06,s1:.32,life:.9,a:.8,up:.25,jit:.08})}
+ else if(phase==='land'&&pt>.4&&phxBurst<0){phxBurst=0;S.fire()}
+ if(phxBurst>=0&&phxBurst<.8){phxBurst+=dt;pf.emit(Math.ceil(200*dt),_wp.x,_wp.y+.05,_wp.z,{vy:.9,spread:.9,s0:.06,s1:.4,life:.9,a:.9,up:.4,jit:.1})}
+ if(phase==='knock'&&Math.random()<dt*8)pf.emit(2,_wp.x,_wp.y,_wp.z,{vy:.25,spread:.15,s0:.04,s1:.16,life:.7,a:.7,up:.2,jit:.12});
+ if(phase!=='land'&&phase!=='knock'&&phase!=='open')phxBurst=-9;pf.step(dt,b)}
+
+// ---------- Schmetterlinge: ein Schwarm trägt den Brief ----------
+function wingTex(h){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(10,32,4,22,32,40);gr.addColorStop(0,'hsl('+h+',90%,72%)');gr.addColorStop(.7,'hsl('+(h+25)+',85%,52%)');gr.addColorStop(1,'hsl('+(h+40)+',70%,22%)');
+ g.fillStyle=gr;g.beginPath();g.moveTo(2,32);g.bezierCurveTo(10,0,60,0,58,22);g.bezierCurveTo(56,30,40,32,40,32);g.bezierCurveTo(56,40,52,62,30,60);g.bezierCurveTo(14,58,6,44,2,32);g.fill();
+ g.fillStyle='rgba(255,255,255,.75)';[[44,14],[38,48]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,4,0,7);g.fill()});const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const BF_TEX=[200,280,25,45,330].map(wingTex);
+function makeButterflies(){const g=new THREE.Group(),body=new THREE.Group(),head=new THREE.Group(),scroll=new THREE.Group();g.add(body);body.add(head);
+ const rollM=new THREE.MeshStandardMaterial({color:0xf3e0bd,roughness:.8});mk(new THREE.CylinderGeometry(.02,.02,.16,12),rollM,0,0,0,scroll).rotation.z=Math.PI/2;mk(new THREE.TorusGeometry(.022,.006,6,14),0xc8202a,0,0,0,scroll).rotation.y=Math.PI/2;body.add(scroll);
+ const flies=[],geo=new THREE.PlaneGeometry(.09,.09);geo.translate(.045,0,0);
+ for(let i=0;i<26;i++){const f=new THREE.Group(),m=new THREE.MeshBasicMaterial({map:BF_TEX[i%BF_TEX.length],transparent:true,side:THREE.DoubleSide,depthWrite:false,alphaTest:.05});
+  const L=new THREE.Mesh(geo,m),R=new THREE.Mesh(geo,m);R.scale.x=-1;f.add(L,R);const bd=mk(new THREE.CylinderGeometry(.006,.004,.07,5),0x2a1a10,0,0,0,f);bd.rotation.x=Math.PI/2;
+  const s=.7+Math.random()*.6;f.scale.setScalar(s);g.add(f);flies.push({f,L,R,ph:Math.random()*7,r:.12+Math.random()*.22,a:Math.random()*7,h:(Math.random()-.5)*.25,sp:.8+Math.random()*.8})}
+ g.userData={kind:'butterfly',body,head,wings:[],legs:[],scroll,owl:false,flap:0,fold:0,flies,spread:1};return g}
+function poseButterflies(b,t,dt){const u=b.userData;let R=1;
+ if(phase==='open'){u.spread=Math.min(6,u.spread+dt*(pt>1.6?2.2:.3))}else u.spread+=(1-u.spread)*Math.min(1,dt*2);
+ if(phase==='fly'||phase==='far')R=1.6;R*=u.spread;
+ u.flies.forEach((o,i)=>{const a=o.a+t*o.sp;o.f.position.set(Math.cos(a)*o.r*R,o.h*R+Math.sin(t*2+o.ph)*.05,Math.sin(a)*o.r*R*.7);
+  const w=Math.sin(t*22+o.ph)*1.1;o.L.rotation.y=w;o.R.rotation.y=-w;o.f.rotation.set(-.4,-a+Math.PI/2,0)})}
+const _mb2=makeBird;makeBird=function(kind){if(kind==='phoenix')return makePhoenix();if(kind==='butterfly')return makeButterflies();return _mb2(kind)};
+const _pb2=poseBird;poseBird=function(b,t,dt){const k=b.userData.kind;if(k==='phoenix'){posePhoenix(b,t,dt);return}if(k==='butterfly'){poseButterflies(b,t,dt);return}_pb2(b,t,dt)};
+CNM.de.phoenix='Ein Phönix';CNM.en.phoenix='A phoenix';CNM.fr.phoenix='Un phénix';CNM.it.phoenix='Una fenice';CNM.es.phoenix='Un fénix';
+CNM.de.butterfly='Ein Schmetterlingsschwarm';CNM.en.butterfly='A swarm of butterflies';CNM.fr.butterfly='Un essaim de papillons';CNM.it.butterfly='Uno sciame di farfalle';CNM.es.butterfly='Un enjambre de mariposas';
+S.flutter=()=>[1320,1568,1760,2093].forEach((f,i)=>osc(f,.5,{type:'sine',v:.05,delay:i*.09}));
+const _voice=voice;voice=function(m){if(m==='phoenix'){S.fire();setTimeout(()=>osc(880,.6,{type:'triangle',v:.12,to:1320,att:.05}),200)}else if(m==='butterfly')S.flutter();else _voice(m)};
+
 // ---------- Szenen-Stimmung: Tag (Taube) / Nacht (Eule) ----------
 function mood(night){const g=skyC.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);
  if(night){gr.addColorStop(0,'#03050f');gr.addColorStop(.45,'#0a1230');gr.addColorStop(.7,'#1a2148');gr.addColorStop(1,'#0a0f22')}
@@ -461,7 +528,7 @@ function playLetter(l){letter=l;if(l.a&&l.a>Date.now())startWait();else startArr
 // ---------- Chats (lokal gespeichert) ----------
 const COLS=[['#f0d7a4','#c99a5a'],['#e8c3c8','#b07a8a'],['#c8d8e8','#7a9ab8'],['#d0e0c0','#8aa87a'],['#e0d0f0','#9a82c0'],['#f0c8a8','#c08060']];
 let me=LS.getItem('fp_me')||'',DB=null,curChat=null;
-function load(){try{DB=JSON.parse(LS.getItem('fp_db'))}catch(e){}if(!DB){DB={};const now=Date.now(),H=3600000;
+function load(){try{DB=JSON.parse(LS.getItem('fp_db'))}catch(e){}if(!DB){DB={};const now=Date.now(),H=3600000;if(WEB_ONLY_READ){save();return}
   const tm=new Date();tm.setDate(tm.getDate()+1);tm.setHours(6,0,0,0);
   add('Lea',{dir:'in',m:'dove',x:'Guten Morgen! Ich hoffe, die Taube hat dich nicht zu früh geweckt. Freue mich auf Samstag!',a:now-20*H,c:now-30*H,op:1});
   add('Lea',{dir:'out',m:'dove',x:'Liebe Lea,\nmorgen früh klopft es an deinem Fenster.',a:+tm,c:now-.2*H});
@@ -502,13 +569,13 @@ let mote='dove',whenK='m6',lastL=null;
 function openSheet(to){$('sheet').classList.add('on');$('done').style.display='none';$('bSend').style.display='flex';$('iTo').value=to||'';$('toWrap').style.display=to?'none':'block';$('meWrap').style.display=me?'none':'block';$('iMsg').value='';sheetTexts();setTimeout(()=>(to?$('iMsg'):$('iTo')).focus(),350)}
 function closeSheet(){$('sheet').classList.remove('on')}
 function sheetTexts(){$('shT').textContent=T.neu;$('lMe').textContent={de:'Dein Name',en:'Your name',fr:'Ton prénom',it:'Il tuo nome',es:'Tu nombre'}[lang];$('lTo').textContent=T.to;$('iTo').placeholder=ct().toPh;inkTexts();$('lMsg').textContent=T.msg;$('iMsg').placeholder=T.ph;$('lBote').textContent=T.bote;$('lWhen').textContent=T.when;$('tSend').textContent=T.send;$('tShare').textContent=T.share;$('tPrev').textContent=T.prev;$('tClose').textContent=T.close;
- const ms=$('motes');ms.innerHTML='';['dove','owl','smoke','dragon'].forEach(k=>{const lock=false;const b=document.createElement('button');b.className='mo'+(k===mote?' on':'')+(lock?' lock':'');b.innerHTML=ICON(k)+'<b>'+T.M[k][0]+'</b>'+T.M[k][1];
-  b.onclick=()=>{if(lock){toast(T.soon);return}S.tap();mote=k;whenK=k==='owl'?(whenK==='m6'?'mid':whenK):(whenK==='mid'?'m6':whenK);sheetTexts()};ms.appendChild(b)});
+ const ms=$('motes');ms.innerHTML='';['dove','owl','dragon','phoenix','butterfly'].forEach(k=>{const lock=!owns(k);const b=document.createElement('button');b.className='mo'+(k===mote?' on':'')+(lock?' lock':'');b.innerHTML=ICON(k)+'<b>'+T.M[k][0]+'</b>'+(lock?'<i>'+priceOf(k)+'</i>':T.M[k][1]);
+  b.onclick=()=>{if(lock){S.tap();openBuy(k,()=>{mote=k;sheetTexts()});return}S.tap();mote=k;whenK=k==='owl'?(whenK==='m6'?'mid':whenK):(whenK==='mid'?'m6':whenK);sheetTexts()};ms.appendChild(b)});
  const w=$('when');w.innerHTML='';[['now',T.now],[mote==='owl'?'mid':'m6',mote==='owl'?T.mid:T.m6],['own',T.own]].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(k===whenK?' on':'');b.textContent=t;b.onclick=()=>{S.tap();whenK=k;sheetTexts()};w.appendChild(b)});
- $('iAt').style.display=whenK==='own'?'block':'none'}
+ $('iAt').style.display=whenK==='own'?'block':'none';paperTexts()}
 function arrival(){const d=new Date();if(whenK==='m6'){d.setDate(d.getDate()+1);d.setHours(6,0,0,0);return+d}if(whenK==='mid'){d.setDate(d.getDate()+1);d.setHours(0,0,0,0);return+d}if(whenK==='own'&&$('iAt').value)return+new Date($('iAt').value);return Date.now()}
 $('bSend').onclick=()=>{ac();if(!me){const v=$('iMe').value.trim();if(!v){$('iMe').focus();return}me=v;LS.setItem('fp_me',me)}const to=$('iTo').value.trim(),x=$('iMsg').value.trim();if(!to){$('iTo').focus();return}const ink=INK.get(),sig=INK.sig(),xs=INK.txt(x);if(!xs&&!ink){$('iMsg').focus();return}if(ink.length>INK_MAX){toast(IT().big);return}
- lastL=add(to,{dir:'out',m:mote,x:xs,ink,sig,a:arrival(),c:Date.now(),f:me,t:to});save();$('lnk').textContent=makeLink(lastL);$('bSend').style.display='none';$('done').style.display='block';S.paper();setTimeout(()=>voice(mote),300);if(curChat===to)renderChat()};
+ lastL=add(to,{dir:'out',m:mote,x:xs,p:paper,ink,sig,a:arrival(),c:Date.now(),f:me,t:to});save();$('lnk').textContent=makeLink(lastL);$('bSend').style.display='none';$('done').style.display='block';S.paper();setTimeout(()=>voice(mote),300);if(curChat===to)renderChat()};
 $('bShare').onclick=async()=>{const url=makeLink(lastL);try{if(navigator.share){await navigator.share({title:'Federpost',text:T.M[lastL.m][0]+' → '+lastL.t,url});return}}catch(e){}try{await navigator.clipboard.writeText(url);toast(T.copied)}catch(e){toast(url)}};
 $('bPrev').onclick=()=>{closeSheet();playLetter(Object.assign({},lastL,{id:null}))};
 $('bClose').onclick=()=>{closeSheet();if(curChat)renderChat();renderList()};
@@ -663,17 +730,17 @@ inkTexts();
 
 // ---- Beim Öffnen: Handschrift entsteht Strich für Strich ----
 let inkAnim=0;
-function animInk(c,strokes,ar,dur,lwF,done){c.style.display='block';const W=fitCanvas(c,ar),ctx=c.getContext('2d'),N=inkPts(strokes),t0=performance.now();let last=0;
- cancelAnimationFrame(inkAnim);(function step(t){const u=Math.min(1,(t-t0)/dur),n=Math.ceil(N*u);ctx.clearRect(0,0,c.width,c.height);inkDraw(ctx,strokes,W,n,W*lwF);if(n-last>25){last=n;S.pen()}if(u<1&&phase==='open')inkAnim=requestAnimationFrame(step);else done&&done()})(t0)}
-const _sh=showLetter;showLetter=function(){const l=letter,ink=inkDec(l.ink),sig=inkDec(l.sig);$('pInk').style.display='none';$('pSig').style.display='none';$('tReply').textContent=T.reply||'';_sh();tip('');$('pTxt').style.display=(l.x||!l.ink)?'':'none';
+function animInk(c,strokes,ar,dur,lwF,done,col){c.style.display='block';const W=fitCanvas(c,ar),ctx=c.getContext('2d'),N=inkPts(strokes),t0=performance.now();let last=0;
+ cancelAnimationFrame(inkAnim);(function step(t){const u=Math.min(1,(t-t0)/dur),n=Math.ceil(N*u);ctx.clearRect(0,0,c.width,c.height);inkDraw(ctx,strokes,W,n,W*lwF,col);if(n-last>25){last=n;S.pen()}if(u<1&&phase==='open')inkAnim=requestAnimationFrame(step);else done&&done()})(t0)}
+const _sh=showLetter;showLetter=function(){const l=letter,ink=inkDec(l.ink),sig=inkDec(l.sig),pp=PINK[l.p]?l.p:'classic',col=PINK[pp];const pe=$('paper');[...pe.classList].filter(c=>c.startsWith('pp-')).forEach(c=>pe.classList.remove(c));pe.classList.add('pp-'+pp);$('pInk').style.display='none';$('pSig').style.display='none';$('tReply').textContent=T.reply||'';_sh();tip('');$('pTxt').style.display=(l.x||!l.ink)?'':'none';
  if(!ink.length&&!sig.length)return;
- const drawSig=()=>{if(sig.length)setTimeout(()=>animInk($('pSig'),sig,SIG_AR,1400,.012),300)};
- if(ink.length){setTimeout(()=>{if(phase!=='open')return;animInk($('pInk'),ink,inkAR(l.ink),Math.min(14000,Math.max(2500,inkPts(ink)*8)),.0065,()=>{if(!l.x)drawSig()})},900);if(l.x)setTimeout(drawSig,900+l.x.length*45)}
+ const drawSig=()=>{if(sig.length)setTimeout(()=>animInk($('pSig'),sig,SIG_AR,1400,.012,null,col),300)};
+ if(ink.length){setTimeout(()=>{if(phase!=='open')return;animInk($('pInk'),ink,inkAR(l.ink),Math.min(14000,Math.max(2500,inkPts(ink)*8)),.0065,()=>{if(!l.x)drawSig()},col)},900);if(l.x)setTimeout(drawSig,900+l.x.length*45)}
  else setTimeout(drawSig,900+(l.x||'').length*45)};
 const _rx=resetXP;resetXP=function(){cancelAnimationFrame(inkAnim);$('pInk').style.display='none';$('pSig').style.display='none';_rx()};
 // Kleine Vorschau im Chat
 const inkCache=new Map();
-function inkImg(l){if(!l.ink)return'';let u=inkCache.get(l.ink);if(!u){const ar=Math.min(inkAR(l.ink),2),c=document.createElement('canvas');c.width=480;c.height=Math.round(480*ar);const x=c.getContext('2d');x.fillStyle='#f6ecd8';x.fillRect(0,0,c.width,c.height);inkDraw(x,inkDec(l.ink),480,null,480*.0075);u=c.toDataURL('image/jpeg',.8);inkCache.set(l.ink,u)}
+function inkImg(l){if(!l.ink)return'';let u=inkCache.get(l.ink+(l.p||''));if(!u){const ar=Math.min(inkAR(l.ink),2),c=document.createElement('canvas');c.width=480;c.height=Math.round(480*ar);const x=c.getContext('2d');const pp=PINK[l.p]?l.p:'classic';x.fillStyle=PBG[pp];x.fillRect(0,0,c.width,c.height);inkDraw(x,inkDec(l.ink),480,null,480*.0075,PINK[pp]);u=c.toDataURL('image/jpeg',.8);inkCache.set(l.ink+(l.p||''),u)}
  return'<img src="'+u+'" alt="" style="width:100%;max-width:240px;display:block;border-radius:6px;margin-bottom:6px">'}
 
 
@@ -722,9 +789,9 @@ $('bInv').onclick=async()=>{const url=location.href.split('#')[0]+'#u='+myH,text
 // Senden
 async function findH(h){const C=await cloud();const s=await C.F.getDoc(C.F.doc(C.db,'handles',h));return s.exists()?s.data().uid:null}
 async function userOf(uid){const C=await cloud();try{const s=await C.F.getDoc(C.F.doc(C.db,'users',uid));return s.exists()?s.data():null}catch(e){return null}}
-async function cloudSend(uid,toName,x,m,a,ink,sig){const C=await cloud(),F=C.F;const id=F.doc(F.collection(C.db,'letters')).id;const at=F.Timestamp.fromMillis(Math.max(a,Date.now()+20000));
+async function cloudSend(uid,toName,x,m,a,ink,sig,pap){const C=await cloud(),F=C.F;const id=F.doc(F.collection(C.db,'letters')).id;const at=F.Timestamp.fromMillis(Math.max(a,Date.now()+20000));
  const b=F.writeBatch(C.db);b.set(F.doc(C.db,'letters',id),{from:C.uid,fromName:me.slice(0,40),to:uid,toName:String(toName).slice(0,40),carrier:m,sentAt:F.serverTimestamp(),arriveAt:at,opened:false});
- const bd={from:C.uid,to:uid,arriveAt:at,text:x};if(ink)bd.ink=ink;if(sig)bd.sig=sig;b.set(F.doc(C.db,'bodies',id),bd);await b.commit();return{id,a:at.toMillis()}}
+ const bd={from:C.uid,to:uid,arriveAt:at,text:x};if(ink)bd.ink=ink;if(sig)bd.sig=sig;if(pap&&pap!=='classic')bd.paper=pap;b.set(F.doc(C.db,'bodies',id),bd);await b.commit();return{id,a:at.toMillis()}}
 function chatKey(uid,nm,h){const k='u:'+uid;if(!DB[k])DB[k]={col:Object.keys(DB).length%COLS.length,L:[]};DB[k].uid=uid;if(nm)DB[k].nm=nm;if(h)DB[k].h=h;return k}
 function upsert(k,l){const L=DB[k].L;const o=L.find(x=>x.cid===l.cid);if(o){Object.assign(o,l,{x:l.x||o.x,op:Math.max(o.op||0,l.op||0)});return o}l.id=Math.random().toString(36).slice(2,10);l.k=k;L.push(l);return l}
 const _send=$('bSend').onclick;
@@ -735,7 +802,7 @@ $('bSend').onclick=async()=>{const raw=$('iTo').value.trim(),x=$('iMsg').value.t
  const c=ct();$('bSend').disabled=true;
  try{let uid,k;if(toKey){k=toKey;uid=DB[k].uid}else{uid=await findH(h);if(!uid){toast(fmt(c.noH,{h}));$('iTo').value=h;$('bSend').disabled=false;return}const u=await userOf(uid);k=chatKey(uid,u&&u.name||h,h)}
   if(uid===CL.uid){$('bSend').disabled=false;return}
-  const r=await cloudSend(uid,dn(k),xs,mote,arrival(),ink,sig);lastL=upsert(k,{cid:r.id,dir:'out',m:mote,x:xs,ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0});save();
+  const r=await cloudSend(uid,dn(k),xs,mote,arrival(),ink,sig,paper);lastL=upsert(k,{cid:r.id,dir:'out',m:mote,x:xs,p:paper,ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0});save();
   closeSheet();toast(fmt(c.sent,{h:DB[k].h||dn(k)}));S.paper();setTimeout(()=>voice(mote),300);openChat(k)}
  catch(e){console.warn(e);toast(c.off)}finally{$('bSend').disabled=false}};
 // Empfangen
@@ -750,9 +817,9 @@ async function startSync(){if(synced||!myH)return;synced=true;try{const C=await 
 function arm(l){if(timers.has(l.cid))return;const ms=l.a-Date.now();if(ms<=0){if(!l.x&&!l.ink)ensureBody(l);return}if(ms>20*864e5)return;
  timers.set(l.cid,setTimeout(()=>{timers.delete(l.cid);ensureBody(l).then(()=>{if(!$('xbar').classList.contains('on')){note(ct().arr,fmt(T.nS,{f:l.f||'?'}),l.m);voice(l.m);renderList();if(curChat)renderChat()}})},ms+1500))}
 function ensureBody(l){if(l.x||l.ink)return Promise.resolve(l);if(bodyP.has(l.cid))return bodyP.get(l.cid);
- const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
+ const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';l.p=d.paper||'';saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
  bodyP.set(l.cid,p);return p}
-function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig}}save()}
+function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig;o.p=l.p}}save()}
 // Erlebnis anpassen: Inhalt kommt erst bei Ankunft vom Server
 const _pl=playLetter;playLetter=function(l){_pl(l);$('bSkip').style.display=(l.cid&&l.dir==='in')?'none':''};
 const _sa=startArrival;startArrival=function(){if(letter&&letter.cid&&!letter.x&&!letter.ink)ensureBody(letter);return _sa()};
@@ -764,12 +831,87 @@ meBtn();if(myH)startSync();
 {const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m){const h=m[1];history.replaceState(null,'',location.pathname+location.search);const go=()=>{openSheet('');$('iTo').value='@'+h;$('iMsg').focus()};setTimeout(()=>myH?go():openReg(go),500)}
  else if(!myH&&!readLink())setTimeout(()=>{if(!$('xbar').classList.contains('on'))openReg()},1800)}
 
+
+// ---------- Laden: Boten und goldenes Briefpapier (RevenueCat in der App) + Weg in den Store ----------
+const APPX=window.Capacitor,IS_APP=!!(APPX&&APPX.isNativePlatform&&APPX.isNativePlatform()),APP_OS=IS_APP?APPX.getPlatform():'web';
+const RC_KEYS={android:'HIER_EINSETZEN',ios:'HIER_EINSETZEN'};
+const STORE={android:'https://play.google.com/store/apps/details?id=ch.samber.federpost',ios:''};// iOS-Link kommt, sobald die App bei Apple ist
+const PROD={dragon:'federpost_dragon',phoenix:'federpost_phoenix',butterfly:'federpost_butterfly',gold:'federpost_gold_papers'};
+const PRICE='CHF 1.00';
+const SHT={
+ de:{buyT:'Freischalten',buyBtn:'Für {p} kaufen',owned:'Gehört dir',wait:'Einen Moment …',err:'Kauf gerade nicht möglich. Versuch es später nochmals.',test:'Testmodus: gratis freigeschaltet',restore:'Käufe wiederherstellen',restored:'Käufe wiederhergestellt',none:'Keine Käufe gefunden',
+  dragon:'Ein Drache landet auf dem Fensterbrett, speit Feuer und bringt deinen Brief.',phoenix:'Ein glühender Phönix fliegt mit einem Feuerschweif heran.',butterfly:'Ein bunter Schwarm Schmetterlinge trägt deinen Brief bis ins Zimmer.',gold:'5 goldene Briefpapiere: Goldrand, Pergament, Sternennacht, Rosé und Art déco.',
+  paper:'Briefpapier',appT:'Antworten mit der Federpost-App',appS:'Lies deinen Brief hier. Antworten, Briefe schicken und den Vogel ans Fenster klopfen lassen geht mit der Gratis-App.',appBtnA:'Bei Google Play laden',appBtnI:'Im App Store laden',appSoon:'Bald im App Store',close:'Schliessen',
+  P:{classic:'Klassisch',gold1:'Goldrand',gold2:'Pergament',gold3:'Sternennacht',gold4:'Rosé',gold5:'Art déco'},Mx:{phoenix:['Phönix','glühend'],butterfly:['Falter','bunt']}},
+ en:{buyT:'Unlock',buyBtn:'Buy for {p}',owned:'Yours',wait:'One moment …',err:'Purchase not possible right now. Please try again later.',test:'Test mode: unlocked for free',restore:'Restore purchases',restored:'Purchases restored',none:'No purchases found',
+  dragon:'A dragon lands on the windowsill, breathes fire and brings your letter.',phoenix:'A glowing phoenix flies in with a tail of fire.',butterfly:'A colourful swarm of butterflies carries your letter right into the room.',gold:'5 golden letter papers: gold edge, parchment, starry night, rosé and art deco.',
+  paper:'Paper',appT:'Reply with the Federpost app',appS:'Read your letter here. To reply, send letters and have the bird knock on the window, get the free app.',appBtnA:'Get it on Google Play',appBtnI:'Download on the App Store',appSoon:'Coming soon to the App Store',close:'Close',
+  P:{classic:'Classic',gold1:'Gold edge',gold2:'Parchment',gold3:'Starry night',gold4:'Rosé',gold5:'Art deco'},Mx:{phoenix:['Phoenix','glowing'],butterfly:['Butterflies','colourful']}},
+ fr:{buyT:'Débloquer',buyBtn:'Acheter pour {p}',owned:'À toi',wait:'Un instant …',err:'Achat impossible pour le moment. Réessaie plus tard.',test:'Mode test : débloqué gratuitement',restore:'Restaurer les achats',restored:'Achats restaurés',none:'Aucun achat trouvé',
+  dragon:'Un dragon se pose sur le rebord de la fenêtre, crache du feu et t’apporte la lettre.',phoenix:'Un phénix ardent arrive avec une traînée de feu.',butterfly:'Un essaim de papillons colorés porte ta lettre jusque dans la pièce.',gold:'5 papiers à lettres dorés : bord doré, parchemin, nuit étoilée, rosé et art déco.',
+  paper:'Papier',appT:'Réponds avec l’app Federpost',appS:'Lis ta lettre ici. Pour répondre, envoyer des lettres et faire frapper l’oiseau à la fenêtre, prends l’app gratuite.',appBtnA:'Télécharger sur Google Play',appBtnI:'Télécharger dans l’App Store',appSoon:'Bientôt dans l’App Store',close:'Fermer',
+  P:{classic:'Classique',gold1:'Bord doré',gold2:'Parchemin',gold3:'Nuit étoilée',gold4:'Rosé',gold5:'Art déco'},Mx:{phoenix:['Phénix','ardent'],butterfly:['Papillons','colorés']}},
+ it:{buyT:'Sblocca',buyBtn:'Compra per {p}',owned:'Tuo',wait:'Un momento …',err:'Acquisto non possibile al momento. Riprova più tardi.',test:'Modalità test: sbloccato gratis',restore:'Ripristina acquisti',restored:'Acquisti ripristinati',none:'Nessun acquisto trovato',
+  dragon:'Un drago atterra sul davanzale, sputa fuoco e ti porta la lettera.',phoenix:'Una fenice ardente arriva con una scia di fuoco.',butterfly:'Uno sciame di farfalle colorate porta la tua lettera fin dentro la stanza.',gold:'5 carte da lettera dorate: bordo d’oro, pergamena, notte stellata, rosé e art déco.',
+  paper:'Carta',appT:'Rispondi con l’app Federpost',appS:'Leggi qui la tua lettera. Per rispondere, inviare lettere e far bussare l’uccello alla finestra, scarica l’app gratuita.',appBtnA:'Scarica da Google Play',appBtnI:'Scarica dall’App Store',appSoon:'Presto nell’App Store',close:'Chiudi',
+  P:{classic:'Classica',gold1:'Bordo d’oro',gold2:'Pergamena',gold3:'Notte stellata',gold4:'Rosé',gold5:'Art déco'},Mx:{phoenix:['Fenice','ardente'],butterfly:['Farfalle','colorate']}},
+ es:{buyT:'Desbloquear',buyBtn:'Comprar por {p}',owned:'Tuyo',wait:'Un momento …',err:'No se puede comprar ahora. Inténtalo más tarde.',test:'Modo de prueba: desbloqueado gratis',restore:'Restaurar compras',restored:'Compras restauradas',none:'No se encontraron compras',
+  dragon:'Un dragón aterriza en la ventana, escupe fuego y te trae la carta.',phoenix:'Un fénix ardiente llega con una estela de fuego.',butterfly:'Un enjambre de mariposas de colores lleva tu carta hasta la habitación.',gold:'5 papeles de carta dorados: borde dorado, pergamino, noche estrellada, rosé y art déco.',
+  paper:'Papel',appT:'Responde con la app Federpost',appS:'Lee aquí tu carta. Para responder, enviar cartas y que el pájaro llame a la ventana, descarga la app gratis.',appBtnA:'Descargar en Google Play',appBtnI:'Descargar en el App Store',appSoon:'Pronto en el App Store',close:'Cerrar',
+  P:{classic:'Clásico',gold1:'Borde dorado',gold2:'Pergamino',gold3:'Noche estrellada',gold4:'Rosé',gold5:'Art déco'},Mx:{phoenix:['Fénix','ardiente'],butterfly:['Mariposas','colores']}}};
+function SH(){return SHT[lang]||SHT.en}
+Object.keys(L).forEach(k=>{const x=(SHT[k]||SHT.en).Mx;L[k].M.phoenix=x.phoenix;L[k].M.butterfly=x.butterfly});
+const FREE_M=['dove','owl'],PAID_M=['dragon','phoenix','butterfly'],PAPERS=['classic','gold1','gold2','gold3','gold4','gold5'];
+let OWN=[];try{OWN=JSON.parse(LS.getItem('fp_own')||'[]')||[]}catch(e){OWN=[]}
+const owns=k=>FREE_M.includes(k)||k==='classic'||OWN.includes(k)||(k.startsWith('gold')&&OWN.includes('gold'));
+function grant(k){if(!OWN.includes(k)){OWN.push(k);LS.setItem('fp_own',JSON.stringify(OWN))}}
+const IAP={on:false,P:null,prods:{},busy:false};
+const rcOff=()=>!RC_KEYS[APP_OS]||RC_KEYS[APP_OS].includes('HIER_EINSETZEN');
+function applyCI(ci){if(!ci)return;const tx=(ci.nonSubscriptionTransactions||[]).map(t=>t.productIdentifier).concat(ci.allPurchasedProductIdentifiers||[]);for(const k in PROD)if(tx.includes(PROD[k]))grant(k)}
+async function iapInit(){if(!IS_APP||rcOff())return;const P=APPX.Plugins&&APPX.Plugins.Purchases;if(!P)return;
+ try{await P.configure({apiKey:RC_KEYS[APP_OS]});IAP.P=P;IAP.on=true;const r=await P.getCustomerInfo();applyCI(r.customerInfo)}catch(e){console.warn('IAP',e);return}
+ try{const r=await P.getProducts({productIdentifiers:Object.values(PROD),type:'NON_SUBSCRIPTION'});(r.products||[]).forEach(x=>IAP.prods[x.identifier]=x)}catch(e){console.warn('IAP products',e)}}
+const priceOf=k=>{const p=IAP.prods[PROD[k]];return p&&p.priceString?p.priceString:PRICE};
+const isCancel=e=>!!e&&(e.code==='1'||e.code===1||e.userCancelled||(e.data&&e.data.userCancelled));
+async function buy(k,ok){if(!IS_APP){openApp();return}
+ if(rcOff()){grant(k);toast(SH().test);ok&&ok();return}// Solange die Käufe nicht eingerichtet sind: Testmodus
+ const pr=IAP.prods[PROD[k]];if(!IAP.on||!pr){toast(SH().err);return}if(IAP.busy)return;IAP.busy=true;toast(SH().wait);
+ try{const r=await IAP.P.purchaseStoreProduct({product:pr});applyCI(r.customerInfo);grant(k);S.chime();ok&&ok()}catch(e){if(!isCancel(e)){console.warn('Kauf',e);toast(SH().err)}}finally{IAP.busy=false}}
+async function restoreBuys(){if(!IS_APP||!IAP.on){toast(SH().none);return}toast(SH().wait);try{const n=OWN.length;const r=await IAP.P.restorePurchases();applyCI(r.customerInfo);toast(OWN.length>n?SH().restored:SH().none)}catch(e){toast(SH().err)}}
+// Kauf-Fenster
+let buyK=null,buyOk=null;
+function openBuy(k,ok){buyK=k;buyOk=ok;const t=SH();$('byT').textContent=k==='gold'?'✦ '+t.paper+' Gold':T.M[k][0];$('byS').textContent=t[k];$('tBuy').textContent=fmt(t.buyBtn,{p:priceOf(k)});$('tByClose').textContent=t.close;$('tRestore').textContent=t.restore;
+ $('byIc').innerHTML=k==='gold'?PAPERS.slice(1).map(p=>'<span class="psw pp-'+p+'"></span>').join(''):ICON(k);$('buy').classList.add('on')}
+$('bBuy').onclick=()=>{const k=buyK,ok=buyOk;buy(k,()=>{$('buy').classList.remove('on');ok&&ok()})};
+$('bByClose').onclick=()=>$('buy').classList.remove('on');$('buy').onclick=e=>{if(e.target.id==='buy')$('buy').classList.remove('on')};
+$('bRestore').onclick=()=>restoreBuys();
+// Store-Fenster (Browser: lesen ja, antworten in der App)
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function openApp(){const t=SH();$('apT').textContent=t.appT;$('apS').textContent=t.appS;$('tApClose').textContent=t.close;
+ const a=$('bApA'),i=$('bApI');$('tApA').textContent=t.appBtnA;$('tApI').textContent=STORE.ios?t.appBtnI:t.appSoon;i.disabled=!STORE.ios;
+ a.style.order=isIOS?2:1;i.style.order=isIOS?1:2;$('app').classList.add('on')}
+$('bApA').onclick=()=>{location.href=STORE.android};$('bApI').onclick=()=>{if(STORE.ios)location.href=STORE.ios};
+$('bApClose').onclick=()=>$('app').classList.remove('on');$('app').onclick=e=>{if(e.target.id==='app')$('app').classList.remove('on')};
+// Im Browser: alles was schreibt, führt zur App (zum Testen: Adresse mit ?web=1)
+const WEB_ONLY_READ=!IS_APP&&!/[?&]web=1/.test(location.search)&&LS.getItem('fp_webdev')!=='1';
+if(/[?&]web=1/.test(location.search))LS.setItem('fp_webdev','1');
+if(WEB_ONLY_READ){openReg=function(){openApp()};const gate=id=>{const el=$(id),f=el.onclick;el.onclick=e=>{S.tap();openApp()}};['bNewC','bWrite','bReply','bMe'].forEach(gate)}
+// Briefpapier
+let paper='classic';
+function paperTexts(){const t=SH(),b=$('papers');if(!b)return;$('lPaper').textContent=t.paper;b.innerHTML='';
+ PAPERS.forEach(p=>{const e=document.createElement('button');const lk=!owns(p);e.className='pch'+(p===paper?' on':'')+(lk?' lock':'');e.innerHTML='<span class="psw pp-'+p+'"></span><b>'+t.P[p]+'</b>'+(lk?'<i>'+priceOf('gold')+'</i>':'');
+  e.onclick=()=>{S.tap();if(lk){openBuy('gold',()=>{paper=p;paperTexts()});return}paper=p;paperTexts()};b.appendChild(e)})}
+iapInit().then(()=>{if($('sheet').classList.contains('on')){sheetTexts()}});
+
+const PINK={classic:'#1e2747',gold1:'#2a2a4a',gold2:'#3a2412',gold3:'#f3d58a',gold4:'#5a2a3a',gold5:'#e2bf6e'};
+const PBG={classic:'#f6ecd8',gold1:'#fbf5e6',gold2:'#ead39f',gold3:'#141a3c',gold4:'#f7e4de',gold5:'#15130f'};
+
 // ---------- Start ----------
 const clock=new THREE.Clock();let tt=0;
 function frame(){const dt=Math.min(clock.getDelta(),.05);tt+=dt;if($('xbar').classList.contains('on')){update(tt,dt);renderer.render(scene,camera)}requestAnimationFrame(frame)}
 mood(false);load();texts();requestAnimationFrame(frame);
 setInterval(()=>{if(!$('xbar').classList.contains('on')){renderList();if(curChat)renderChat()}},30000);
-{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',{dir:'in',m:inc.m,x:inc.x||'',ink:inc.i||'',sig:inc.s||'',a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0});save();renderList();setTimeout(()=>playLetter(l),400)}}
+{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',{dir:'in',m:inc.m,x:inc.x||'',ink:inc.i||'',sig:inc.s||'',p:inc.p||'',a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0});save();renderList();setTimeout(()=>playLetter(l),400)}}
 window.__fp={playLetter,openWindow,breakSeal,openChat,openSheet,get phase(){return phase},DB:()=>DB,cloud,ensureBody};
 
 </script>
