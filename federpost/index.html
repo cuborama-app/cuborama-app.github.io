@@ -639,6 +639,11 @@ const INK_COL='#1e2747',LETTER_AR=1.25,SIG_AR=.36,INK_MAX=300000,INK_AR_MAX=18;
 // Kodierung: optional "A<Seitenverhältnis>|", dann Striche mit ";" getrennt, Punkte als Differenzen (x 0..1000)
 function inkEnc(strokes,ar){const b=strokes.filter(s=>s.length).map(s=>{let px=0,py=0;return s.map(([x,y])=>{x=Math.round(x);y=Math.round(y);const r=(x-px)+','+(y-py);px=x;py=y;return r}).join(',')}).join(';');return ar&&b?'A'+(+ar).toFixed(3)+'|'+b:b}
 function inkDec(str){if(!str)return[];str=String(str);const i=str.indexOf('|');if(str[0]==='A'&&i>0)str=str.slice(i+1);return str.split(';').map(s=>{const n=s.split(',').map(Number),o=[];let x=0,y=0;for(let i=0;i+1<n.length;i+=2){x+=n[i];y+=n[i+1];if(isFinite(x)&&isFinite(y))o.push([x,y])}return o}).filter(s=>s.length)}
+// Stiftdicke: 3 Stufen, wird im Brief mitgeschickt ("A1.234w40|..." = 0.0040)
+const PEN_W=[.0042,.0065,.0098];let penI=+(localStorage.getItem('fp_pen')||0);if(!(penI>=0&&penI<3))penI=0;
+function penW(){return PEN_W[penI]}
+function inkWithW(e){return e&&e[0]==='A'?e.replace('|','w'+Math.round(penW()*10000)+'|'):e}
+function inkLW(str){const m=/^A[\d.]+w(\d+)\|/.exec(str||'');const v=m?+m[1]/10000:.0065;return v>.002&&v<.02?v:.0065}
 function inkAR(str){if(str&&str[0]==='A'){const v=parseFloat(String(str).slice(1));if(v>0.2&&v<40)return v}return LETTER_AR}
 function inkPts(strokes){return strokes.reduce((a,s)=>a+s.length,0)}
 // Zeichnen mit weichen Kurven; upto = Anzahl Punkte (für Animation)
@@ -652,7 +657,7 @@ function makePad(c,ar,onEnd,o){o=o||{};const P={strokes:[],ar,hist:[]};let cur=n
  function bg(ctx){const W=c.width,k=W/1000;if(o.lines){ctx.strokeStyle='rgba(60,80,140,.13)';ctx.lineWidth=Math.max(1,W*.0015);const lg=P.lg||78;for(let y=P.ly0||110;y<P.ar*1000;y+=lg){ctx.beginPath();ctx.moveTo(30*k,y*k);ctx.lineTo(970*k,y*k);ctx.stroke()}}
   if(o.guide){ctx.strokeStyle='rgba(60,80,140,.22)';ctx.lineWidth=Math.max(1,W*.003);[180,420,700].forEach((y,i)=>{ctx.setLineDash(i===1?[W*.02,W*.015]:[]);ctx.beginPath();ctx.moveTo(40*k,y*k);ctx.lineTo(960*k,y*k);ctx.stroke()});ctx.setLineDash([]);
    if(P.char){ctx.fillStyle='rgba(60,80,140,.10)';ctx.font=(520*k)+'px Caveat, cursive';ctx.textAlign='center';ctx.fillText(P.char,500*k,700*k)}}}
- function redraw(){const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);bg(ctx);inkDraw(ctx,P.strokes,c.width,null,c.width*(o.lw||(ar<.5?.009:.0065)))}
+ function redraw(){const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);bg(ctx);inkDraw(ctx,P.strokes,c.width,null,c.width*((typeof o.lw==='function'?o.lw():o.lw)||(ar<.5?.009:.0065)))}
  P.fit=()=>{fitCanvas(c,P.ar);redraw()};P.redraw=redraw;
  const pt=e=>{const r=c.getBoundingClientRect();return[Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*1000),Math.round(Math.max(0,Math.min(P.ar,(e.clientY-r.top)/r.width))*1000)]};
  c.addEventListener('pointerdown',e=>{e.preventDefault();ptrs.set(e.pointerId,e.clientY);try{c.setPointerCapture(e.pointerId)}catch(_){}
@@ -717,7 +722,7 @@ function abcInk(text){const sc=.14,LH=600*sc,M=50,MAXX=950,SP=260*sc,G=55*sc;let
 // ---- Schreibfenster (Vollbild, Blatt wächst nach unten, quer möglich) ----
 const ORI=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.ScreenOrientation;
 const wrMin=()=>{const r=$('wrSc').getBoundingClientRect();return Math.max(1.1,(r.height/Math.max(1,r.width-20))+.4)};
-let wrFollowT=0;const WP=makePad($('wrPad'),1.4,p=>{if(!p.fmtBusy){p.raw=null;$('tWrFmt').textContent=IT().fmt;if(!p.has()){p.lg=0;p.ly0=0}}inkPrev()},{grow:true,lines:true,scroller:$('wrSc'),minAr:wrMin,vp:()=>{const r=$('wrSc');return r.clientHeight/Math.max(1,$('wrPad').clientWidth)},
+let wrFollowT=0;const WP=makePad($('wrPad'),1.4,p=>{if(!p.fmtBusy){p.raw=null;$('tWrFmt').textContent=IT().fmt;if(!p.has()){p.lg=0;p.ly0=0}}inkPrev()},{lw:()=>penW(),grow:true,lines:true,scroller:$('wrSc'),minAr:wrMin,vp:()=>{const r=$('wrSc');return r.clientHeight/Math.max(1,$('wrPad').clientWidth)},
  follow:y=>{clearTimeout(wrFollowT);wrFollowT=setTimeout(()=>{const sc=$('wrSc'),py=y*$('wrPad').clientWidth+$('wrPad').offsetTop;if(py-sc.scrollTop>sc.clientHeight*.6)sc.scrollTo({top:py-sc.clientHeight*.3,behavior:'smooth'})},650)}});
 // Beim Weiterschreiben nie mitten im Strich blättern
 $('wrPad').addEventListener('pointerdown',()=>{clearTimeout(wrFollowT);const sc=$('wrSc');sc.scrollTo({top:sc.scrollTop})},true);
@@ -729,20 +734,20 @@ function openWr(){S.tap();$('wr').classList.add('on');if(ORI)ORI.unlock().catch(
 function closeWr(){$('wr').classList.remove('on');if(ORI)ORI.lock({orientation:'portrait'}).catch(()=>{});inkPrev()}
 // Fertig: Die Schrift wird automatisch schön formatiert (Formatieren wechselt danach zwischen 3 Stilen)
 $('bWrDone').onclick=()=>{S.tap();if(WP.has()&&!WP.raw){$('bWrFmt').onclick();setTimeout(closeWr,700);return}closeWr()};$('bWrUndo').onclick=()=>{S.tap();clearTimeout(wrFollowT);const sc=$('wrSc');WP.undo();
- // Blatt wieder kürzen und zum jetzt letzten Strich hinauf blättern
+ // Blatt wieder kürzen; der jetzt letzte Strich steht danach immer in der Bildschirm-Mitte
  let my=0;for(const st of WP.strokes)for(const q of st)if(q[1]>my)my=q[1];
  const vp=sc.clientHeight/Math.max(1,$('wrPad').clientWidth),need=Math.max(wrMin(),Math.min(INK_AR_MAX,my/1000+vp*.9));
  if(!WP.raw&&WP.ar>need+.05){WP.ar=need;WP.fit();WP.redraw()}
  if(!WP.strokes.length){sc.scrollTo({top:0,behavior:'smooth'});return}
  const last=WP.strokes[WP.strokes.length-1];let ly=1e9,hy=0;for(const q of last){if(q[1]<ly)ly=q[1];if(q[1]>hy)hy=q[1]}
  const W=$('wrPad').clientWidth,o=$('wrPad').offsetTop,top=ly/1000*W+o,bot=hy/1000*W+o;
- if(top<sc.scrollTop+20||bot>sc.scrollTop+sc.clientHeight-20)sc.scrollTo({top:Math.max(0,(top+bot)/2-sc.clientHeight*.45),behavior:'smooth'})};$('bWrClr').onclick=()=>WP.clear();
+ sc.scrollTo({top:Math.max(0,(top+bot)/2-sc.clientHeight*.5),behavior:'smooth'})};$('bWrClr').onclick=()=>WP.clear();
 $('bWrFmt').onclick=()=>{if(!WP.has())return;if(!WP.raw){WP.raw={strokes:cloneS(WP.strokes),ar:WP.ar};WP.fi=-1}WP.fi=(WP.fi+1)%3;const f=inkFormat(cloneS(WP.raw.strokes),WP.fi);if(!f)return;S.paper();toast('✦ '+(FMT_N[lang]||FMT_N.en)[WP.fi]+' ('+(WP.fi+1)+'/3)');$('tWrFmt').textContent='✦ '+(WP.fi+1)+'/3';WP.lg=f.lg;WP.ly0=f.y0;WP.hist.push({strokes:cloneS(WP.strokes),ar:WP.ar,keep:1});const from=cloneS(WP.strokes),to=f.strokes;WP.ar=Math.max(f.ar,wrMin());WP.fit();$('wrSc').scrollTo({top:0});
  const t0=performance.now();(function st(t){const u=Math.min(1,(t-t0)/450),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;WP.strokes=from.map((s,i)=>s.map((p,j)=>{const q=to[i][j];return[p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e]}));WP.redraw();if(u<1)requestAnimationFrame(st);else{WP.strokes=to;WP.redraw();inkPrev()}})(t0)};
 window.addEventListener('resize',()=>{if($('wr').classList.contains('on'))WP.fit();if($('sigWrap').style.display==='block')SP.fit();if($('abc').classList.contains('on'))AP.fit();if(inkMode==='hand')inkPrev()});
 // Vorschau im Schreibfenster des Briefs
 function inkPrev(){const c=$('inkPad');if(inkMode!=='hand')return;const has=WP.has();$('tWrOpen').textContent=has?IT().more:IT().write;$('bClr').style.display=has?'':'none';$('inkH').textContent=has?'':IT().padH;
- const ar=Math.min(WP.ar,2.2);fitCanvas(c,ar);const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);inkDraw(ctx,WP.strokes,c.width,null,c.width*.0065)}
+ const ar=Math.min(WP.ar,2.2);fitCanvas(c,ar);const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);inkDraw(ctx,WP.strokes,c.width,null,c.width*penW())}
 $('inkPad').onclick=openWr;$('bWrOpen').onclick=openWr;$('bClr').onclick=()=>{WP.clear();inkPrev()};
 
 // ---- ABC-Fenster ----
@@ -759,7 +764,7 @@ $('bAbcEdit').onclick=openAbc;$('bPmAbc').onclick=()=>{$('pm').classList.remove(
 // ---- Verbindung zum Brief-Schreiben ----
 const INK={has:()=>inkMode==='hand'&&WP.has(),
  abc:()=>inkMode==='type'&&abcOn&&abcHas(),
- get:()=>{if(inkMode==='hand')return WP.has()?WP.enc():'';if(INK.abc()){const x=$('iMsg').value.trim();if(!x)return'';const r=abcInk(x);if(r.miss.length)toast(fmt(IT().abcMiss,{c:r.miss.join(' ')}));return r.strokes.length?inkEnc(r.strokes,r.ar):''}return''},
+ get:()=>{if(inkMode==='hand')return WP.has()?inkWithW(WP.enc()):'';if(INK.abc()){const x=$('iMsg').value.trim();if(!x)return'';const r=abcInk(x);if(r.miss.length)toast(fmt(IT().abcMiss,{c:r.miss.join(' ')}));return r.strokes.length?inkEnc(r.strokes,r.ar):''}return''},
  txt:x=>(inkMode==='hand'||INK.abc())?'':x,
  sig:()=>sigOn&&SP.has()?SP.enc():'',reset:()=>{WP.clear();WP.hist=[];inkModeSet('type')}};
 function inkModeSet(m){inkMode=m;$('iMsg').style.display=m==='hand'?'none':'block';$('inkWrap').style.display=m==='hand'?'block':'none';$('abcRow').style.display=m==='type'?'flex':'none';if(m==='hand')requestAnimationFrame(inkPrev);inkTexts()}
@@ -781,12 +786,12 @@ function animInk(c,strokes,ar,dur,lwF,done,col){c.style.display='block';const W=
 const _sh=showLetter;showLetter=function(){const l=letter,ink=inkDec(l.ink),sig=inkDec(l.sig),pp=PINK[l.p]?l.p:'classic',col=PINK[pp];const pe=$('paper');[...pe.classList].filter(c=>c.startsWith('pp-')).forEach(c=>pe.classList.remove(c));pe.classList.add('pp-'+pp);$('pInk').style.display='none';$('pSig').style.display='none';$('tReply').textContent=T.reply||'';_sh();tip('');$('pTxt').style.display=(l.x||!l.ink)?'':'none';
  if(!ink.length&&!sig.length)return;
  const drawSig=()=>{if(sig.length)setTimeout(()=>animInk($('pSig'),sig,SIG_AR,1400,.012,null,col),300)};
- if(ink.length){setTimeout(()=>{if(phase!=='open')return;animInk($('pInk'),ink,inkAR(l.ink),Math.min(7000,Math.max(2000,inkPts(ink)*4)),.0065,()=>{if(!l.x)drawSig()},col)},900);if(l.x)setTimeout(drawSig,900+l.x.length*45)}
+ if(ink.length){setTimeout(()=>{if(phase!=='open')return;animInk($('pInk'),ink,inkAR(l.ink),Math.min(7000,Math.max(2000,inkPts(ink)*4)),inkLW(l.ink),()=>{if(!l.x)drawSig()},col)},900);if(l.x)setTimeout(drawSig,900+l.x.length*45)}
  else setTimeout(drawSig,900+(l.x||'').length*45)};
 const _rx=resetXP;resetXP=function(){cancelAnimationFrame(inkAnim);$('pInk').style.display='none';$('pSig').style.display='none';_rx()};
 // Kleine Vorschau im Chat
 const inkCache=new Map();
-function inkImg(l){if(!l.ink)return'';let u=inkCache.get(l.ink+(l.p||''));if(!u){const ar=Math.min(inkAR(l.ink),2),c=document.createElement('canvas');c.width=480;c.height=Math.round(480*ar);const x=c.getContext('2d');const pp=PINK[l.p]?l.p:'classic';x.fillStyle=PBG[pp];x.fillRect(0,0,c.width,c.height);inkDraw(x,inkDec(l.ink),480,null,480*.0075,PINK[pp]);u=c.toDataURL('image/jpeg',.8);inkCache.set(l.ink+(l.p||''),u)}
+function inkImg(l){if(!l.ink)return'';let u=inkCache.get(l.ink+(l.p||''));if(!u){const ar=Math.min(inkAR(l.ink),2),c=document.createElement('canvas');c.width=480;c.height=Math.round(480*ar);const x=c.getContext('2d');const pp=PINK[l.p]?l.p:'classic';x.fillStyle=PBG[pp];x.fillRect(0,0,c.width,c.height);inkDraw(x,inkDec(l.ink),480,null,480*inkLW(l.ink)*1.15,PINK[pp]);u=c.toDataURL('image/jpeg',.8);inkCache.set(l.ink+(l.p||''),u)}
  return'<img src="'+u+'" alt="" style="width:100%;max-width:240px;display:block;border-radius:6px;margin-bottom:6px">'}
 
 // Zwei durchsichtige Pfeile: schnell nach oben und unten blättern (auch im Querformat)
@@ -846,6 +851,19 @@ $('iMsg').addEventListener('input',()=>{clearTimeout(abcPvT);abcPvT=setTimeout(a
 {const b=$('bAbc'),ta=$('iMsg');let had=false,s0=0,s1=0;
  b.addEventListener('pointerdown',e=>{had=document.activeElement===ta||inkMode==='type';s0=ta.selectionStart;s1=ta.selectionEnd;e.preventDefault()});
  b.addEventListener('click',()=>{if(!had||$('abc').classList.contains('on'))return;setTimeout(()=>{try{ta.focus({preventScroll:true});ta.setSelectionRange(s0,s1)}catch(e){}abcPv()},0)})}
+
+// Stift-Knopf im Schreibfenster: Fein / Normal / Dick
+{const PT={de:['Stift: fein','Stift: normal','Stift: dick'],en:['Pen: fine','Pen: medium','Pen: bold'],fr:['Stylo : fin','Stylo : normal','Stylo : épais'],it:['Penna: fine','Penna: normale','Penna: spessa'],es:['Bolígrafo: fino','Bolígrafo: normal','Bolígrafo: grueso']};
+ const b=document.createElement('button');b.className='chip';b.id='bWrPen';b.style.cssText='padding:6px 12px;min-width:44px';
+ const draw=()=>{const w=[1.6,3,5][penI];b.innerHTML='<svg viewBox="0 0 30 20" style="width:28px;height:18px;vertical-align:middle"><path d="M3 13 C9 3, 14 17, 20 8 S27 9, 27 9" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round"/></svg>';b.setAttribute('aria-label',(PT[lang]||PT.en)[penI])};
+ b.onclick=()=>{S.tap();penI=(penI+1)%3;localStorage.setItem('fp_pen',penI);draw();WP.redraw();inkPrev();toast((PT[lang]||PT.en)[penI])};
+ const u=$('bWrUndo');u.parentNode.insertBefore(b,u);draw()}
+// Briefpapier-Auswahl oben, vor dem Schreiben (so sieht man es schon beim Schreiben)
+{const lm=$('lMsg');lm.parentNode.insertBefore($('lPaper'),lm);lm.parentNode.insertBefore($('papers'),lm)}
+// Schmale Handys: «Löschen» als Papierkorb-Symbol, damit die Leiste oben Platz hat
+{const b=$('bWrClr');b.setAttribute('aria-label','clear');const t=b.querySelector('span');if(t)t.style.display='none';
+ b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" style="width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>')}
+{const st=document.createElement('style');st.textContent='#bWrPen,#bWrUndo,#bWrClr{padding:6px 10px!important;min-width:0!important}#bWrPen{margin-right:2px}';document.head.appendChild(st)}
 
 
 // ---------- Cloud: echte Briefe zwischen Handys (Firebase Gratis-Tarif, ohne Kreditkarte) ----------
