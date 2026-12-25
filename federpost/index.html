@@ -217,7 +217,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <div id="qrBox" style="display:none;text-align:center;margin:4px 0 8px"><canvas id="qr" style="width:176px;height:176px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)"></canvas><p id="qrT" class="hint" style="margin-top:8px"></p></div>
  <div id="acc"><h4 id="accT"></h4><p id="accS"></p><div id="accForm"><label id="lAccM"></label><input class="f" id="iAccM" type="email" autocomplete="email"><label id="lAccP"></label><input class="f" id="iAccP" type="password" autocomplete="new-password"><div class="err" id="accErr"></div><button class="sbtn" id="bAccSave" style="border-color:var(--gold);color:var(--gold2)"><span id="tAccSave"></span></button></div></div>
  <button class="pbtn" id="bInv"><svg class="i"><use href="#i-share"/></svg><span id="tInv"></span></button><button class="sbtn" id="bPmAbc"><span id="tPmAbc"></span></button><button class="sbtn" id="bPmClose"><span id="tPmClose"></span></button></div></div>
-<div id="wr"><div class="wrbar"><button class="chip" id="bWrDone" style="border-color:var(--gold);color:var(--gold2)"><span id="tWrDone"></span></button><span style="flex:1"></span><button class="chip" id="bWrUndo"><span id="tWrUndo"></span></button><button class="chip" id="bWrFmt"><span id="tWrFmt"></span></button><button class="chip" id="bWrClr"><span id="tWrClr"></span></button></div><button class="wrnav" id="bWrUp" aria-label="up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="wrnav" id="bWrDn" aria-label="down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div id="wr"><div class="wrbar"><button class="chip" id="bWrDone" style="border-color:var(--gold);color:var(--gold2)"><span id="tWrDone"></span></button><span style="flex:1"></span><button class="chip" id="bWrUndo" aria-label="undo"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span id="tWrUndo" style="display:none"></span></button><button class="chip" id="bWrFmt"><span id="tWrFmt"></span></button><button class="chip" id="bWrClr"><span id="tWrClr"></span></button></div><button class="wrnav" id="bWrUp" aria-label="up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="wrnav" id="bWrDn" aria-label="down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
  <div id="wrSc"><canvas id="wrPad" class="pad"></canvas></div><div id="wrHint"></div></div>
 <div id="abc"><div class="abcbox"><h3 id="abcT"></h3><p id="abcS"></p><div class="abcbar"><span id="abcCh"></span><span id="abcN"></span><button class="chip" id="bAbcGrid"><span id="tAbcGrid"></span></button></div><div class="abcprog"><i id="abcP"></i></div>
  <p id="abcGridH"></p><div id="abcGrid"></div><div id="abcEdit"><canvas id="abcPad" class="pad"></canvas><div class="padbar" style="justify-content:space-between"><button class="chip" id="bAbcPrev"><span id="tAbcPrev"></span></button><button class="chip" id="bAbcClr"><span id="tAbcClr"></span></button><button class="chip" id="bAbcNext" style="border-color:var(--gold);color:var(--gold2)"><span id="tAbcNext"></span></button></div></div>
@@ -722,7 +722,7 @@ let wrFollowT=0;const WP=makePad($('wrPad'),1.4,p=>{if(!p.fmtBusy){p.raw=null;$(
 // Beim Weiterschreiben nie mitten im Strich blättern
 $('wrPad').addEventListener('pointerdown',()=>{clearTimeout(wrFollowT);const sc=$('wrSc');sc.scrollTo({top:sc.scrollTop})},true);
 const SP=makePad($('sigPad'),SIG_AR,p=>{LS.setItem('fp_sig',p.enc());sigLbl()});
-SP.set(LS.getItem('fp_sig')||'');let sigOn=!!LS.getItem('fp_sig');
+SP.set(LS.getItem('fp_sig')||'');let sigOn=false;
 let inkMode='type',abcOn=LS.getItem('fp_abcon')==='1';
 function openWr(){S.tap();$('wr').classList.add('on');if(ORI)ORI.unlock().catch(()=>{});$('tWrDone').textContent=IT().done;$('tWrUndo').textContent=IT().undo;$('tWrFmt').textContent=IT().fmt;$('tWrClr').textContent=IT().clear;$('wrHint').textContent=IT().two;
  requestAnimationFrame(()=>{if(!WP.has())WP.ar=wrMin();WP.fit()})}
@@ -755,13 +755,14 @@ const INK={has:()=>inkMode==='hand'&&WP.has(),
  txt:x=>(inkMode==='hand'||INK.abc())?'':x,
  sig:()=>sigOn&&SP.has()?SP.enc():'',reset:()=>{WP.clear();WP.hist=[];inkModeSet('type')}};
 function inkModeSet(m){inkMode=m;$('iMsg').style.display=m==='hand'?'none':'block';$('inkWrap').style.display=m==='hand'?'block':'none';$('abcRow').style.display=m==='type'?'flex':'none';if(m==='hand')requestAnimationFrame(inkPrev);inkTexts()}
-function sigLbl(){$('tSig').textContent=sigOn&&SP.has()?'✓ '+IT().signed:IT().sign;$('bSig').classList.toggle('on',sigOn&&SP.has())}
+function sigLbl(){$('tSig').textContent=sigOn?'✓ '+IT().signed:IT().sign;$('bSig').classList.toggle('on',sigOn)}
 function inkTexts(){const t=IT(),b=$('inkMode');b.innerHTML='';[['type',t.type],['hand',t.hand]].forEach(([k,v])=>{const e=document.createElement('button');e.className='chip'+(k===inkMode?' on':'');e.textContent=v;e.onclick=()=>{S.tap();inkModeSet(k)};b.appendChild(e)});
  $('tClr').textContent=t.clear;$('tSClr').textContent=t.clear;$('sigH').textContent=t.sigH;$('tAbc').textContent=(abcOn&&abcHas()?'✓ ':'✍ ')+(abcHas()?t.abcOn:t.abc);$('bAbc').classList.toggle('on',abcOn&&abcHas());$('tAbcEdit').textContent=t.abc;$('bAbcEdit').style.display=abcHas()?'':'none';
  $('tPmAbc').textContent=t.abc;$('iMsg').style.fontFamily=INK.abc()?'Caveat,cursive':'';if(inkMode==='hand')inkPrev();sigLbl()}
-$('bSClr').onclick=()=>{SP.clear();LS.removeItem('fp_sig');sigOn=false;sigLbl()};
-$('bSig').onclick=()=>{S.tap();const w=$('sigWrap');if(w.style.display==='block'){w.style.display='none';return}w.style.display='block';sigOn=true;requestAnimationFrame(SP.fit);sigLbl()};
-const _os=openSheet;openSheet=function(to){_os(to);WP.strokes=[];WP.hist=[];$('sigWrap').style.display='none';inkModeSet('type')};
+$('bSClr').onclick=()=>{SP.clear();LS.removeItem('fp_sig');sigLbl()};
+// Unterschrift: 1. Tipp = an (Feld + gespeicherte Unterschrift sichtbar), 2. Tipp = aus (Feld weg, nicht im Brief)
+$('bSig').onclick=()=>{S.tap();sigOn=!sigOn;LS.setItem('fp_sigon',sigOn?'1':'0');$('sigWrap').style.display=sigOn?'block':'none';if(sigOn)requestAnimationFrame(SP.fit);sigLbl()};
+const _os=openSheet;openSheet=function(to){_os(to);WP.strokes=[];WP.hist=[];sigOn=false;$('sigWrap').style.display='none';inkModeSet('type')};
 if(ORI)ORI.lock({orientation:'portrait'}).catch(()=>{});
 inkTexts();
 
@@ -832,6 +833,11 @@ $('iMsg').addEventListener('focus',()=>abcPv());$('iMsg').addEventListener('blur
 $('iMsg').addEventListener('input',()=>{clearTimeout(abcPvT);abcPvT=setTimeout(abcPv,40)});
 {const it=inkTexts;inkTexts=function(){it();abcPv()}}
 {const ob=$('bAbc').onclick;$('bAbc').onclick=()=>{if(!abcHas()){const n=10-Object.keys(ABC).filter(k=>ABC[k]).length;toast(fmt((ABP[lang]||ABP.en)[1],{n}))}ob()}}
+
+// «In meiner Schrift» umschalten: Cursor bleibt im Text, nur die Schrift wechselt
+{const b=$('bAbc'),ta=$('iMsg');let had=false,s0=0,s1=0;
+ b.addEventListener('pointerdown',e=>{had=document.activeElement===ta||inkMode==='type';s0=ta.selectionStart;s1=ta.selectionEnd;e.preventDefault()});
+ b.addEventListener('click',()=>{if(!had||$('abc').classList.contains('on'))return;setTimeout(()=>{try{ta.focus({preventScroll:true});ta.setSelectionRange(s0,s1)}catch(e){}abcPv()},0)})}
 
 
 // ---------- Cloud: echte Briefe zwischen Handys (Firebase Gratis-Tarif, ohne Kreditkarte) ----------
