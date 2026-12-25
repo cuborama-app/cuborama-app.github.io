@@ -1132,6 +1132,7 @@ const PHT={de:{add:'Fotos',arr:'Anordnen',edT:'Fotos anordnen',edH:'Ziehen zum V
  es:{add:'Fotos',arr:'Colocar',edT:'Coloca las fotos',edH:'Arrastra para mover, usa dos dedos para girar y agrandar.',mix:'Mezclar',done:'Listo',max:'Como máximo 3 fotos por carta.'}};
 function PH(){return PHT[lang]||PHT.en}
 const PH_MAX=3,PH_LEN=190000;
+function phMax(){return (typeof isPlus==='function'&&isPlus())?3:1}
 const PH_PRE={1:[[[.5,.35,.7,-3]],[[.5,.4,.86,0]],[[.44,.38,.6,4]]],
  2:[[[.32,.28,.56,-6],[.66,.64,.56,5]],[[.5,.24,.6,-3],[.5,.7,.6,3]],[[.27,.32,.48,0],[.73,.32,.48,0]]],
  3:[[[.28,.24,.5,-7],[.72,.42,.5,6],[.36,.72,.52,-3]],[[.5,.18,.5,-4],[.5,.5,.5,3],[.5,.82,.5,-3]],[[.3,.3,.5,-9],[.68,.3,.5,6],[.5,.68,.6,-2]]]};
@@ -1143,16 +1144,23 @@ function phDraw(box,ph,phl,edit){box.innerHTML='';if(!ph||!ph.length){box.style.
  ph.forEach((src,i)=>{const o=phl[i]||phPreset(ph.length,0)[i];const d=document.createElement('div');d.className='pol';d.dataset.i=i;
   d.style.cssText='left:'+(o.x*100)+'%;top:'+(o.y*100)+'%;width:'+(o.s*100)+'%;transform:translate(-50%,-50%) rotate('+o.r+'deg);z-index:'+(i+1);
   d.innerHTML='<img src="'+src+'" draggable="false">'+(edit?'<button class="polx" data-i="'+i+'">✕</button>':'');box.appendChild(d)})}
-function phCompose(){const t=PH();$('tPhoto').textContent=t.add+(EX.ph.length?' '+EX.ph.length+'/'+PH_MAX:'');$('bPhoto').classList.toggle('on',EX.ph.length>0);
+function phCompose(){const t=PH();$('tPhoto').textContent=t.add+(EX.ph.length?' '+EX.ph.length+'/'+phMax():'');$('bPhoto').classList.toggle('on',EX.ph.length>0);
  const p=$('exPrev');p.innerHTML='';if(!EX.ph.length)return;const w=document.createElement('div');w.className='phprev pp-'+(PINK[paper]?paper:'classic');const c=document.createElement('div');w.appendChild(c);
  const b=document.createElement('span');b.className='pharr';b.textContent='✎ '+t.arr;w.appendChild(b);p.appendChild(w);phDraw(c,EX.ph,EX.phl,false);w.onclick=()=>{S.tap();phEdit()}}
-$('bPhoto').onclick=()=>{S.tap();if(EX.ph.length>=PH_MAX){toast(PH().max);return}$('iPhoto').click()};
+$('bPhoto').onclick=()=>{S.tap();$('iPhoto').multiple=phMax()>1;if(EX.ph.length>=phMax()){if(!isPlus()){openPlus();return}toast(PH().max);return}$('iPhoto').click()};
+// Fotos stark verkleinern: Ziel ca. 30 KB pro Foto (vorher bis 140 KB). WebP wenn das Handy es kann, sonst JPEG.
+const PH_GOAL=42000,PH_HARD=60000;// Obergrenze: nie mehr als 60'000 Zeichen (ca. 45 KB) pro Foto
+let phWebp=null;
+function phCanWebp(){if(phWebp===null){try{const c=document.createElement('canvas');c.width=c.height=2;phWebp=c.toDataURL('image/webp',.5).startsWith('data:image/webp')}catch(e){phWebp=false}}return phWebp}
 async function phShrink(f){const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
- let W=820,q=.72,out='';for(let k=0;k<7;k++){const s=Math.min(1,W/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<PH_LEN)break;W*=.82;q-=.05}URL.revokeObjectURL(img.src);return out.length<PH_LEN?out:''}
-$('iPhoto').onchange=async e=>{const fs=[...(e.target.files||[])];e.target.value='';if(!fs.length)return;if(EX.ph.length+fs.length>PH_MAX)toast(PH().max);
- for(const f of fs.slice(0,PH_MAX-EX.ph.length)){try{const d=await phShrink(f);if(d)EX.ph.push(d);else toast(XX().tooBig)}catch(err){console.warn(err)}}
- EX.mix=0;EX.phl=phPreset(EX.ph.length,0);phCompose();if(EX.ph.length)phEdit()};
+ const typ=phCanWebp()?'image/webp':'image/jpeg';let W=720,q=typ==='image/webp'?.62:.6,out='';
+ for(let k=0;k<16;k++){const s=Math.min(1,W/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);out=c.toDataURL(typ,q);if(out.length<=PH_GOAL)break;
+  if(q>.42)q-=.08;else if(W>220)W*=.85;else break}
+ URL.revokeObjectURL(img.src);return out.length<=PH_HARD?out:''}
+$('iPhoto').onchange=async e=>{const fs=[...(e.target.files||[])];e.target.value='';if(!fs.length)return;const over=EX.ph.length+fs.length>phMax();if(over&&isPlus())toast(PH().max);
+ for(const f of fs.slice(0,phMax()-EX.ph.length)){try{const d=await phShrink(f);if(d)EX.ph.push(d);else toast(XX().tooBig)}catch(err){console.warn(err)}}
+ EX.mix=0;EX.phl=phPreset(EX.ph.length,0);phCompose();if(over&&!isPlus()){setTimeout(openPlus,300);return}if(EX.ph.length)phEdit()};
 // Editor: Fotos auf dem Briefpapier verschieben, drehen, grösser und kleiner machen
 function phEdit(){const t=PH();$('phT').textContent=t.edT;$('phH').textContent=t.edH;$('tPhMix').textContent=t.mix;$('tPhDone').textContent=t.done;
  const pg=$('phPg');pg.className='phpg pp-'+(PINK[paper]?paper:'classic');pg.style.color=PINK[paper]||PINK.classic;$('phTx').textContent=($('iMsg').value||'').slice(0,160);
@@ -1243,6 +1251,45 @@ $('bShX').onclick=e=>{e.stopPropagation();S.tap();$('bClose').onclick()};
  const move=e=>{if(y0==null)return;dy=Math.max(0,(e.touches?e.touches[0]:e).clientY-y0);sh.style.transform='translateY('+dy+'px)'};
  const up=()=>{if(y0==null)return;sh.style.transition='';sh.style.transform='';if(dy>90)$('bClose').onclick();y0=null};
  g.addEventListener('touchstart',down,{passive:true});g.addEventListener('touchmove',move,{passive:true});g.addEventListener('touchend',up);}
+
+// ---------- Waxwing Plus (Abo): 3 Fotos pro Brief statt 1 ----------
+const PLUS_PROD={m:'waxwing_plus_monthly',y:'waxwing_plus_yearly'},PLUS_ENT='plus',PLUS_FB={m:'CHF 2.90',y:'CHF 19.90'};
+const PLT={
+ de:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Mehr Platz für Erinnerungen.',f1:'3 Fotos pro Brief statt 1',f2:'Fotos frei anordnen als Collage',f3:'Unterstützt die Weiterentwicklung von Waxwing',m:'{p} pro Monat',y:'{p} pro Jahr',best:'Bester Preis',active:'✓ Plus ist aktiv',restore:'Abo wiederherstellen',close:'Schliessen',legal:'Das Abo verlängert sich automatisch, bis du es kündigst. Kündigen kannst du jederzeit in den Abo-Einstellungen von Google Play bzw. im App Store, spätestens 24 Stunden vor Ablauf.',manage:'Abo verwalten',web:'Plus gibt es in der App.'},
+ en:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'More room for memories.',f1:'3 photos per letter instead of 1',f2:'Arrange photos freely as a collage',f3:'Supports the further development of Waxwing',m:'{p} per month',y:'{p} per year',best:'Best price',active:'✓ Plus is active',restore:'Restore subscription',close:'Close',legal:'The subscription renews automatically until you cancel. You can cancel at any time in your Google Play or App Store subscription settings, at least 24 hours before it ends.',manage:'Manage subscription',web:'Plus is available in the app.'},
+ fr:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Plus de place pour tes souvenirs.',f1:'3 photos par lettre au lieu d’1',f2:'Place librement tes photos en collage',f3:'Soutiens le développement de Waxwing',m:'{p} par mois',y:'{p} par an',best:'Meilleur prix',active:'✓ Plus est actif',restore:'Restaurer l’abonnement',close:'Fermer',legal:'L’abonnement se renouvelle automatiquement jusqu’à ce que tu le résilies. Tu peux le résilier à tout moment dans les réglages d’abonnement de Google Play ou de l’App Store, au moins 24 heures avant la fin.',manage:'Gérer l’abonnement',web:'Plus est disponible dans l’app.'},
+ it:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Più spazio per i ricordi.',f1:'3 foto per lettera invece di 1',f2:'Disponi le foto liberamente come collage',f3:'Sostiene lo sviluppo di Waxwing',m:'{p} al mese',y:'{p} all’anno',best:'Prezzo migliore',active:'✓ Plus è attivo',restore:'Ripristina abbonamento',close:'Chiudi',legal:'L’abbonamento si rinnova automaticamente finché non lo disdici. Puoi disdirlo in qualsiasi momento nelle impostazioni abbonamenti di Google Play o dell’App Store, almeno 24 ore prima della scadenza.',manage:'Gestisci abbonamento',web:'Plus è disponibile nell’app.'},
+ es:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Más espacio para tus recuerdos.',f1:'3 fotos por carta en vez de 1',f2:'Coloca las fotos libremente como collage',f3:'Apoya el desarrollo de Waxwing',m:'{p} al mes',y:'{p} al año',best:'Mejor precio',active:'✓ Plus está activo',restore:'Restaurar suscripción',close:'Cerrar',legal:'La suscripción se renueva automáticamente hasta que la canceles. Puedes cancelarla en cualquier momento en los ajustes de suscripciones de Google Play o del App Store, al menos 24 horas antes de que termine.',manage:'Gestionar suscripción',web:'Plus está disponible en la app.'}};
+const PLX=()=>PLT[lang]||PLT.en;
+let PLUS=LS.getItem('fp_plus')==='1';
+function isPlus(){return PLUS}
+function setPlus(v){PLUS=!!v;LS.setItem('fp_plus',PLUS?'1':'0');try{phCompose()}catch(e){}plusMenu()}
+function plusFromCI(ci){if(!ci||!ci.entitlements)return;const a=ci.entitlements.active||{};setPlus(!!a[PLUS_ENT])}
+const PLP={};
+async function plusInit(){await new Promise(r=>setTimeout(r,1500));if(!IAP.on)return;
+ try{const r=await IAP.P.getCustomerInfo();plusFromCI(r.customerInfo)}catch(e){console.warn('Plus',e)}
+ try{const r=await IAP.P.getProducts({productIdentifiers:Object.values(PLUS_PROD),type:'SUBSCRIPTION'});(r.products||[]).forEach(x=>PLP[x.identifier]=x)}catch(e){console.warn('Plus Produkte',e)}}
+const plPrice=k=>{const p=PLP[PLUS_PROD[k]];return p&&p.priceString?p.priceString:PLUS_FB[k]};
+async function plusBuy(k){if(!IS_APP){toast(PLX().web);openApp();return}
+ if(rcOff()){setPlus(true);toast(SH().test);plusShow();return}// Testmodus, solange RevenueCat nicht eingerichtet ist
+ const pr=PLP[PLUS_PROD[k]];if(!pr){toast(SH().err);return}if(IAP.busy)return;IAP.busy=true;toast(SH().wait);
+ try{const r=await IAP.P.purchaseStoreProduct({product:pr});plusFromCI(r.customerInfo);if(isPlus())S.chime();plusShow()}catch(e){if(!isCancel(e)){console.warn('Abo',e);toast(SH().err)}}finally{IAP.busy=false}}
+async function plusRestore(){if(!IS_APP||!IAP.on){toast(SH().none);return}toast(SH().wait);try{const r=await IAP.P.restorePurchases();plusFromCI(r.customerInfo);applyCI(r.customerInfo);toast(isPlus()?SH().restored:SH().none);plusShow()}catch(e){toast(SH().err)}}
+// Fenster
+{const d=document.createElement('div');d.className='sheet';d.id='plus';d.innerHTML='<div class="sh"><div class="grab"></div><div style="text-align:center;font-size:34px;color:var(--gold2);margin-top:4px">✦</div><h3 id="plT" style="text-align:center"></h3><p id="plS" style="color:var(--mut);text-align:center;margin:2px 0 10px"></p><ul id="plF" style="list-style:none;padding:0;margin:0 0 6px;line-height:1.9"></ul><div id="plA" style="display:none;text-align:center;color:var(--gold2);font-weight:600;margin:10px 0"></div><div id="plB"><button class="pbtn" id="bPlY"><span id="tPlY"></span></button><button class="sbtn" id="bPlM"><span id="tPlM"></span></button></div><p id="plL" style="color:var(--mut);font-size:11.5px;line-height:1.45;margin:12px 4px 0;text-align:center"></p><button class="sbtn" id="bPlR"><span id="tPlR"></span></button><button class="sbtn" id="bPlC"><span id="tPlC"></span></button></div>';
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.classList.remove('on')}}
+function plusShow(){const t=PLX();$('plT').textContent=t.t;$('plS').textContent=t.s;$('plF').innerHTML=[t.f1,t.f2,t.f3].map(x=>'<li style="display:flex;gap:9px;line-height:1.4;margin:7px 0"><span style="color:var(--gold2)">✓</span><span>'+x+'</span></li>').join('');
+ $('tPlY').innerHTML=fmt(t.y,{p:plPrice('y')})+' <small style="opacity:.75;font-weight:500">· '+t.best+'</small>';$('tPlM').textContent=fmt(t.m,{p:plPrice('m')});$('plL').textContent=t.legal;$('tPlR').textContent=t.restore;$('tPlC').textContent=t.close;
+ $('plA').textContent=t.active;$('plA').style.display=isPlus()?'block':'none';$('plB').style.display=isPlus()?'none':'block'}
+function openPlus(){plusShow();$('plus').classList.add('on')}
+$('bPlY').onclick=()=>{S.tap();plusBuy('y')};$('bPlM').onclick=()=>{S.tap();plusBuy('m')};$('bPlR').onclick=()=>{S.tap();plusRestore()};$('bPlC').onclick=()=>{S.tap();$('plus').classList.remove('on')};
+// Eintrag im Menü
+{const b=document.createElement('button');b.className='sbtn';b.id='bPmPlus';b.style.cssText='border-color:var(--gold);color:var(--gold2)';b.innerHTML='<span id="tPmPlus"></span>';b.style.cssText+=';margin:4px 0 14px';const r=$('qrBox');r.parentNode.insertBefore(b,r);
+ b.onclick=()=>{S.tap();$('pm').classList.remove('on');openPlus()}}
+function plusMenu(){const e=$('tPmPlus');if(e)e.textContent=isPlus()?PLX().active:PLX().menu}
+plusMenu();plusInit();window.__fpPlus=setPlus;
+new MutationObserver(()=>{if($('pm').classList.contains('on'))plusMenu()}).observe($('pm'),{attributes:true,attributeFilter:['class']});
+{const st=document.createElement('style');st.textContent='#qr{display:block;margin:0 auto}';document.head.appendChild(st)}
 
 // ---------- Start ----------
 const clock=new THREE.Clock();let tt=0;
