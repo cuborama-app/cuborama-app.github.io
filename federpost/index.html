@@ -656,7 +656,7 @@ function makePad(c,ar,onEnd,o){o=o||{};const P={strokes:[],ar,hist:[]};let cur=n
  P.fit=()=>{fitCanvas(c,P.ar);redraw()};P.redraw=redraw;
  const pt=e=>{const r=c.getBoundingClientRect();return[Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*1000),Math.round(Math.max(0,Math.min(P.ar,(e.clientY-r.top)/r.width))*1000)]};
  c.addEventListener('pointerdown',e=>{e.preventDefault();ptrs.set(e.pointerId,e.clientY);try{c.setPointerCapture(e.pointerId)}catch(_){}
-  if(ptrs.size>=2&&o.scroller){if(cur&&cur.length<12){P.strokes.pop();redraw()}cur=null;pan={y:avgY(),top:o.scroller.scrollTop};return}
+  if(ptrs.size>=2&&o.scroller){if(cur&&cur.length<12){P.strokes.pop();if(P.hist[P.hist.length-1]===null)P.hist.pop();redraw()}cur=null;pan={y:avgY(),top:o.scroller.scrollTop};return}
   if(ptrs.size>1)return;P.hist.push(null);cur=[pt(e)];P.strokes.push(cur);redraw()});
  const avgY=()=>{let s=0;ptrs.forEach(v=>s+=v);return s/ptrs.size};
  c.addEventListener('pointermove',e=>{if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,e.clientY);if(pan){o.scroller.scrollTop=pan.top-(avgY()-pan.y);return}if(!cur)return;
@@ -728,7 +728,15 @@ function openWr(){S.tap();$('wr').classList.add('on');if(ORI)ORI.unlock().catch(
  requestAnimationFrame(()=>{if(!WP.has())WP.ar=wrMin();WP.fit()})}
 function closeWr(){$('wr').classList.remove('on');if(ORI)ORI.lock({orientation:'portrait'}).catch(()=>{});inkPrev()}
 // Fertig: Die Schrift wird automatisch schön formatiert (Formatieren wechselt danach zwischen 3 Stilen)
-$('bWrDone').onclick=()=>{S.tap();if(WP.has()&&!WP.raw){$('bWrFmt').onclick();setTimeout(closeWr,700);return}closeWr()};$('bWrUndo').onclick=()=>WP.undo();$('bWrClr').onclick=()=>WP.clear();
+$('bWrDone').onclick=()=>{S.tap();if(WP.has()&&!WP.raw){$('bWrFmt').onclick();setTimeout(closeWr,700);return}closeWr()};$('bWrUndo').onclick=()=>{S.tap();clearTimeout(wrFollowT);const sc=$('wrSc');WP.undo();
+ // Blatt wieder kürzen und zum jetzt letzten Strich hinauf blättern
+ let my=0;for(const st of WP.strokes)for(const q of st)if(q[1]>my)my=q[1];
+ const vp=sc.clientHeight/Math.max(1,$('wrPad').clientWidth),need=Math.max(wrMin(),Math.min(INK_AR_MAX,my/1000+vp*.9));
+ if(!WP.raw&&WP.ar>need+.05){WP.ar=need;WP.fit();WP.redraw()}
+ if(!WP.strokes.length){sc.scrollTo({top:0,behavior:'smooth'});return}
+ const last=WP.strokes[WP.strokes.length-1];let ly=1e9,hy=0;for(const q of last){if(q[1]<ly)ly=q[1];if(q[1]>hy)hy=q[1]}
+ const W=$('wrPad').clientWidth,o=$('wrPad').offsetTop,top=ly/1000*W+o,bot=hy/1000*W+o;
+ if(top<sc.scrollTop+20||bot>sc.scrollTop+sc.clientHeight-20)sc.scrollTo({top:Math.max(0,(top+bot)/2-sc.clientHeight*.45),behavior:'smooth'})};$('bWrClr').onclick=()=>WP.clear();
 $('bWrFmt').onclick=()=>{if(!WP.has())return;if(!WP.raw){WP.raw={strokes:cloneS(WP.strokes),ar:WP.ar};WP.fi=-1}WP.fi=(WP.fi+1)%3;const f=inkFormat(cloneS(WP.raw.strokes),WP.fi);if(!f)return;S.paper();toast('✦ '+(FMT_N[lang]||FMT_N.en)[WP.fi]+' ('+(WP.fi+1)+'/3)');$('tWrFmt').textContent='✦ '+(WP.fi+1)+'/3';WP.lg=f.lg;WP.ly0=f.y0;WP.hist.push({strokes:cloneS(WP.strokes),ar:WP.ar,keep:1});const from=cloneS(WP.strokes),to=f.strokes;WP.ar=Math.max(f.ar,wrMin());WP.fit();$('wrSc').scrollTo({top:0});
  const t0=performance.now();(function st(t){const u=Math.min(1,(t-t0)/450),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;WP.strokes=from.map((s,i)=>s.map((p,j)=>{const q=to[i][j];return[p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e]}));WP.redraw();if(u<1)requestAnimationFrame(st);else{WP.strokes=to;WP.redraw();inkPrev()}})(t0)};
 window.addEventListener('resize',()=>{if($('wr').classList.contains('on'))WP.fit();if($('sigWrap').style.display==='block')SP.fit();if($('abc').classList.contains('on'))AP.fit();if(inkMode==='hand')inkPrev()});
