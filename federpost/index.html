@@ -599,7 +599,7 @@ $('q').oninput=renderList;
 
 // ---------- Brief schreiben ----------
 let mote='dove',whenK='m6',lastL=null;
-function openSheet(to){$('sheet').classList.add('on');$('done').style.display='none';$('bSend').style.display='flex';$('iTo').value=to||'';$('toWrap').style.display=to?'none':'block';$('meWrap').style.display=me?'none':'block';$('iMsg').value='';sheetTexts();setTimeout(()=>(to?$('iMsg'):$('iTo')).focus(),350)}
+function openSheet(to){$('sheet').classList.add('on');$('done').style.display='none';$('bSend').style.display='flex';$('iTo').value=to||'';$('toWrap').style.display=to?'none':'block';$('meWrap').style.display=me?'none':'block';$('iMsg').value='';sheetTexts()}
 function closeSheet(){$('sheet').classList.remove('on')}
 function sheetTexts(){$('shT').textContent=T.neu;$('lMe').textContent={de:'Dein Name',en:'Your name',fr:'Ton prénom',it:'Il tuo nome',es:'Tu nombre'}[lang];$('lTo').textContent=T.to;$('iTo').placeholder=ct().toPh;inkTexts();$('lMsg').textContent=T.msg;$('iMsg').placeholder=T.ph;$('lBote').textContent=T.bote;$('lWhen').textContent=T.when;$('tSend').textContent=T.send;$('tShare').textContent=T.share;$('tPrev').textContent=T.prev;$('tClose').textContent=T.close;
  const ms=$('motes');ms.innerHTML='';['dove','owl','dragon','phoenix','butterfly'].forEach(k=>{const lock=!owns(k);const b=document.createElement('button');b.className='mo'+(k===mote?' on':'')+(lock?' lock':'');b.innerHTML=ICON(k)+'<b>'+T.M[k][0]+'</b>'+(lock?'<i>'+priceOf(k)+'</i>':T.M[k][1]);
@@ -953,7 +953,7 @@ const _mo=markOpened;markOpened=function(l){_mo(l);if(l.cid&&l.dir==='in')cloud(
 $('bReply').onclick=()=>{const who=letter.k||letter.f;closeXP();openChat(who);openSheet(who)};
 // Start Cloud
 meBtn();if(myH)startSync();
-{const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m){const h=m[1];history.replaceState(null,'',location.pathname+location.search);const go=()=>{openSheet('');$('iTo').value='@'+h;$('iMsg').focus()};setTimeout(()=>myH?go():openReg(go),500)}
+{const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m){const h=m[1];history.replaceState(null,'',location.pathname+location.search);const go=()=>{openSheet('');$('iTo').value='@'+h};setTimeout(()=>myH?go():openReg(go),500)}
  else if(!myH&&!readLink())setTimeout(()=>{if(!$('xbar').classList.contains('on'))openReg()},1800)}
 
 
