@@ -121,6 +121,8 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 .phbt{display:flex;gap:10px;margin-top:14px}.phbt .pbtn{min-width:140px}
 .ppbg{border-radius:6px}.ppbg textarea,.ppbg .pad{background:transparent!important;box-shadow:none!important}.ppbg textarea{padding:22px 20px}
 #wrSc.ppbg{background-attachment:local!important}
+#inkPad{touch-action:pan-y!important;max-height:46vh;object-fit:cover;object-position:top}#inkWrap{max-height:calc(46vh + 40px);overflow:hidden;position:relative}
+.shx{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--gold2);display:flex;align-items:center;justify-content:center;z-index:2}.shx svg{width:18px;height:18px}.sh{position:absolute}.grab{cursor:grab;padding:8px 0;background-clip:content-box;height:20px!important;box-sizing:border-box}
 #lnk{font-size:12px;color:var(--mut);word-break:break-all;max-height:3.6em;overflow:hidden;margin-top:10px}
 /* Erlebnis-Ebenen */
 #xp{position:fixed;inset:0;z-index:2}
@@ -189,7 +191,7 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <div class="cbar"><button class="wbtn" id="bWrite"><svg class="i"><use href="#i-pen"/></svg><span id="tWrite"></span></button></div>
 </div>
 <!-- Brief schreiben -->
-<div class="sheet" id="sheet"><div class="sh"><div class="grab"></div><h3 id="shT"></h3>
+<div class="sheet" id="sheet"><div class="sh"><button class="shx" id="bShX" aria-label="close"><svg class="i"><use href="#i-x"/></svg></button><div class="grab" id="shGrab"></div><h3 id="shT"></h3>
  <div id="meWrap"><label id="lMe"></label><input class="f" id="iMe" maxlength="24"></div><div id="toWrap"><label id="lTo"></label><input class="f" id="iTo" maxlength="24"></div>
  <label id="lMsg"></label><div class="chips" id="inkMode" style="margin-bottom:10px"></div><textarea id="iMsg" maxlength="600"></textarea>
  <div class="chips" id="abcRow" style="margin-top:8px"><button class="chip" id="bAbc"><span id="tAbc"></span></button><button class="chip" id="bAbcEdit"><span id="tAbcEdit"></span></button></div><div id="abcPvW" style="display:none"><canvas id="abcPv"></canvas><p id="abcPvM"></p></div>
@@ -1200,6 +1202,15 @@ let lastPhase='';
  for(let i=feathers.length-1;i>=0;i--){const f=feathers[i];f.life-=dt;f.m.position.y-=dt*.12;f.m.position.x+=Math.sin(t*2+f.ph)*dt*.15+f.vx*dt;f.m.rotation.set(Math.sin(t*3+f.ph)*.8,t+f.ph,Math.cos(t*2+f.ph)*.6);
   if(f.life<=0||f.m.position.y<SILL_Y-1){scene.remove(f.m);feathers.splice(i,1)}}}}
 setTimeout(()=>{if(window.__fp)Object.assign(window.__fp,{closeSheet,closeXP,playL:l=>playLetter(l)})},0);
+
+// Brief-Fenster schliessen: Kreuz, Griff antippen oder nach unten ziehen
+$('bShX').onclick=e=>{e.stopPropagation();S.tap();$('bClose').onclick()};
+{const g=$('shGrab'),sh=g.parentNode;let y0=null,dy=0;
+ g.onclick=()=>{S.tap();$('bClose').onclick()};
+ const down=e=>{y0=(e.touches?e.touches[0]:e).clientY;dy=0;sh.style.transition='none'};
+ const move=e=>{if(y0==null)return;dy=Math.max(0,(e.touches?e.touches[0]:e).clientY-y0);sh.style.transform='translateY('+dy+'px)'};
+ const up=()=>{if(y0==null)return;sh.style.transition='';sh.style.transform='';if(dy>90)$('bClose').onclick();y0=null};
+ g.addEventListener('touchstart',down,{passive:true});g.addEventListener('touchmove',move,{passive:true});g.addEventListener('touchend',up);}
 
 // ---------- Start ----------
 const clock=new THREE.Clock();let tt=0;
