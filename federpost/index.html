@@ -119,6 +119,8 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 .phhd{text-align:center;margin-bottom:10px}.phhd h3{margin:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;color:var(--gold2)}.phhd p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 .phpg{width:min(92vw,420px);flex:1;max-height:72vh;overflow-y:auto;overscroll-behavior:contain;background:#f6ecd8;border-radius:4px;padding:18px 18px 10px;box-sizing:border-box;box-shadow:0 30px 70px rgba(0,0,0,.55);display:flex;flex-direction:column}#phTx{font-family:Caveat,cursive;font-size:20px;line-height:1.25;opacity:.75;max-height:120px;overflow:hidden;white-space:pre-wrap;flex:0 0 auto}#phBox{margin-top:8px;flex:0 0 auto}
 .phbt{display:flex;gap:10px;margin-top:14px}.phbt .pbtn{min-width:140px}
+.ppbg{border-radius:6px}.ppbg textarea,.ppbg .pad{background:transparent!important;box-shadow:none!important}.ppbg textarea{padding:22px 20px}
+#wrSc.ppbg{background-attachment:local!important}
 #lnk{font-size:12px;color:var(--mut);word-break:break-all;max-height:3.6em;overflow:hidden;margin-top:10px}
 /* Erlebnis-Ebenen */
 #xp{position:fixed;inset:0;z-index:2}
@@ -1140,7 +1142,11 @@ function phWire(){const box=$('phBox');box.querySelectorAll('.polx').forEach(b=>
 $('bPhMix').onclick=()=>{S.tap();EX.mix=(EX.mix+1)%3;EX.phl=phPreset(EX.ph.length,EX.mix);phRedraw();phCompose()};
 $('bPhDone').onclick=()=>{S.tap();$('phed').classList.remove('on');phCompose()};
 {const os=openSheet;openSheet=function(to){os(to);EX.ph=[];EX.phl=[];EX.mix=0;phCompose()}}
-{const pt=paperTexts;paperTexts=function(){pt();if($('exPrev'))phCompose()}}
+// Das gewählte Briefpapier sieht man sofort oben beim Schreiben (Tippen, Von Hand, Schreibfenster)
+function paperUI(){const k=PINK[paper]&&paper!=='classic'?paper:'',els=[$('iMsg').parentNode,$('inkWrap'),$('wrSc')];
+ els.forEach(e=>{if(!e)return;[...e.classList].filter(c=>c.startsWith('pp-')).forEach(c=>e.classList.remove(c));e.classList.toggle('ppbg',!!k);if(k)e.classList.add('pp-'+k)});
+ $('iMsg').style.color=k?PINK[k]:'';try{abcPv()}catch(e){}try{inkPrev()}catch(e){}}
+{const pt=paperTexts;paperTexts=function(){pt();if($('exPrev'))phCompose();paperUI()}}
 // Für den Versand: Fotos und Anordnung als Felder
 function phFields(){const f={};EX.ph.forEach((d,i)=>f['ph'+(i+1)]=d);if(EX.ph.length)f.phl=JSON.stringify(EX.phl.map(o=>[+o.x.toFixed(3),+o.y.toFixed(3),+o.s.toFixed(3),Math.round(o.r)]));return f}
 async function phUpload(ink){const C=await cloud(),F=C.F;const ab='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';const rnd=crypto.getRandomValues(new Uint8Array(22));const id=[...rnd].map(v=>ab[v%ab.length]).join('');
