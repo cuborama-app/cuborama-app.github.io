@@ -950,7 +950,7 @@ async function startSync(){if(synced||!myH)return;synced=true;try{const C=await 
 function arm(l){if(timers.has(l.cid))return;const ms=l.a-Date.now();if(ms<=0){if(!l.x&&!l.ink)ensureBody(l);return}if(ms>20*864e5)return;
  timers.set(l.cid,setTimeout(()=>{timers.delete(l.cid);ensureBody(l).then(()=>{if(!$('xbar').classList.contains('on')){note(ct().arr,fmt(T.nS,{f:l.f||'?'}),l.m);voice(l.m);renderList();if(curChat)renderChat()}})},ms+1500))}
 function ensureBody(l){if(l.x||l.ink)return Promise.resolve(l);if(bodyP.has(l.cid))return bodyP.get(l.cid);
- const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';l.p=d.paper||'';l.sl=cleanSeal(d.seal);Object.assign(l,phFromBody(d));saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
+ const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';l.p=d.paper||'';l.sl=sealVal(d.seal);Object.assign(l,phFromBody(d));saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
  bodyP.set(l.cid,p);return p}
 function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig;o.p=l.p;o.sl=l.sl;o.pn=l.pn;o.ph=l.ph;o.phl=l.phl}}save()}
 // Erlebnis anpassen: Inhalt kommt erst bei Ankunft vom Server
@@ -1033,7 +1033,7 @@ function SH(){return SHT[lang]||SHT.en}
 Object.keys(L).forEach(k=>{const x=(SHT[k]||SHT.en).Mx;L[k].M.phoenix=x.phoenix;L[k].M.butterfly=x.butterfly});
 const FREE_M=['dove','owl'],PAID_M=['dragon','phoenix','butterfly'],PAPERS=['classic','love','bday','xmas','wedding','thanks','gold1','gold2','gold3','gold4','gold5'],THEME_P=['love','bday','xmas','wedding','thanks'];const pkey=p=>p.startsWith('gold')?'gold':p;
 let OWN=[];try{OWN=JSON.parse(LS.getItem('fp_own')||'[]')||[]}catch(e){OWN=[]}
-const owns=k=>FREE_M.includes(k)||k==='classic'||window.__wxPlus===true||OWN.includes(k)||(k.startsWith('gold')&&OWN.includes('gold'));
+const owns=k=>FREE_M.includes(k)||k==='classic'||window.__wxPlus===true||(window.__wxT&&window.__wxT())||OWN.includes(k)||(k.startsWith('gold')&&OWN.includes('gold'));
 function grant(k){if(!OWN.includes(k)){OWN.push(k);LS.setItem('fp_own',JSON.stringify(OWN))}}
 const IAP={on:false,P:null,prods:{},busy:false};
 const rcOff=()=>!RC_KEYS[APP_OS]||RC_KEYS[APP_OS].includes('HIER_EINSETZEN');
@@ -1261,9 +1261,11 @@ const PLT={
  es:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Más espacio para tus recuerdos.',f1:'Todos los mensajeros: dragón, fénix y mariposas',f2:'Todos los papeles: amor, cumpleaños, Navidad, boda, gracias y 5 dorados',f3:'3 fotos por carta en vez de 1',f4:'Programa cartas hasta 1 año antes (gratis: 30 días)',f6:'Cada nuevo mensajero y papel incluido',end:'Si cancelas, vuelven los precios normales. Lo que compraste por separado sigue siendo tuyo.',lockP:'Gratis con Plus',m:'{p} al mes',y:'{p} al año',best:'Mejor precio',active:'✓ Plus está activo',restore:'Restaurar suscripción',close:'Cerrar',legal:'La suscripción se renueva automáticamente hasta que la canceles. Puedes cancelarla en cualquier momento en los ajustes de suscripciones de tu tienda, al menos 24 horas antes de que termine.',manage:'Gestionar suscripción',web:'Plus está disponible en la app.'}};
 Object.assign(PLT,spr('PLT',PLT.en));
 const PLX=()=>PLT[lang]||PLT.en;
-let PLUS=LS.getItem('fp_plus')==='1';window.__wxPlus=PLUS;
-function isPlus(){return PLUS}
-function setPlus(v){PLUS=!!v;window.__wxPlus=PLUS;LS.setItem('fp_plus',PLUS?'1':'0');try{phCompose()}catch(e){}plusMenu();plusAt();try{if($('sheet').classList.contains('on'))sheetTexts()}catch(e){}}
+// Tester: Samuels eigenes Konto (@samuel) hat zum Testen alles freigeschaltet (Plus, alle Boten, Papiere, Siegel)
+const PL_TESTERS=['samuel'];const isTester=()=>PL_TESTERS.includes(String(LS.getItem('fp_h')||'').replace(/^@/,'').toLowerCase());window.__wxT=isTester;
+let PLUS=LS.getItem('fp_plus')==='1';window.__wxPlus=PLUS||isTester();
+function isPlus(){return PLUS||isTester()}
+function setPlus(v){PLUS=!!v;window.__wxPlus=PLUS||isTester();LS.setItem('fp_plus',PLUS?'1':'0');try{phCompose()}catch(e){}plusMenu();plusAt();try{if($('sheet').classList.contains('on'))sheetTexts()}catch(e){}}
 function plusFromCI(ci){if(!ci||!ci.entitlements)return;const a=ci.entitlements.active||{};setPlus(!!a[PLUS_ENT])}
 const PLP={};
 async function plusInit(){await new Promise(r=>setTimeout(r,1500));if(!IAP.on)return;
@@ -1502,13 +1504,29 @@ const SLT={
  it:{t:'Il mio sigillo',chip:'Sigillo',s:'Metti le tue iniziali sul sigillo di ceralacca rosso. Chi riceve la lettera rompe il tuo sigillo personale.',l:'Le tue iniziali (da 1 a 3 caratteri)',save:'Salva sigillo',reset:'Torna alla W',ok:'Il tuo sigillo è pronto.',f:'Il tuo sigillo con le tue iniziali'},
  es:{t:'Mi sello',chip:'Sello',s:'Pon tus iniciales en el sello de lacre rojo. Quien reciba tu carta romperá tu sello personal.',l:'Tus iniciales (de 1 a 3 caracteres)',save:'Guardar sello',reset:'Volver a la W',ok:'Tu sello está listo.',f:'Tu propio sello con tus iniciales'}};
 Object.assign(SLT,spr('SLT',SLT.en));
+const SLT2={de:{type:'Initialen',hand:'Von Hand',hint:'Zeichne dein Monogramm oder deine Unterschrift in den Kreis.',empty:'Zeichne zuerst etwas in den Kreis.',much:'Das ist zu viel für ein Siegel. Zeichne etwas einfacher.'},
+ en:{type:'Initials',hand:'By hand',hint:'Draw your monogram or signature in the circle.',empty:'Draw something in the circle first.',much:'That is too much for a seal. Draw something simpler.'},
+ fr:{type:'Initiales',hand:'À la main',hint:'Dessine ton monogramme ou ta signature dans le cercle.',empty:'Dessine d’abord quelque chose dans le cercle.',much:'C’est trop pour un sceau. Dessine quelque chose de plus simple.'},
+ it:{type:'Iniziali',hand:'A mano',hint:'Disegna il tuo monogramma o la tua firma nel cerchio.',empty:'Disegna prima qualcosa nel cerchio.',much:'È troppo per un sigillo. Disegna qualcosa di più semplice.'},
+ es:{type:'Iniciales',hand:'A mano',hint:'Dibuja tu monograma o tu firma en el círculo.',empty:'Primero dibuja algo en el círculo.',much:'Es demasiado para un sello. Dibuja algo más sencillo.'}};
+for(const k in SLT2)SLT[k]&&Object.assign(SLT[k],SLT2[k]);
 const SL=()=>SLT[lang]||SLT.en;
 const cleanSeal=s=>[...(String(s||'').toUpperCase().match(/[\p{L}\p{N}&]/gu)||[])].slice(0,3).join('');
-const mySeal=()=>owns('seal')?cleanSeal(LS.getItem('fp_seal')):'';
+// Siegel-Wert: Initialen (1-3 Zeichen) oder von Hand gezeichnet ("H:" + Striche, höchstens ca. 6000 Zeichen)
+function sealVal(v){const s=String(v||'');if(s.slice(0,2)==='H:')return /^H:[A-Za-z0-9.,;|\-]{3,5990}$/.test(s)?s:'';return [...(s.toUpperCase().match(/[\p{L}\p{N}&]/gu)||[])].slice(0,3).join('')}
+const sealIsH=v=>String(v||'').slice(0,2)==='H:';
+const mySeal=()=>owns('seal')?sealVal(LS.getItem('fp_seal')):'';
 const sealCtx=document.createElement('canvas').getContext('2d');
 // Schriftgrösse so, dass auch «MWM» oder 3 japanische Zeichen in den Ring passen
 function sealFit(t){sealCtx.font='italic 600 46px "Cormorant Garamond",serif';return Math.min(46,46*58/Math.max(1,sealCtx.measureText(t).width))}
-function sealText(el,txt){const t=cleanSeal(txt)||'W',z=t==='W'?46:sealFit(t);el.textContent=t;el.setAttribute('font-size',z.toFixed(1));el.setAttribute('y',(60+z*.34).toFixed(1))}
+function sealPathD(v){const st=inkDec(String(v).slice(2));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;st.forEach(s=>s.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}));
+ if(!st.length)return'';const k=52/Math.max(80,x1-x0,y1-y0),cx=(x0+x1)/2,cy=(y0+y1)/2,P=(x,y)=>((60+(x-cx)*k).toFixed(1)+' '+(60+(y-cy)*k).toFixed(1));
+ return st.map(s=>s.length===1?'M'+P(s[0][0],s[0][1])+'l.1 0':'M'+s.map(q=>P(q[0],q[1])).join('L')).join('')}
+function sealText(el,txt){const par=el.parentNode;let ph=par&&par.querySelector('path.sealH');
+ if(sealIsH(txt)&&sealVal(txt)){if(!ph){ph=document.createElementNS('http://www.w3.org/2000/svg','path');ph.setAttribute('class','sealH');ph.setAttribute('fill','none');ph.setAttribute('stroke',el.getAttribute('fill')||'#4a0810');ph.setAttribute('stroke-width','3.4');ph.setAttribute('stroke-linecap','round');ph.setAttribute('stroke-linejoin','round');ph.setAttribute('opacity',el.getAttribute('opacity')||'.7');par.insertBefore(ph,el)}
+  ph.setAttribute('d',sealPathD(txt));el.textContent='';return}
+ if(ph)ph.remove();
+ const t=cleanSeal(txt)||'W',z=t==='W'?46:sealFit(t);el.textContent=t;el.setAttribute('font-size',z.toFixed(1));el.setAttribute('y',(60+z*.34).toFixed(1))}
 const sealDraw=txt=>document.querySelectorAll('#seal text').forEach(e=>sealText(e,txt));
 {const o=showEnvelope;showEnvelope=function(){const l=letter;o();sealDraw(l&&l.sl);if(l&&l.cid&&!l.x&&!l.ink)ensureBody(l).then(()=>{if(letter===l)sealDraw(l.sl)})}}
 function sealOpen(){const t=SL();safeOpen(t.t,t.s);const B=$('sfB');
@@ -1516,14 +1534,29 @@ function sealOpen(){const t=SL();safeOpen(t.t,t.s);const B=$('sfB');
  pv.innerHTML='<svg viewBox="0 0 120 120" style="width:150px;height:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))"><defs><radialGradient id="wx2" cx="40%" cy="35%"><stop offset="0" stop-color="#d8414b"/><stop offset="1" stop-color="#7a0f1a"/></radialGradient></defs><circle cx="60" cy="60" r="50" fill="url(#wx2)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" text-anchor="middle" fill="#4a0810" opacity=".75" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600"></text></svg>';
  const tx=pv.querySelector('text'),l=document.createElement('label'),i=document.createElement('input');l.textContent=t.l;l.htmlFor='iSeal';i.id='iSeal';i.className='f';i.maxLength=6;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','characters');i.style.cssText='text-align:center;font-size:22px;letter-spacing:3px';
  i.value=cleanSeal(LS.getItem('fp_seal'))||cleanSeal(String(me||'').split(/\s+/).filter(Boolean).map(w=>[...w][0]).join(''));
- const show=()=>sealText(tx,i.value);i.oninput=show;i.onblur=()=>{i.value=cleanSeal(i.value);show()};B.append(pv,l,i);show();
+ const cur0=sealVal(LS.getItem('fp_seal'));let hand=sealIsH(cur0);
+ if(hand)i.value=cleanSeal(String(me||'').split(/\s+/).filter(Boolean).map(w=>[...w][0]).join(''));
+ const T2=k=>SL()[k]||SLT2.en[k]||SLT2.de[k];
+ const md=document.createElement('div');md.className='chips';md.style.cssText='display:flex;gap:8px;justify-content:center;margin:0 0 10px';
+ const cT=document.createElement('button'),cH=document.createElement('button');cT.className=cH.className='chip';cT.textContent=T2('type');cH.textContent='✍ '+T2('hand');md.append(cT,cH);
+ const hw=document.createElement('div');hw.style.cssText='display:none;text-align:center';
+ hw.innerHTML='<p class="hint" style="margin:0 0 8px">'+esc(T2('hint'))+'</p><div style="position:relative;width:220px;height:220px;margin:0 auto;border-radius:50%;background:#f6ecd8;box-shadow:inset 0 0 0 3px rgba(122,15,26,.35)"><canvas id="sealPad" style="position:absolute;inset:0;width:220px;height:220px;border-radius:50%;touch-action:none"></canvas></div><div style="display:flex;gap:8px;justify-content:center;margin:10px 0 4px"><button class="chip" id="bSlU"></button><button class="chip" id="bSlC"></button></div>';
+ const hval=()=>{if(!SLP||!SLP.has())return'';const st=SLP.strokes.map(s=>s.filter((q,j)=>j===0||j===s.length-1||j%2===0));let e='H:'+inkEnc(st,1);if(e.length>6000){e='H:'+inkEnc(SLP.strokes.map(s=>s.filter((q,j)=>j===0||j===s.length-1||j%4===0)),1)}return e.length<=6000?e:'!'};
+ const show=()=>{if(hand){const v=hval();sealText(tx,v&&v!=='!'?v:'W')}else sealText(tx,i.value)};
+ let SLP=null;
+ const mode=h=>{hand=h;cT.classList.toggle('on',!h);cH.classList.toggle('on',h);l.style.display=i.style.display=h?'none':'';hw.style.display=h?'block':'none';
+  if(h&&!SLP){SLP=makePad($('sealPad'),1,()=>show(),{lw:.022});if(sealIsH(cur0))SLP.set(cur0.slice(2));requestAnimationFrame(()=>SLP.fit());$('bSlU').textContent=IT().undo;$('bSlC').textContent=IT().clear;$('bSlU').onclick=()=>{S.tap();SLP.undo()};$('bSlC').onclick=()=>{S.tap();SLP.clear()}}
+  show()};
+ cT.onclick=()=>{S.tap();mode(false)};cH.onclick=()=>{S.tap();mode(true)};
+ i.oninput=show;i.onblur=()=>{i.value=cleanSeal(i.value);show()};B.append(pv,md,l,i,hw);mode(hand);
  const has=owns('seal'),b=document.createElement('button');b.className='pbtn';b.textContent=has?t.save:fmt(SH().buyBtn,{p:priceOf('seal')});
- const done=()=>{LS.setItem('fp_seal',cleanSeal(i.value));safeOff();toast(t.ok);sealLbl()};
- b.onclick=()=>{S.tap();if(!cleanSeal(i.value)){i.focus();return}if(owns('seal'))done();else buy('seal',done)};B.appendChild(b);
+ const val=()=>hand?hval():cleanSeal(i.value);
+ const done=()=>{LS.setItem('fp_seal',val());safeOff();toast(t.ok);sealLbl()};
+ b.onclick=()=>{S.tap();const v=val();if(v==='!'){toast(T2('much'));return}if(!v){if(hand)toast(T2('empty'));else i.focus();return}if(owns('seal'))done();else buy('seal',done)};B.appendChild(b);
  if(!has)safeBtn('✦ '+PLX().lockP,()=>{safeOff();openPlus()});
  else if(mySeal())safeBtn(t.reset,()=>{LS.removeItem('fp_seal');safeOff();sealLbl()})}
 {const b=document.createElement('button');b.className='chip';b.id='bSeal';b.onclick=()=>{S.tap();sealOpen()};$('bSig').after(b)}
-function sealLbl(){$('bSeal').textContent='● '+SL().chip+': '+(mySeal()||'W');$('bSeal').classList.toggle('on',!!mySeal())}
+function sealLbl(){const v=mySeal();$('bSeal').textContent='● '+SL().chip+': '+(sealIsH(v)?'✍':(v||'W'));$('bSeal').classList.toggle('on',!!mySeal())}
 {const o=sheetTexts;sheetTexts=function(){o();sealLbl()}}
 
 // Menü: Einträge unten anfügen
@@ -1595,7 +1628,7 @@ function frame(){const dt=Math.min(clock.getDelta(),.05);tt+=dt;if($('xbar').cla
 mood(false);load();texts();requestAnimationFrame(frame);
 setInterval(()=>{if(!$('xbar').classList.contains('on')){renderList();if(curChat)renderChat()}},30000);
 if(NATIVE)setTimeout(countInstall,4000);
-{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',Object.assign({dir:'in',m:inc.m,x:inc.x||'',ink:inc.i||'',sig:inc.s||'',sl:cleanSeal(inc.w),p:inc.p||'',a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0},inc.k?{k:inc.k,pn:inc.n||0}:{}));save();renderList();(inc.k?mediaFetch(l):Promise.resolve()).then(()=>{save();setTimeout(()=>playLetter(l),400)})}}
+{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',Object.assign({dir:'in',m:inc.m,x:inc.x||'',ink:inc.i||'',sig:inc.s||'',sl:sealVal(inc.w),p:inc.p||'',a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0},inc.k?{k:inc.k,pn:inc.n||0}:{}));save();renderList();(inc.k?mediaFetch(l):Promise.resolve()).then(()=>{save();setTimeout(()=>playLetter(l),400)})}}
 window.__fp={playLetter,openWindow,breakSeal,openChat,openSheet,get phase(){return phase},DB:()=>DB,cloud,ensureBody};
 
 </script>
