@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d0c12">
 <title>Waxwing</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5.0.8/index.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.8/600-italic.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.8/600.css">
+<style>
+@font-face{font-family:'Caveat';font-style:normal;font-weight:400;font-display:swap;src:url(lib/fonts/caveat-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(lib/fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(lib/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(lib/fonts/inter-latin-600-normal.woff2) format('woff2')}
+</style>
 <style>
 :root{--bg:#0d0c12;--card:#16141d;--line:rgba(255,255,255,.07);--txt:#ece6da;--mut:#8f8798;--gold:#d8b77a;--gold2:#f0d7a4;--ink:#2b2117}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -233,14 +235,15 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
 <div id="tip"><span class="gl" id="tipT"></span></div>
 <div id="wait" class="gl"><div id="wMap" style="display:none"></div><div id="wT"></div><div id="wC"></div><div id="wS"></div><div class="bar"><i id="wP"></i></div><button class="sbtn" id="bSkip"><svg class="i" style="width:16px;height:16px"><use href="#i-fwd"/></svg><span id="tSkip"></span></button></div>
 <div id="env"><div class="to" id="envTo"></div></div>
-<div id="seal"><svg id="sL" viewBox="0 0 120 120"><defs><radialGradient id="wx" cx="40%" cy="35%"><stop offset="0" stop-color="#d8414b"/><stop offset="1" stop-color="#7a0f1a"/></radialGradient><clipPath id="cl"><path d="M0 0H62L54 30 66 55 52 82 63 120H0Z"/></clipPath><clipPath id="cr"><path d="M62 0H120V120H63L52 82 66 55 54 30Z"/></clipPath></defs><g clip-path="url(#cl)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">F</text></g></svg><svg id="sR" viewBox="0 0 120 120"><g clip-path="url(#cr)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">F</text></g></svg></div>
+<div id="seal"><svg id="sL" viewBox="0 0 120 120"><defs><radialGradient id="wx" cx="40%" cy="35%"><stop offset="0" stop-color="#d8414b"/><stop offset="1" stop-color="#7a0f1a"/></radialGradient><clipPath id="cl"><path d="M0 0H62L54 30 66 55 52 82 63 120H0Z"/></clipPath><clipPath id="cr"><path d="M62 0H120V120H63L52 82 66 55 54 30Z"/></clipPath></defs><g clip-path="url(#cl)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">W</text></g></svg><svg id="sR" viewBox="0 0 120 120"><g clip-path="url(#cr)"><circle cx="60" cy="60" r="50" fill="url(#wx)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" y="76" font-size="46" text-anchor="middle" fill="#4a0810" opacity=".65" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600">W</text></g></svg></div>
 <div id="letter"><div id="paper"><div id="pTo"></div><div id="pTxt"></div><canvas id="pInk" style="display:none;width:100%"></canvas><div id="pFrom"></div><canvas id="pSig" style="display:none;width:62%;margin-left:38%"></canvas><div id="pMedia"></div><div id="pMeta"></div></div><div id="lAct"><button class="pbtn" id="bReply" style="margin:0"><svg class="i"><use href="#i-pen"/></svg><span id="tReply"></span></button><button class="sbtn" id="bAgain" style="margin:0;height:56px;flex:.5"><svg class="i" style="width:18px;height:18px"><use href="#i-fwd"/></svg></button></div></div>
 <div id="lg"><div id="lgl"></div></div>
 <div id="toast"></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
+import {spr} from './lib/sprachen.js';
 const $=id=>document.getElementById(id);
 const LS=(()=>{try{localStorage.setItem('_t','1');return localStorage}catch(e){const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v)}}}})();
 // ---------- Texte (de, en, fr mit «tu», it, es) ----------
@@ -248,24 +251,25 @@ const L={
 de:{n:'Deutsch',search:'Suchen',neu:'Neuer Brief',write:'Brief an {n} schreiben',to:'An',msg:'Dein Brief',ph:'Liebe Lea, …',bote:'Bote',when:'Ankunft',now:'Sofort',m6:'Morgen 06:00',mid:'Um Mitternacht',own:'Eigene Zeit',send:'Brief versiegeln',share:'Link senden',prev:'Als Empfänger ansehen',close:'Schliessen',copied:'Link kopiert',soon:'Bald verfügbar',
  M:{dove:['Taube','bei Tag'],owl:['Eule','bei Nacht'],smoke:['Rauch','mystisch'],dragon:['Drache','feurig']},
  sealedIn:'Versiegelter Brief',tapOpen:'Tippen zum Öffnen',onway:'Unterwegs · Ankunft {t}',arrived:'Zugestellt {t}',opened:'Gelesen',wayIn:'{m} unterwegs · Ankunft {t}',
- wT:'{m} von {f} ist unterwegs',wS:'Ankunft {t}',skip:'Schneller (Test)',nT:'{m} ist angekommen',nS:'Ein Brief von {f}',tap:'Tippe ans Fenster',knock:'Es klopft …',seal:'Siegel brechen',reply:'Antworten',meta:'Abgeschickt {d}',dove:'Eine Taube',owl:'Eine Eule',today:'Heute',yest:'Gestern',you:'Du',empty:'Noch keine Briefe. Schreib den ersten.'},
+ wT:'{m} von {f} ist unterwegs',wS:'Ankunft {t}',skip:'Schneller',nT:'{m} ist angekommen',nS:'Ein Brief von {f}',tap:'Tippe ans Fenster',knock:'Es klopft …',seal:'Siegel brechen',reply:'Antworten',meta:'Abgeschickt {d}',dove:'Eine Taube',owl:'Eine Eule',today:'Heute',yest:'Gestern',you:'Du',empty:'Noch keine Briefe. Schreib den ersten.'},
 en:{n:'English',search:'Search',neu:'New letter',write:'Write to {n}',to:'To',msg:'Your letter',ph:'Dear Lea, …',bote:'Messenger',when:'Arrival',now:'Right away',m6:'Tomorrow 06:00',mid:'At midnight',own:'Pick a time',send:'Seal the letter',share:'Send link',prev:'View as recipient',close:'Close',copied:'Link copied',soon:'Coming soon',
  M:{dove:['Pigeon','by day'],owl:['Owl','by night'],smoke:['Smoke','mystic'],dragon:['Dragon','fiery']},
  sealedIn:'Sealed letter',tapOpen:'Tap to open',onway:'On the way · arrives {t}',arrived:'Delivered {t}',opened:'Read',wayIn:'{m} on the way · arrives {t}',
- wT:'{m} from {f} is on the way',wS:'Arrives {t}',skip:'Faster (test)',nT:'{m} has arrived',nS:'A letter from {f}',tap:'Tap the window',knock:'Knock knock …',seal:'Break the seal',reply:'Reply',meta:'Sent {d}',dove:'A pigeon',owl:'An owl',today:'Today',yest:'Yesterday',you:'You',empty:'No letters yet. Write the first one.'},
+ wT:'{m} from {f} is on the way',wS:'Arrives {t}',skip:'Faster',nT:'{m} has arrived',nS:'A letter from {f}',tap:'Tap the window',knock:'Knock knock …',seal:'Break the seal',reply:'Reply',meta:'Sent {d}',dove:'A pigeon',owl:'An owl',today:'Today',yest:'Yesterday',you:'You',empty:'No letters yet. Write the first one.'},
 fr:{n:'Français',search:'Rechercher',neu:'Nouvelle lettre',write:'Écrire à {n}',to:'Pour',msg:'Ta lettre',ph:'Chère Lea, …',bote:'Messager',when:'Arrivée',now:'Tout de suite',m6:'Demain 06:00',mid:'À minuit',own:'Choisir l’heure',send:'Sceller la lettre',share:'Envoyer le lien',prev:'Voir comme destinataire',close:'Fermer',copied:'Lien copié',soon:'Bientôt',
  M:{dove:['Pigeon','le jour'],owl:['Hibou','la nuit'],smoke:['Fumée','mystique'],dragon:['Dragon','ardent']},
  sealedIn:'Lettre scellée',tapOpen:'Touche pour ouvrir',onway:'En route · arrivée {t}',arrived:'Livrée {t}',opened:'Lue',wayIn:'{m} en route · arrivée {t}',
- wT:'{m} de {f} est en route',wS:'Arrivée {t}',skip:'Plus vite (test)',nT:'{m} est arrivé',nS:'Une lettre de {f}',tap:'Touche la fenêtre',knock:'Toc toc …',seal:'Briser le sceau',reply:'Répondre',meta:'Envoyée {d}',dove:'Un pigeon',owl:'Un hibou',today:'Aujourd’hui',yest:'Hier',you:'Toi',empty:'Pas encore de lettres. Écris la première.'},
+ wT:'{m} de {f} est en route',wS:'Arrivée {t}',skip:'Plus vite',nT:'{m} est arrivé',nS:'Une lettre de {f}',tap:'Touche la fenêtre',knock:'Toc toc …',seal:'Briser le sceau',reply:'Répondre',meta:'Envoyée {d}',dove:'Un pigeon',owl:'Un hibou',today:'Aujourd’hui',yest:'Hier',you:'Toi',empty:'Pas encore de lettres. Écris la première.'},
 it:{n:'Italiano',search:'Cerca',neu:'Nuova lettera',write:'Scrivi a {n}',to:'Per',msg:'La tua lettera',ph:'Cara Lea, …',bote:'Messaggero',when:'Arrivo',now:'Subito',m6:'Domani 06:00',mid:'A mezzanotte',own:'Scegli l’ora',send:'Sigilla la lettera',share:'Invia il link',prev:'Vedi come destinatario',close:'Chiudi',copied:'Link copiato',soon:'Presto',
  M:{dove:['Piccione','di giorno'],owl:['Gufo','di notte'],smoke:['Fumo','mistico'],dragon:['Drago','focoso']},
  sealedIn:'Lettera sigillata',tapOpen:'Tocca per aprire',onway:'In viaggio · arrivo {t}',arrived:'Consegnata {t}',opened:'Letta',wayIn:'{m} in viaggio · arrivo {t}',
- wT:'{m} di {f} è in viaggio',wS:'Arrivo {t}',skip:'Più veloce (test)',nT:'{m} è arrivato',nS:'Una lettera di {f}',tap:'Tocca la finestra',knock:'Toc toc …',seal:'Rompi il sigillo',reply:'Rispondi',meta:'Inviata {d}',dove:'Un piccione',owl:'Un gufo',today:'Oggi',yest:'Ieri',you:'Tu',empty:'Ancora nessuna lettera. Scrivi la prima.'},
+ wT:'{m} di {f} è in viaggio',wS:'Arrivo {t}',skip:'Più veloce',nT:'{m} è arrivato',nS:'Una lettera di {f}',tap:'Tocca la finestra',knock:'Toc toc …',seal:'Rompi il sigillo',reply:'Rispondi',meta:'Inviata {d}',dove:'Un piccione',owl:'Un gufo',today:'Oggi',yest:'Ieri',you:'Tu',empty:'Ancora nessuna lettera. Scrivi la prima.'},
 es:{n:'Español',search:'Buscar',neu:'Nueva carta',write:'Escribir a {n}',to:'Para',msg:'Tu carta',ph:'Querida Lea, …',bote:'Mensajero',when:'Llegada',now:'Ahora mismo',m6:'Mañana 06:00',mid:'A medianoche',own:'Elegir hora',send:'Sellar la carta',share:'Enviar enlace',prev:'Ver como destinatario',close:'Cerrar',copied:'Enlace copiado',soon:'Muy pronto',
  M:{dove:['Paloma','de día'],owl:['Búho','de noche'],smoke:['Humo','místico'],dragon:['Dragón','ardiente']},
  sealedIn:'Carta sellada',tapOpen:'Toca para abrir',onway:'En camino · llega {t}',arrived:'Entregada {t}',opened:'Leída',wayIn:'{m} en camino · llega {t}',
- wT:'{m} de {f} va de camino',wS:'Llega {t}',skip:'Más rápido (prueba)',nT:'{m} ha llegado',nS:'Una carta de {f}',tap:'Toca la ventana',knock:'Toc toc …',seal:'Romper el sello',reply:'Responder',meta:'Enviada {d}',dove:'Una paloma',owl:'Un búho',today:'Hoy',yest:'Ayer',you:'Tú',empty:'Aún no hay cartas. Escribe la primera.'}};
-let lang=LS.getItem('fp_lang');if(!L[lang]){const n=(navigator.language||'de').slice(0,2);lang=L[n]?n:'de'}let T=L[lang];
+ wT:'{m} de {f} va de camino',wS:'Llega {t}',skip:'Más rápido',nT:'{m} ha llegado',nS:'Una carta de {f}',tap:'Toca la ventana',knock:'Toc toc …',seal:'Romper el sello',reply:'Responder',meta:'Enviada {d}',dove:'Una paloma',owl:'Un búho',today:'Hoy',yest:'Ayer',you:'Tú',empty:'Aún no hay cartas. Escribe la primera.'}};
+Object.assign(L,spr('L',L.en));const TMR={de:'morgen',en:'tomorrow',fr:'demain',it:'domani',es:'mañana',...spr('TMR','tomorrow')};
+let lang=LS.getItem('fp_lang');if(!L[lang]){const n=(navigator.language||'en').slice(0,2).replace('in','id');lang=L[n]?n:'en'}let T=L[lang];
 const fmt=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]??'');
 const ICON=m=>'<svg class="i"><use href="#i-'+m+'"/></svg>';
 
@@ -282,7 +286,7 @@ const S={flap:()=>nz(.09,{v:.09,f:700}),coo:()=>{osc(330,.35,{v:.07,to:270,att:.
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
 function readLink(){const h=location.hash.slice(1);if(!h.startsWith('b='))return null;try{const o=JSON.parse(b64d(h.slice(2)));return o&&(o.x||o.i||o.k)?o:null}catch(e){return null}}
-function makeLink(o){return location.href.split('#')[0]+'#b='+b64e(JSON.stringify(Object.assign({f:o.f,t:o.t,x:o.x,m:o.m,a:o.a,c:o.c},o.ink&&!o.ki?{i:o.ink}:{},o.sig?{s:o.sig}:{},o.p&&o.p!=='classic'?{p:o.p}:{},o.k?{k:o.k,n:o.pn||0,q:o.ki?1:0}:{})))}
+function makeLink(o){return pubBase()+'#b='+b64e(JSON.stringify(Object.assign({f:o.f,t:o.t,x:o.x,m:o.m,a:o.a,c:o.c},o.ink&&!o.ki?{i:o.ink}:{},o.sig?{s:o.sig}:{},o.sl?{w:o.sl}:{},o.p&&o.p!=='classic'?{p:o.p}:{},o.k?{k:o.k,n:o.pn||0,q:o.ki?1:0}:{})))}
 
 // ---------- 3D: Zimmer mit Fenster, Himmel draussen ----------
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(renderer.domElement);
@@ -365,6 +369,7 @@ function poseBird(b,t,dt){const u=b.userData;const fold=u.fold;
 
 // ---------- Weitere Boten: Rauchzeichen und Drache ----------
 const CNM={de:{dove:'Eine Taube',owl:'Eine Eule',smoke:'Ein Rauchzeichen',dragon:'Ein Drache'},en:{dove:'A pigeon',owl:'An owl',smoke:'A smoke signal',dragon:'A dragon'},fr:{dove:'Un pigeon',owl:'Un hibou',smoke:'Un signal de fumée',dragon:'Un dragon'},it:{dove:'Un piccione',owl:'Un gufo',smoke:'Un segnale di fumo',dragon:'Un drago'},es:{dove:'Una paloma',owl:'Un búho',smoke:'Una señal de humo',dragon:'Un dragón'}};
+Object.assign(CNM,spr('CNM',CNM.en));
 function CN(m){const c=CNM[lang]||CNM.en;return c[m]||c.dove}
 function voice(m){if(m==='owl')S.hoot();else if(m==='smoke')S.whoosh();else if(m==='dragon')S.roar();else S.coo()}
 S.whoosh=()=>{nz(1.8,{v:.28,f:420,q:.5});nz(1.2,{v:.12,f:1400,q:.6,delay:.3})};
@@ -560,7 +565,7 @@ function playLetter(l){letter=l;if(l.a&&l.a>Date.now())startWait();else startArr
 // ---------- Chats (lokal gespeichert) ----------
 const COLS=[['#f0d7a4','#c99a5a'],['#e8c3c8','#b07a8a'],['#c8d8e8','#7a9ab8'],['#d0e0c0','#8aa87a'],['#e0d0f0','#9a82c0'],['#f0c8a8','#c08060']];
 let me=LS.getItem('fp_me')||'',DB=null,curChat=null;
-function load(){try{DB=JSON.parse(LS.getItem('fp_db'))}catch(e){}if(!DB){DB={};const now=Date.now(),H=3600000;if(WEB_ONLY_READ){save();return}
+function load(){try{DB=JSON.parse(LS.getItem('fp_db'))}catch(e){}if(!DB){DB={};const now=Date.now(),H=3600000;if(WEB_ONLY_READ||!LS.getItem('fp_lang')){save();return}// keine Beispiel-Chats: echte Nutzer starten mit dem Willkommensbrief
   const tm=new Date();tm.setDate(tm.getDate()+1);tm.setHours(6,0,0,0);
   add('Lea',{dir:'in',m:'dove',x:'Guten Morgen! Ich hoffe, die Taube hat dich nicht zu früh geweckt. Freue mich auf Samstag!',a:now-20*H,c:now-30*H,op:1});
   add('Lea',{dir:'out',m:'dove',x:'Liebe Lea,\nmorgen früh klopft es an deinem Fenster.',a:+tm,c:now-.2*H});
@@ -572,7 +577,7 @@ function saveLetter(l){for(const n in DB){const i=DB[n].L.findIndex(x=>x.id===l.
 function markOpened(l){l.op=1;saveLetter(l)}
 function av(name,size){const c=COLS[(DB[name]||{col:0}).col];return'background:linear-gradient(135deg,'+c[0]+','+c[1]+')'}
 function when(d){const n=new Date(),y=new Date(n-864e5),tm=new Date(+n+864e5),t=d.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'});const same=(a,b)=>a.toDateString()===b.toDateString();
- if(same(d,n))return T.today+' '+t;if(same(d,y))return T.yest+' '+t;if(same(d,tm))return(lang==='de'?'morgen':lang==='fr'?'demain':lang==='it'?'domani':lang==='es'?'mañana':'tomorrow')+' '+t;return d.toLocaleDateString(lang,{day:'numeric',month:'short'})+' '+t}
+ if(same(d,n))return T.today+' '+t;if(same(d,y))return T.yest+' '+t;if(same(d,tm))return(TMR[lang]||TMR.en)+' '+t;return d.toLocaleDateString(lang,{day:'numeric',month:'short'})+' '+t}
 function shortT(ts){const d=new Date(ts),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(lang,{day:'numeric',month:'short'})}
 function status(l){const now=Date.now();if(l.dir==='out')return l.a>now?{ic:'clock',t:fmt(T.onway,{t:when(new Date(l.a))})}:{ic:'check',t:fmt(T.arrived,{t:when(new Date(l.a))})};
  if(l.a>now)return{ic:'clock',t:fmt(T.wayIn,{m:T.M[l.m][0],t:when(new Date(l.a))}),neu:1};return l.op?{ic:'check',t:T.opened}:{ic:'seal',t:T.sealedIn,neu:1}}
@@ -600,7 +605,7 @@ $('q').oninput=renderList;
 let mote='dove',whenK='m6',lastL=null;
 function openSheet(to){$('sheet').classList.add('on');$('done').style.display='none';$('bSend').style.display='flex';$('iTo').value=to||'';$('toWrap').style.display=to?'none':'block';$('meWrap').style.display=me?'none':'block';$('iMsg').value='';sheetTexts()}
 function closeSheet(){$('sheet').classList.remove('on')}
-function sheetTexts(){$('shT').textContent=T.neu;$('lMe').textContent={de:'Dein Name',en:'Your name',fr:'Ton prénom',it:'Il tuo nome',es:'Tu nombre'}[lang];$('lTo').textContent=T.to;$('iTo').placeholder=ct().toPh;inkTexts();$('lMsg').textContent=T.msg;$('iMsg').placeholder=T.ph;$('lBote').textContent=T.bote;$('lWhen').textContent=T.when;$('tSend').textContent=T.send;$('tShare').textContent=T.share;$('tPrev').textContent=T.prev;$('tClose').textContent=T.close;
+function sheetTexts(){$('shT').textContent=T.neu;$('lMe').textContent=ct().nm;$('lTo').textContent=T.to;$('iTo').placeholder=ct().toPh;inkTexts();$('lMsg').textContent=T.msg;$('iMsg').placeholder=T.ph;$('lBote').textContent=T.bote;$('lWhen').textContent=T.when;$('tSend').textContent=T.send;$('tShare').textContent=T.share;$('tPrev').textContent=T.prev;$('tClose').textContent=T.close;
  const ms=$('motes');ms.innerHTML='';['dove','owl','dragon','phoenix','butterfly'].forEach(k=>{const lock=!owns(k);const b=document.createElement('button');b.className='mo'+(k===mote?' on':'')+(lock?' lock':'');b.innerHTML=ICON(k)+'<b>'+T.M[k][0]+'</b>'+(lock?'<i>'+priceOf(k)+'</i>':T.M[k][1]);
   b.onclick=()=>{if(lock){S.tap();openBuy(k,()=>{mote=k;sheetTexts()});return}S.tap();mote=k;whenK=k==='owl'?(whenK==='m6'?'mid':whenK):(whenK==='mid'?'m6':whenK);sheetTexts()};ms.appendChild(b)});
  const w=$('when');w.innerHTML='';[['now',T.now],[mote==='owl'?'mid':'m6',mote==='owl'?T.mid:T.m6],['own',T.own]].forEach(([k,t])=>{const b=document.createElement('button');b.className='chip'+(k===whenK?' on':'');b.textContent=t;b.onclick=()=>{S.tap();whenK=k;sheetTexts()};w.appendChild(b)});
@@ -616,7 +621,7 @@ $('bNewC').onclick=()=>{S.tap();openSheet('')};$('bWrite').onclick=()=>{S.tap();
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1600)}
 function sndIcons(){['bSnd','bSnd2'].forEach(i=>$(i).innerHTML=ICON(SND?'snd':'mute'))}
 $('bSnd').onclick=$('bSnd2').onclick=()=>{SND=!SND;LS.setItem('fp_snd',SND?'1':'0');sndIcons()};
-$('bLang').onclick=()=>{const l=$('lgl');l.innerHTML='';Object.keys(L).forEach(k=>{const b=document.createElement('button');b.textContent=L[k].n;b.onclick=()=>{lang=k;T=L[k];LS.setItem('fp_lang',k);document.documentElement.lang=k;$('lg').style.display='none';texts()};l.appendChild(b)});$('lg').style.display='flex'};
+$('bLang').onclick=()=>{const l=$('lgl');l.innerHTML='';Object.keys(L).forEach(k=>{const b=document.createElement('button');b.textContent=L[k].n;b.onclick=()=>{$('lg').style.display='none';setLang(k)};l.appendChild(b)});$('lg').style.display='flex'};
 $('lg').onclick=e=>{if(e.target.id==='lg')$('lg').style.display='none'};
 function texts(){$('q').placeholder=T.search;$('tNew').textContent=T.neu;sndIcons();renderList();if(curChat)renderChat();if($('sheet').classList.contains('on'))sheetTexts()}
 
@@ -633,6 +638,7 @@ const IKT={
   write:'Scrivi',more:'Continua',done:'Fatto',fmt:'Ordina',two:'Scorri con due dita · puoi anche girare il telefono',abc:'Il mio ABC',abcOn:'Con la mia scrittura',abcT:'Il tuo ABC',abcS:'Scrivi ogni lettera una volta nel riquadro. Poi ogni lettera digitata apparirà con la tua scrittura.',next:'Avanti',prev:'Indietro',abcMiss:'Questi caratteri mancano ancora nel tuo ABC: {c}',abcNone:'Prima scrivi il tuo ABC'},
  es:{type:'Escribir',hand:'A mano',undo:'Deshacer',clear:'Borrar',sign:'Firmar',signed:'Con firma',sigH:'Firma aquí',padH:'Toca la hoja para escribir',hl:'Carta escrita a mano',big:'La carta es demasiado larga. Escribe un poco menos.',
   write:'Escribir',more:'Seguir escribiendo',done:'Listo',fmt:'Ordenar',two:'Desplaza con dos dedos · también puedes girar el móvil',abc:'Mi ABC',abcOn:'Con mi letra',abcT:'Tu ABC',abcS:'Escribe cada letra una vez en el recuadro. Después, cada carta que escribas aparecerá con tu letra.',next:'Siguiente',prev:'Atrás',abcMiss:'Estos caracteres aún faltan en tu ABC: {c}',abcNone:'Primero escribe tu ABC'}};
+Object.assign(IKT,spr('IKT',IKT.en));
 function IT(){return IKT[lang]||IKT.en}
 const INK_COL='#1e2747',LETTER_AR=1.25,SIG_AR=.36,INK_MAX=300000,INK_AR_MAX=18;
 // Kodierung: optional "A<Seitenverhältnis>|", dann Striche mit ";" getrennt, Punkte als Differenzen (x 0..1000)
@@ -675,7 +681,7 @@ function makePad(c,ar,onEnd,o){o=o||{};const P={strokes:[],ar,hist:[]};let cur=n
 // ---- Formatieren: 3 Stile. Erkennt Zeilen und Wörter, verkleinert stark und setzt den Text sinnvoll neu ----
 // Stil 0 «Brief»: linksbündig, Stil 1 «Gedicht»: zentriert und luftig, Stil 2 «Kompakt»: Blocksatz, klein
 const FMT_ST=[{T:27,LG:2.5,gap:.85,align:'l'},{T:32,LG:2.9,gap:.95,align:'c'},{T:22,LG:2.3,gap:.7,align:'j'}];
-const FMT_N={de:['Brief','Gedicht','Kompakt'],en:['Letter','Poem','Compact'],fr:['Lettre','Poème','Compact'],it:['Lettera','Poesia','Compatto'],es:['Carta','Poema','Compacto']};
+const FMT_N={de:['Brief','Gedicht','Kompakt'],en:['Letter','Poem','Compact'],fr:['Lettre','Poème','Compact'],it:['Lettera','Poesia','Compatto'],es:['Carta','Poema','Compacto']};Object.assign(FMT_N,spr('FMT_N',FMT_N.en));
 function inkFormat(S,style){const ST=FMT_ST[style||0];const st=S.filter(s=>s.length).map(s=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y]of s){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return{s,x0,x1,y0,y1,cy:(y0+y1)/2,h:y1-y0}});
  if(!st.length)return null;const med=a=>{a=a.slice().sort((p,q)=>p-q);return a[a.length>>1]};
  const hs=st.map(o=>o.h).filter(h=>h>10),H=hs.length?med(hs):40;
@@ -808,6 +814,7 @@ const ABG={de:['Alle Buchstaben','Tippe auf einen Buchstaben, den du neu schreib
  fr:['Toutes les lettres','Touche une lettre que tu veux réécrire. Elle est enregistrée dès que tu l’as réécrite.','Retour à l’aperçu'],
  it:['Tutte le lettere','Tocca una lettera che vuoi riscrivere. Viene salvata appena l’hai riscritta.','Torna alla panoramica'],
  es:['Todas las letras','Toca una letra que quieras volver a escribir. Se guarda en cuanto la escribes de nuevo.','Volver al resumen']};
+Object.assign(ABG,spr('ABG',ABG.en));
 function abcG(){return ABG[lang]||ABG.en}
 function abcGrid(on){const t=abcG();$('abcGrid').classList.toggle('on',on);$('abcGridH').classList.toggle('on',on);$('abcEdit').style.display=on?'none':'block';$('abcCh').style.display=on?'none':'';$('abcN').style.visibility=on?'hidden':'visible';
  $('tAbcGrid').textContent=on?'✎':'▦ '+t[0];$('bAbcGrid').style.display=on?'none':'';$('abcGridH').textContent=t[1];if(!on){requestAnimationFrame(abcShow);return}
@@ -827,6 +834,7 @@ const ABP={de:['Diese Zeichen fehlen in deinem ABC: {c}','Noch {n} Buchstaben sc
  fr:['Ces caractères manquent dans ton ABC : {c}','Écris encore {n} lettres, puis « Avec mon écriture » fonctionne.'],
  it:['Questi caratteri mancano nel tuo ABC: {c}','Scrivi ancora {n} lettere, poi «Con la mia scrittura» funziona.'],
  es:['Faltan estos caracteres en tu ABC: {c}','Escribe {n} letras más y «Con mi letra» funcionará.']};
+Object.assign(ABP,spr('ABP',ABP.en));
 let abcPvT=0;
 // Das Textfeld selbst zeigt deine Schrift: getippte Buchstaben erscheinen direkt als Handschrift
 {const ta=$('iMsg'),w=document.createElement('div');w.className='abcwrap';ta.parentNode.insertBefore(w,ta);w.appendChild(ta);const c=document.createElement('canvas');c.id='abcLive';w.appendChild(c)}
@@ -852,7 +860,7 @@ $('iMsg').addEventListener('input',()=>{clearTimeout(abcPvT);abcPvT=setTimeout(a
  b.addEventListener('click',()=>{if(!had||$('abc').classList.contains('on'))return;setTimeout(()=>{try{ta.focus({preventScroll:true});ta.setSelectionRange(s0,s1)}catch(e){}abcPv()},0)})}
 
 // Stift-Knopf im Schreibfenster: Fein / Normal / Dick
-{const PT={de:['Stift: fein','Stift: normal','Stift: dick'],en:['Pen: fine','Pen: medium','Pen: bold'],fr:['Stylo : fin','Stylo : normal','Stylo : épais'],it:['Penna: fine','Penna: normale','Penna: spessa'],es:['Bolígrafo: fino','Bolígrafo: normal','Bolígrafo: grueso']};
+{const PT={de:['Stift: fein','Stift: normal','Stift: dick'],en:['Pen: fine','Pen: medium','Pen: bold'],fr:['Stylo : fin','Stylo : normal','Stylo : épais'],it:['Penna: fine','Penna: normale','Penna: spessa'],es:['Bolígrafo: fino','Bolígrafo: normal','Bolígrafo: grueso']};Object.assign(PT,spr('PT',PT.en));
  const b=document.createElement('button');b.className='chip';b.id='bWrPen';b.style.cssText='padding:6px 12px;min-width:44px';
  const draw=()=>{const w=[1.6,3,5][penI];b.innerHTML='<svg viewBox="0 0 30 20" style="width:28px;height:18px;vertical-align:middle"><path d="M3 13 C9 3, 14 17, 20 8 S27 9, 27 9" fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round"/></svg>';b.setAttribute('aria-label',(PT[lang]||PT.en)[penI])};
  b.onclick=()=>{S.tap();penI=(penI+1)%3;localStorage.setItem('fp_pen',penI);draw();WP.redraw();inkPrev();toast((PT[lang]||PT.en)[penI])};
@@ -867,18 +875,19 @@ $('iMsg').addEventListener('input',()=>{clearTimeout(abcPvT);abcPvT=setTimeout(a
 
 // ---------- Cloud: echte Briefe zwischen Handys (Firebase Gratis-Tarif, ohne Kreditkarte) ----------
 const FBC={apiKey:"AIzaSyB_Sowzt1RmpzPCEl03vPZjVmW76o6gR6w",authDomain:"federpost-ff456.firebaseapp.com",projectId:"federpost-ff456",storageBucket:"federpost-ff456.firebasestorage.app",messagingSenderId:"952545887081",appId:"1:952545887081:web:ee22615439e0d7e62573f8"};
-const FV='12.19.0',FURL=p=>'https://cdn.jsdelivr.net/npm/firebase@'+FV+'/'+p+'/+esm';
+
 const CT={
  de:{wel:'Willkommen bei Waxwing',welS:'Wähle deinen Namen. Freunde finden dich mit deinem @Namen, ganz ohne Telefonnummer.',nm:'Dein Name',h:'Dein @Name',hHint:'3–20 Zeichen: a–z, 0–9, Punkt, _',go:'Los geht’s',later:'Später',taken:'Dieser @Name ist schon vergeben.',bad:'Nur a–z, 0–9, Punkt und _ (3–20 Zeichen).',off:'Keine Verbindung. Versuch es gleich nochmal.',inv:'Freunde einladen',invT:'Schick mir eine Brieftaube auf Waxwing: @{h}',noH:'@{h} gibt es (noch) nicht. Du kannst den Brief als Link schicken.',sent:'Unterwegs zu @{h}',arr:'Ein Brief ist angekommen',toPh:'@name oder Name',mine:'Dein Waxwing-Name',stillWay:'Noch unterwegs. Der Brief ist erst um {t} lesbar.',viaLink:'Als Link senden'},
  en:{wel:'Welcome to Waxwing',welS:'Pick your name. Friends find you by your @name, no phone number needed.',nm:'Your name',h:'Your @name',hHint:'3–20 characters: a–z, 0–9, dot, _',go:'Let’s go',later:'Later',taken:'This @name is already taken.',bad:'Only a–z, 0–9, dot and _ (3–20 characters).',off:'No connection. Please try again.',inv:'Invite friends',invT:'Send me a carrier pigeon on Waxwing: @{h}',noH:'@{h} doesn’t exist (yet). You can send the letter as a link.',sent:'On its way to @{h}',arr:'A letter has arrived',toPh:'@name or name',mine:'Your Waxwing name',stillWay:'Still on its way. You can read it at {t}.',viaLink:'Send as link'},
  fr:{wel:'Bienvenue sur Waxwing',welS:'Choisis ton nom. Tes amis te trouvent avec ton @nom, sans numéro de téléphone.',nm:'Ton prénom',h:'Ton @nom',hHint:'3 à 20 caractères : a–z, 0–9, point, _',go:'C’est parti',later:'Plus tard',taken:'Ce @nom est déjà pris.',bad:'Seulement a–z, 0–9, point et _ (3 à 20 caractères).',off:'Pas de connexion. Réessaie dans un instant.',inv:'Inviter des amis',invT:'Envoie-moi un pigeon voyageur sur Waxwing : @{h}',noH:'@{h} n’existe pas (encore). Tu peux envoyer la lettre par lien.',sent:'En route vers @{h}',arr:'Une lettre est arrivée',toPh:'@nom ou prénom',mine:'Ton nom Waxwing',stillWay:'Encore en route. Tu pourras la lire à {t}.',viaLink:'Envoyer par lien'},
  it:{wel:'Benvenuto su Waxwing',welS:'Scegli il tuo nome. Gli amici ti trovano con il tuo @nome, senza numero di telefono.',nm:'Il tuo nome',h:'Il tuo @nome',hHint:'3–20 caratteri: a–z, 0–9, punto, _',go:'Iniziamo',later:'Più tardi',taken:'Questo @nome è già preso.',bad:'Solo a–z, 0–9, punto e _ (3–20 caratteri).',off:'Nessuna connessione. Riprova tra poco.',inv:'Invita amici',invT:'Mandami un piccione viaggiatore su Waxwing: @{h}',noH:'@{h} non esiste (ancora). Puoi inviare la lettera come link.',sent:'In viaggio verso @{h}',arr:'È arrivata una lettera',toPh:'@nome o nome',mine:'Il tuo nome Waxwing',stillWay:'Ancora in viaggio. Potrai leggerla alle {t}.',viaLink:'Invia come link'},
  es:{wel:'Bienvenido a Waxwing',welS:'Elige tu nombre. Tus amigos te encuentran con tu @nombre, sin número de teléfono.',nm:'Tu nombre',h:'Tu @nombre',hHint:'3–20 caracteres: a–z, 0–9, punto, _',go:'Vamos',later:'Más tarde',taken:'Este @nombre ya está ocupado.',bad:'Solo a–z, 0–9, punto y _ (3–20 caracteres).',off:'Sin conexión. Inténtalo de nuevo.',inv:'Invitar amigos',invT:'Envíame una paloma mensajera en Waxwing: @{h}',noH:'@{h} no existe (todavía). Puedes enviar la carta como enlace.',sent:'En camino a @{h}',arr:'Ha llegado una carta',toPh:'@nombre o nombre',mine:'Tu nombre Waxwing',stillWay:'Aún en camino. Podrás leerla a las {t}.',viaLink:'Enviar como enlace'}};
+Object.assign(CT,spr('CT',CT.en));
 const ct=()=>CT[lang]||CT.en;
 let CL=null,CLp=null,myH=LS.getItem('fp_h')||'';const bodyP=new Map(),timers=new Map();
 function cloud(){if(CL)return Promise.resolve(CL);if(CLp)return CLp;CLp=(async()=>{
-  const [A,Au,F]=await Promise.all([import(FURL('app')),import(FURL('auth')),import(FURL('firestore'))]);
-  const app=A.initializeApp(FBC),auth=Au.getAuth(app);let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
+  const FBM=await import('./lib/firebase.js'),A=FBM.app,Au=FBM.auth,F=FBM.firestore;
+  const app=A.initializeApp(FBC),auth=Au.initializeAuth(app,{persistence:[Au.indexedDBLocalPersistence,Au.browserLocalPersistence]});let db;try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
   let u=await new Promise(r=>{const un=Au.onAuthStateChanged(auth,x=>{un();r(x)})});
   if(!u)u=(await Au.signInAnonymously(auth)).user;
   CL={F,db,uid:u.uid,Au,auth};return CL})().catch(e=>{CLp=null;console.warn('cloud',e);throw e});return CLp}
@@ -906,13 +915,13 @@ function meBtn(){$('bMe').style.display='flex';$('bMe').title=myH?'@'+myH:''}
 $('bMe').onclick=()=>{S.tap();if(!myH){openReg();return}const c=ct();$('pmT').textContent=c.mine;$('pmH').textContent='@'+myH;$('pmN').textContent=me;$('tInv').textContent=c.inv;$('tPmClose').textContent=T.close;$('pm').classList.add('on')};
 $('bPmClose').onclick=()=>$('pm').classList.remove('on');
 $('pm').onclick=e=>{if(e.target.id==='pm')$('pm').classList.remove('on')};
-$('bInv').onclick=async()=>{const url=location.href.split('#')[0]+'#u='+myH,text=fmt(ct().invT,{h:myH});try{if(navigator.share){await navigator.share({title:'Waxwing',text,url});return}}catch(e){}try{await navigator.clipboard.writeText(text+' '+url);toast(T.copied)}catch(e){toast(url)}};
+$('bInv').onclick=async()=>{const url=pubBase()+'#u='+myH,text=fmt(ct().invT,{h:myH});try{if(navigator.share){await navigator.share({title:'Waxwing',text,url});return}}catch(e){}try{await navigator.clipboard.writeText(text+' '+url);toast(T.copied)}catch(e){toast(url)}};
 // Senden
 async function findH(h){const C=await cloud();const s=await C.F.getDoc(C.F.doc(C.db,'handles',h));return s.exists()?s.data().uid:null}
 async function userOf(uid){const C=await cloud();try{const s=await C.F.getDoc(C.F.doc(C.db,'users',uid));return s.exists()?s.data():null}catch(e){return null}}
 async function cloudSend(uid,toName,x,m,a,ink,sig,pap){const C=await cloud(),F=C.F;const id=F.doc(F.collection(C.db,'letters')).id;const at=F.Timestamp.fromMillis(Math.max(a,Date.now()+20000));
  const b=F.writeBatch(C.db);b.set(F.doc(C.db,'letters',id),{from:C.uid,fromName:me.slice(0,40),to:uid,toName:String(toName).slice(0,40),carrier:m,sentAt:F.serverTimestamp(),arriveAt:at,opened:false});
- const bd={from:C.uid,to:uid,arriveAt:at,text:x};if(ink)bd.ink=ink;if(sig)bd.sig=sig;if(pap&&pap!=='classic')bd.paper=pap;Object.assign(bd,phFields());b.set(F.doc(C.db,'bodies',id),bd);await b.commit();return{id,a:at.toMillis()}}
+ const bd={from:C.uid,to:uid,arriveAt:at,text:x};if(ink)bd.ink=ink;if(sig)bd.sig=sig;if(pap&&pap!=='classic')bd.paper=pap;Object.assign(bd,phFields());if(mySeal())bd.seal=mySeal();b.set(F.doc(C.db,'bodies',id),bd);await b.commit();return{id,a:at.toMillis()}}
 function chatKey(uid,nm,h){const k='u:'+uid;if(!DB[k])DB[k]={col:Object.keys(DB).length%COLS.length,L:[]};DB[k].uid=uid;if(nm)DB[k].nm=nm;if(h)DB[k].h=h;return k}
 function upsert(k,l){const L=DB[k].L;const o=L.find(x=>x.cid===l.cid);if(o){Object.assign(o,l,{x:l.x||o.x,op:Math.max(o.op||0,l.op||0)});return o}l.id=Math.random().toString(36).slice(2,10);l.k=k;L.push(l);return l}
 const _send=$('bSend').onclick;
@@ -925,11 +934,11 @@ $('bSend').onclick=async()=>{const raw=$('iTo').value.trim(),x=$('iMsg').value.t
   if(uid===CL.uid){$('bSend').disabled=false;return}
   const r=await cloudSend(uid,dn(k),xs,mote,arrival(),ink,sig,paper);lastL=upsert(k,{cid:r.id,dir:'out',m:mote,x:xs,p:paper,...phLocal(),ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0});save();
   closeSheet();toast(fmt(c.sent,{h:DB[k].h||dn(k)}));S.paper();setTimeout(()=>voice(mote),300);openChat(k)}
- catch(e){console.warn(e);toast(c.off)}finally{$('bSend').disabled=false}};
+ catch(e){console.warn(e);toast(String(e&&e.code||'').includes('permission')?LG().nosend:c.off)}finally{$('bSend').disabled=false}};
 // Empfangen
 let synced=false;
 async function startSync(){if(synced||!myH)return;synced=true;try{const C=await cloud(),F=C.F,col=F.collection(C.db,'letters');
- const on=(dir)=>snap=>{let ch=false;snap.docChanges().forEach(d=>{if(d.type==='removed')return;const v=d.data();const other=dir==='in'?v.from:v.to,nm=dir==='in'?v.fromName:v.toName;const k=chatKey(other,nm);
+ const on=(dir)=>snap=>{let ch=false;snap.docChanges().forEach(g=>{if(g.type==='removed')return;const d=g.doc,v=d.data();const other=dir==='in'?v.from:v.to;if(dir==='in'&&isBlk(other))return;const nm=dir==='in'?v.fromName:v.toName;const k=chatKey(other,nm);
    const l=upsert(k,{cid:d.id,dir,m:v.carrier,a:v.arriveAt.toMillis(),c:v.sentAt?v.sentAt.toMillis():Date.now(),f:v.fromName,t:v.toName,op:v.opened?1:0});ch=true;
    if(dir==='in')arm(l);if(dir==='out'&&!l.x&&!l.ink)ensureBody(l)});
   if(ch){save();if(!$('xbar').classList.contains('on')){renderList();if(curChat)renderChat()}}};
@@ -941,9 +950,9 @@ async function startSync(){if(synced||!myH)return;synced=true;try{const C=await 
 function arm(l){if(timers.has(l.cid))return;const ms=l.a-Date.now();if(ms<=0){if(!l.x&&!l.ink)ensureBody(l);return}if(ms>20*864e5)return;
  timers.set(l.cid,setTimeout(()=>{timers.delete(l.cid);ensureBody(l).then(()=>{if(!$('xbar').classList.contains('on')){note(ct().arr,fmt(T.nS,{f:l.f||'?'}),l.m);voice(l.m);renderList();if(curChat)renderChat()}})},ms+1500))}
 function ensureBody(l){if(l.x||l.ink)return Promise.resolve(l);if(bodyP.has(l.cid))return bodyP.get(l.cid);
- const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';l.p=d.paper||'';Object.assign(l,phFromBody(d));saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
+ const p=(async()=>{const C=await cloud();for(let i=0;i<6;i++){try{const s=await C.F.getDoc(C.F.doc(C.db,'bodies',l.cid));if(s.exists()){const d=s.data();l.x=d.text||'';l.ink=d.ink||'';l.sig=d.sig||'';l.p=d.paper||'';l.sl=cleanSeal(d.seal);Object.assign(l,phFromBody(d));saveCloudX(l);return l}return l}catch(e){await new Promise(r=>setTimeout(r,2500))}}return l})().finally(()=>bodyP.delete(l.cid));
  bodyP.set(l.cid,p);return p}
-function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig;o.p=l.p;o.pn=l.pn;o.ph=l.ph;o.phl=l.phl}}save()}
+function saveCloudX(l){for(const k in DB){const o=DB[k].L.find(y=>y.cid===l.cid);if(o){o.x=l.x;o.ink=l.ink;o.sig=l.sig;o.p=l.p;o.sl=l.sl;o.pn=l.pn;o.ph=l.ph;o.phl=l.phl}}save()}
 // Erlebnis anpassen: Inhalt kommt erst bei Ankunft vom Server
 const _pl=playLetter;playLetter=function(l){_pl(l);$('bSkip').style.display=(l.cid&&l.dir==='in')?'none':''};
 const _sa=startArrival;startArrival=function(){if(letter&&letter.cid&&!letter.x&&!letter.ink)ensureBody(letter);return _sa()};
@@ -953,7 +962,7 @@ $('bReply').onclick=()=>{const who=letter.k||letter.f;closeXP();openChat(who);op
 // Start Cloud
 meBtn();if(myH)startSync();
 {const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m){const h=m[1];history.replaceState(null,'',location.pathname+location.search);const go=()=>{openSheet('');$('iTo').value='@'+h};setTimeout(()=>myH?go():openReg(go),500)}
- else if(!myH&&!readLink())setTimeout(()=>{if(!$('xbar').classList.contains('on'))openReg()},1800)}
+ else if(!myH&&!readLink())setTimeout(()=>{if(!$('xbar').classList.contains('on')&&!$('lang1'))openReg()},1800)}
 
 
 // ---------- Konto sichern (freiwillig): E-Mail + Passwort, damit Briefe ein neues Handy überleben ----------
@@ -968,6 +977,7 @@ const ACT={
   e_used:'Questa e-mail ha già un account. Accedi con quella.',e_mail:'Questa e-mail non è valida.',e_weak:'La password deve avere almeno 6 caratteri.',e_wrong:'E-mail o password errate.',e_many:'Troppi tentativi. Aspetta un momento.',e_none:'Questo account non ha ancora un nome Waxwing.',e_net:'Nessuna connessione. Riprova tra poco.',welcome:'Bentornato, {n}!'},
  es:{secT:'Protege tu cuenta',secS:'Sin copia de seguridad tus cartas solo están en este móvil. Si cambias de móvil o borras la app, se pierden.',mail:'Correo',pw:'Contraseña (mínimo 6 caracteres)',save:'Proteger cuenta',ok:'Protegida con {m}',have:'Ya tengo una cuenta',login:'Iniciar sesión',forgot:'¿Olvidaste la contraseña?',sent:'Te enviamos un correo para restablecerla.',hint:'Iniciar sesión es opcional. Sin cuenta, tus cartas solo se guardan en este móvil.',
   e_used:'Este correo ya tiene una cuenta. Inicia sesión con él.',e_mail:'Este correo no es válido.',e_weak:'La contraseña necesita al menos 6 caracteres.',e_wrong:'Correo o contraseña incorrectos.',e_many:'Demasiados intentos. Espera un momento.',e_none:'Esta cuenta aún no tiene nombre de Waxwing.',e_net:'Sin conexión. Inténtalo de nuevo.',welcome:'¡Bienvenido de nuevo, {n}!'}};
+Object.assign(ACT,spr('ACT',ACT.en));
 function AT(){return ACT[lang]||ACT.en}
 function accErr(e){const c=String(e&&e.code||''),t=AT();if(c.includes('email-already')||c.includes('credential-already'))return t.e_used;if(c.includes('invalid-email'))return t.e_mail;if(c.includes('weak-password'))return t.e_weak;if(c.includes('wrong-password')||c.includes('invalid-credential')||c.includes('user-not-found'))return t.e_wrong;if(c.includes('too-many'))return t.e_many;return t.e_net}
 const isSecured=()=>!!LS.getItem('fp_mail');
@@ -993,9 +1003,9 @@ const _meBtnA=meBtn;meBtn=function(){_meBtnA();accDot()};accDot();
 
 // ---------- Laden: Boten und goldenes Briefpapier (RevenueCat in der App) + Weg in den Store ----------
 const APPX=window.Capacitor,IS_APP=!!(APPX&&APPX.isNativePlatform&&APPX.isNativePlatform()),APP_OS=IS_APP?APPX.getPlatform():'web';
-const RC_KEYS={android:'HIER_EINSETZEN',ios:'HIER_EINSETZEN'};
+const RC_KEYS={android:'goog_PfEFpQXOEakuADHKbPUmeBDoWSU',ios:'HIER_EINSETZEN'};
 const STORE={android:'https://play.google.com/store/apps/details?id=ch.samber.federpost',ios:''};// iOS-Link kommt, sobald die App bei Apple ist
-const PROD={dragon:'federpost_dragon',phoenix:'federpost_phoenix',butterfly:'federpost_butterfly',gold:'federpost_gold_papers',love:'federpost_paper_love',bday:'federpost_paper_birthday',xmas:'federpost_paper_christmas',wedding:'federpost_paper_wedding',thanks:'federpost_paper_thanks'};
+const PROD={dragon:'federpost_dragon',phoenix:'federpost_phoenix',butterfly:'federpost_butterfly',gold:'federpost_gold_papers',love:'federpost_paper_love',bday:'federpost_paper_birthday',xmas:'federpost_paper_christmas',wedding:'federpost_paper_wedding',thanks:'federpost_paper_thanks',seal:'federpost_seal_initials'};
 const PRICE='CHF 1.00';
 const SHT={
  de:{buyT:'Freischalten',buyBtn:'Für {p} kaufen',owned:'Gehört dir',wait:'Einen Moment …',err:'Kauf gerade nicht möglich. Versuch es später nochmals.',test:'Testmodus: gratis freigeschaltet',restore:'Käufe wiederherstellen',restored:'Käufe wiederhergestellt',none:'Keine Käufe gefunden',
@@ -1018,6 +1028,7 @@ const SHT={
   dragon:'Un dragón aterriza en la ventana, escupe fuego y te trae la carta.',phoenix:'Un fénix ardiente llega con una estela de fuego.',butterfly:'Un enjambre de mariposas de colores lleva tu carta hasta la habitación.',gold:'5 papeles de carta dorados: borde dorado, pergamino, noche estrellada, rosé y art déco.',
   paper:'Papel',appT:'Responde con la app Waxwing',appS:'Lee aquí tu carta. Para responder, enviar cartas y que el pájaro llame a la ventana, descarga la app gratis.',appBtnA:'Descargar en Google Play',appBtnI:'Descargar en el App Store',appSoon:'Pronto en el App Store',close:'Cerrar',
   P:{classic:'Clásico',gold1:'Borde dorado',gold2:'Pergamino',gold3:'Noche estrellada',gold4:'Rosé',gold5:'Art déco',love:'Amor',bday:'Cumpleaños',xmas:'Navidad',wedding:'Boda',thanks:'Gracias'},pd:'Papel de carta «{n}», para siempre y para todas tus cartas.',Mx:{phoenix:['Fénix','ardiente'],butterfly:['Mariposas','colores']}}};
+Object.assign(SHT,spr('SHT',SHT.en));
 function SH(){return SHT[lang]||SHT.en}
 Object.keys(L).forEach(k=>{const x=(SHT[k]||SHT.en).Mx;L[k].M.phoenix=x.phoenix;L[k].M.butterfly=x.butterfly});
 const FREE_M=['dove','owl'],PAID_M=['dragon','phoenix','butterfly'],PAPERS=['classic','love','bday','xmas','wedding','thanks','gold1','gold2','gold3','gold4','gold5'],THEME_P=['love','bday','xmas','wedding','thanks'];const pkey=p=>p.startsWith('gold')?'gold':p;
@@ -1066,28 +1077,29 @@ const PINK={love:'#7a1f33',bday:'#3a2a6a',xmas:'#1f4a33',wedding:'#3d3a48',thank
 const PBG={love:'#fdeef0',bday:'#fff7e8',xmas:'#f8f3e6',wedding:'#fbf9f4',thanks:'#f1f6ea',classic:'#f6ecd8',gold1:'#fbf5e6',gold2:'#ead39f',gold3:'#141a3c',gold4:'#f7e4de',gold5:'#15130f'};
 
 
-// ---------- Extras: Willkommensbrief, QR-Code, Flugkarte, Foto + Stimme, Briefkasten, Gruppenbrief, Jahreszeiten ----------
+// ---------- Extras: Willkommensbrief, QR-Code, Flugkarte, Foto + Stimme, Briefkasten, Jahreszeiten ----------
 const XT={
  de:{welT:'Willkommen bei Waxwing',welX:'Ich bin dein erster Brief. So funktioniert Waxwing:\n\n• Du bestimmst, wann dein Brief ankommt, zum Beispiel morgen um 06:00 oder um Mitternacht zum Geburtstag.\n• Am Tag fliegt die Taube, in der Nacht die Eule. Oder ein Drache.\n• Schreib von Hand oder lass dein eigenes ABC für dich schreiben.\n• Bis zur Ankunft bleibt jeder Brief versiegelt.\n\nSchick jetzt deinem liebsten Menschen einen Brief.\n\nDein Waxwing',
   qr:'Lass diesen Code scannen, dann kann man dir schreiben.',add:'@{h} wartet auf deinen Brief',addS:'Hol dir Waxwing gratis und schreib zurück. Dein Freund heisst dort @{h}.',
   map:'{p} % des Weges',from:'Von {f}',to:'Zu dir',photo:'Foto',voice:'Stimme',rec:'Aufnahme … tippe zum Stoppen',recNo:'Das Mikrofon ist nicht erlaubt.',play:'Stimme von {f} anhören',mediaOnly:'Fotos und Stimme gehen nur an @Namen.',tooBig:'Das Foto ist zu gross.',
-  box:'Briefkasten',boxN:'{n} Briefe',boxE:'Hier sammeln sich alle Briefe, die du geöffnet hast.',group:'Unterwegs zu {n} Freunden',groupMiss:'Diese @Namen gibt es nicht: {h}'},
+  box:'Briefkasten',boxN:'{n} Briefe',boxE:'Hier sammeln sich alle Briefe, die du geöffnet hast.'},
  en:{welT:'Welcome to Waxwing',welX:'I’m your very first letter. This is how Waxwing works:\n\n• You decide when your letter arrives, for example tomorrow at 6 am or at midnight for a birthday.\n• By day the pigeon flies, at night the owl. Or a dragon.\n• Write by hand or let your own ABC write for you.\n• Every letter stays sealed until it arrives.\n\nNow send a letter to someone you love.\n\nYour Waxwing',
   qr:'Let someone scan this code to write to you.',add:'@{h} is waiting for your letter',addS:'Get Waxwing for free and write back. Your friend is @{h} there.',
   map:'{p}% of the way',from:'From {f}',to:'To you',photo:'Photo',voice:'Voice',rec:'Recording … tap to stop',recNo:'The microphone is not allowed.',play:'Listen to {f}’s voice',mediaOnly:'Photos and voice only go to @names.',tooBig:'The photo is too big.',
-  box:'Mailbox',boxN:'{n} letters',boxE:'All the letters you have opened are collected here.',group:'On its way to {n} friends',groupMiss:'These @names don’t exist: {h}'},
+  box:'Mailbox',boxN:'{n} letters',boxE:'All the letters you have opened are collected here.'},
  fr:{welT:'Bienvenue sur Waxwing',welX:'Je suis ta toute première lettre. Voici comment marche Waxwing :\n\n• Tu décides quand ta lettre arrive, par exemple demain à 6 h ou à minuit pour un anniversaire.\n• Le jour, c’est le pigeon qui vole, la nuit le hibou. Ou un dragon.\n• Écris à la main ou laisse ton propre ABC écrire pour toi.\n• Chaque lettre reste scellée jusqu’à son arrivée.\n\nEnvoie maintenant une lettre à quelqu’un que tu aimes.\n\nTon Waxwing',
   qr:'Fais scanner ce code pour qu’on puisse t’écrire.',add:'@{h} attend ta lettre',addS:'Prends Waxwing gratuitement et réponds. Ton ami s’appelle @{h} là-bas.',
   map:'{p} % du chemin',from:'De {f}',to:'Vers toi',photo:'Photo',voice:'Voix',rec:'Enregistrement … touche pour arrêter',recNo:'Le micro n’est pas autorisé.',play:'Écouter la voix de {f}',mediaOnly:'Les photos et la voix vont seulement aux @noms.',tooBig:'La photo est trop grande.',
-  box:'Boîte aux lettres',boxN:'{n} lettres',boxE:'Toutes les lettres que tu as ouvertes sont rangées ici.',group:'En route vers {n} amis',groupMiss:'Ces @noms n’existent pas : {h}'},
+  box:'Boîte aux lettres',boxN:'{n} lettres',boxE:'Toutes les lettres que tu as ouvertes sont rangées ici.'},
  it:{welT:'Benvenuto su Waxwing',welX:'Sono la tua prima lettera. Ecco come funziona Waxwing:\n\n• Decidi tu quando arriva la lettera, per esempio domani alle 6 o a mezzanotte per un compleanno.\n• Di giorno vola il piccione, di notte il gufo. O un drago.\n• Scrivi a mano o lascia scrivere il tuo ABC.\n• Ogni lettera resta sigillata fino all’arrivo.\n\nOra manda una lettera a una persona cara.\n\nIl tuo Waxwing',
   qr:'Fai scansionare questo codice per ricevere lettere.',add:'@{h} aspetta la tua lettera',addS:'Scarica Waxwing gratis e rispondi. Il tuo amico lì è @{h}.',
   map:'{p} % del viaggio',from:'Da {f}',to:'A te',photo:'Foto',voice:'Voce',rec:'Registrazione … tocca per fermare',recNo:'Il microfono non è consentito.',play:'Ascolta la voce di {f}',mediaOnly:'Foto e voce vanno solo ai @nomi.',tooBig:'La foto è troppo grande.',
-  box:'Cassetta delle lettere',boxN:'{n} lettere',boxE:'Qui si raccolgono tutte le lettere che hai aperto.',group:'In viaggio verso {n} amici',groupMiss:'Questi @nomi non esistono: {h}'},
+  box:'Cassetta delle lettere',boxN:'{n} lettere',boxE:'Qui si raccolgono tutte le lettere che hai aperto.'},
  es:{welT:'Bienvenido a Waxwing',welX:'Soy tu primera carta. Así funciona Waxwing:\n\n• Tú decides cuándo llega tu carta, por ejemplo mañana a las 6 o a medianoche por un cumpleaños.\n• De día vuela la paloma, de noche el búho. O un dragón.\n• Escribe a mano o deja que tu propio ABC escriba por ti.\n• Cada carta queda sellada hasta que llega.\n\nAhora envía una carta a alguien que quieras.\n\nTu Waxwing',
   qr:'Deja que escaneen este código para escribirte.',add:'@{h} espera tu carta',addS:'Consigue Waxwing gratis y responde. Tu amigo allí es @{h}.',
   map:'{p} % del camino',from:'De {f}',to:'Para ti',photo:'Foto',voice:'Voz',rec:'Grabando … toca para parar',recNo:'El micrófono no está permitido.',play:'Escuchar la voz de {f}',mediaOnly:'Las fotos y la voz solo van a @nombres.',tooBig:'La foto es demasiado grande.',
-  box:'Buzón',boxN:'{n} cartas',boxE:'Aquí se guardan todas las cartas que has abierto.',group:'En camino a {n} amigos',groupMiss:'Estos @nombres no existen: {h}'}};
+  box:'Buzón',boxN:'{n} cartas',boxE:'Aquí se guardan todas las cartas que has abierto.'}};
+Object.assign(XT,spr('XT',XT.en));
 function XX(){return XT[lang]||XT.en}
 
 // ---- 3. Willkommensbrief: die erste Taube kommt sofort ----
@@ -1098,7 +1110,7 @@ function welcome(){if(LS.getItem('fp_wel'))return;LS.setItem('fp_wel','1');const
 {const r=$('bReply').onclick;$('bReply').onclick=()=>{if(letter&&(letter.k==='Waxwing'||letter.f==='Waxwing')){closeXP();openSheet('');return}r()}}
 
 // ---- 4. QR-Code im @-Menü ----
-const QRURL='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm';let QRM=null;
+const QRURL='./lib/qr.js';let QRM=null;
 // Im Browser: Einladung über QR/Link zeigt, wer schreiben will
 if(WEB_ONLY_READ){const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m)setTimeout(()=>{openApp();$('apT').textContent=fmt(XX().add,{h:m[1]});$('apS').textContent=fmt(XX().addS,{h:m[1]})},600)}
 
@@ -1124,6 +1136,7 @@ const PHT={de:{add:'Fotos',arr:'Anordnen',edT:'Fotos anordnen',edH:'Ziehen zum V
  fr:{add:'Photos',arr:'Arranger',edT:'Arrange tes photos',edH:'Glisse pour déplacer, utilise deux doigts pour tourner et agrandir.',mix:'Mélanger',done:'Terminé',max:'3 photos au maximum par lettre.'},
  it:{add:'Foto',arr:'Disponi',edT:'Disponi le foto',edH:'Trascina per spostare, usa due dita per ruotare e ingrandire.',mix:'Rimescola',done:'Fatto',max:'Al massimo 3 foto per lettera.'},
  es:{add:'Fotos',arr:'Colocar',edT:'Coloca las fotos',edH:'Arrastra para mover, usa dos dedos para girar y agrandar.',mix:'Mezclar',done:'Listo',max:'Como máximo 3 fotos por carta.'}};
+Object.assign(PHT,spr('PHT',PHT.en));
 function PH(){return PHT[lang]||PHT.en}
 const PH_MAX=3,PH_LEN=190000;
 function phMax(){return (typeof isPlus==='function'&&isPlus())?3:1}
@@ -1187,7 +1200,7 @@ function paperUI(){const k=PINK[paper]&&paper!=='classic'?paper:'',els=[$('iMsg'
 function phFields(){const f={};EX.ph.forEach((d,i)=>f['ph'+(i+1)]=d);if(EX.ph.length)f.phl=JSON.stringify(EX.phl.map(o=>[+o.x.toFixed(3),+o.y.toFixed(3),+o.s.toFixed(3),Math.round(o.r)]));return f}
 async function phUpload(ink){const C=await cloud(),F=C.F;const ab='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';const rnd=crypto.getRandomValues(new Uint8Array(22));const id=[...rnd].map(v=>ab[v%ab.length]).join('');
  await F.setDoc(F.doc(C.db,'links',id),Object.assign({from:C.uid,created:F.serverTimestamp()},phFields(),ink?{ink}:{}));return id}
-function phLocal(){return EX.ph.length?{ph:EX.ph.slice(),phl:EX.phl.map(o=>({...o})),pn:EX.ph.length}:{}}
+function phLocal(){const sl=mySeal();return Object.assign(sl?{sl}:{},EX.ph.length?{ph:EX.ph.slice(),phl:EX.phl.map(o=>({...o})),pn:EX.ph.length}:{})}
 function phFromBody(d){const ph=[d.ph1,d.ph2,d.ph3].filter(x=>typeof x==='string'&&x.startsWith('data:image/'));let phl=[];try{phl=(JSON.parse(d.phl||'[]')||[]).map(a=>phClamp({x:+a[0]||.5,y:+a[1]||.5,s:+a[2]||.5,r:+a[3]||0}))}catch(e){}
  if(phl.length!==ph.length)phl=phPreset(ph.length,0);return{ph,phl,pn:ph.length}}
 // Brief öffnen: die Collage liegt auf dem Papier
@@ -1205,14 +1218,6 @@ function openBox(){S.tap();const t=XX(),all=[];for(const k in DB)(DB[k].L||[]).f
   d.innerHTML='<span class="bic">'+ICON(l.m)+'</span><b>'+esc(dn(k))+'</b><i>'+dt.toLocaleDateString(lang,{day:'numeric',month:'short',year:'numeric'})+'</i><em>'+esc((l.x||(l.ink?IT().hl:'')).slice(0,60))+'</em>';
   d.onclick=()=>{$('box').classList.remove('on');playLetter(Object.assign({},l,{a:0,id:null}))};g.appendChild(d)});$('box').classList.add('on')}
 $('bBox').onclick=()=>{if(WEB_ONLY_READ){openApp();return}openBox()};$('bBoxX').onclick=()=>{S.tap();$('box').classList.remove('on')};
-
-// ---- 9. Gruppenbrief: an mehrere @Namen auf einmal ----
-{const sd=$('bSend').onclick;$('bSend').onclick=async()=>{const raw=$('iTo').value.trim();const hs=raw.split(/[,;\s]+/).filter(Boolean);
- if(hs.length<2||!hs.every(h=>h.startsWith('@')))return sd();ac();const x=$('iMsg').value.trim(),ink=INK.get(),sig=INK.sig(),xs=INK.txt(x);if(!xs&&!ink){$('iMsg').focus();return}if(!myH){openReg();return}
- $('bSend').disabled=true;try{const miss=[],done=[];for(const h0 of hs){const h=cleanH(h0);const uid=await findH(h);if(!uid||uid===CL.uid){miss.push('@'+h);continue}const u=await userOf(uid);const k=chatKey(uid,u&&u.name||h,h);
-   const r=await cloudSend(uid,dn(k),xs,mote,arrival(),ink,sig,paper);upsert(k,Object.assign({cid:r.id,dir:'out',m:mote,x:xs,p:paper,ink,sig,a:r.a,c:Date.now(),f:me,t:dn(k),op:0},phLocal()));done.push(k)}
-  save();const mt=miss.length?fmt(XX().groupMiss,{h:miss.join(', ')}):'';if(!done.length&&mt)toast(mt);if(done.length){closeSheet();toast(fmt(XX().group,{n:done.length})+(mt?' · '+mt:''));S.paper();setTimeout(()=>voice(mote),300);renderList()}}
- catch(e){console.warn(e);toast(ct().off)}finally{$('bSend').disabled=false}}}
 
 // ---- 10. Kleine Details: Jahreszeit am Fenster, Federn beim Landen ----
 const MON=new Date().getMonth(),SEASON=[11,0,1].includes(MON)?'winter':[2,3,4].includes(MON)?'spring':[8,9,10].includes(MON)?'autumn':'summer';
@@ -1249,11 +1254,12 @@ $('bShX').onclick=e=>{e.stopPropagation();S.tap();$('bClose').onclick()};
 // ---------- Waxwing Plus (Abo): 3 Fotos pro Brief statt 1 ----------
 const PLUS_PROD={m:'waxwing_plus_monthly',y:'waxwing_plus_yearly'},PLUS_ENT='plus',PLUS_FB={m:'CHF 2.90',y:'CHF 19.90'};
 const PLT={
- de:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Mehr Platz für Erinnerungen.',f1:'Alle Boten: Drache, Phönix und Schmetterlinge',f2:'Alle Briefpapiere: Liebe, Geburtstag, Weihnachten, Hochzeit, Danke und 5 goldene',f3:'3 Fotos pro Brief statt 1',f4:'Briefe bis 1 Jahr im Voraus planen (gratis 30 Tage)',f5:'Gruppenbrief an bis 20 Freunde (gratis 3)',f6:'Jeder neue Bote und jedes neue Papier inklusive',end:'Kündigst du, gelten wieder die normalen Preise. Was du einzeln gekauft hast, bleibt dir.',lockP:'Mit Plus gratis',m:'{p} pro Monat',y:'{p} pro Jahr',best:'Bester Preis',active:'✓ Plus ist aktiv',restore:'Abo wiederherstellen',close:'Schliessen',legal:'Das Abo verlängert sich automatisch, bis du es kündigst. Kündigen kannst du jederzeit in den Abo-Einstellungen von Google Play bzw. im App Store, spätestens 24 Stunden vor Ablauf.',manage:'Abo verwalten',web:'Plus gibt es in der App.'},
- en:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'More room for memories.',f1:'All messengers: dragon, phoenix and butterflies',f2:'All letter papers: love, birthday, Christmas, wedding, thank you and 5 golden ones',f3:'3 photos per letter instead of 1',f4:'Plan letters up to 1 year ahead (free: 30 days)',f5:'Group letters to up to 20 friends (free: 3)',f6:'Every new messenger and paper included',end:'If you cancel, normal prices apply again. Anything you bought separately stays yours.',lockP:'Free with Plus',m:'{p} per month',y:'{p} per year',best:'Best price',active:'✓ Plus is active',restore:'Restore subscription',close:'Close',legal:'The subscription renews automatically until you cancel. You can cancel at any time in your Google Play or App Store subscription settings, at least 24 hours before it ends.',manage:'Manage subscription',web:'Plus is available in the app.'},
- fr:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Plus de place pour tes souvenirs.',f1:'Tous les messagers : dragon, phénix et papillons',f2:'Tous les papiers : amour, anniversaire, Noël, mariage, merci et 5 dorés',f3:'3 photos par lettre au lieu d’1',f4:'Programme tes lettres jusqu’à 1 an à l’avance (gratuit : 30 jours)',f5:'Lettre de groupe à 20 amis maximum (gratuit : 3)',f6:'Chaque nouveau messager et papier inclus',end:'Si tu résilies, les prix normaux s’appliquent à nouveau. Ce que tu as acheté séparément reste à toi.',lockP:'Gratuit avec Plus',m:'{p} par mois',y:'{p} par an',best:'Meilleur prix',active:'✓ Plus est actif',restore:'Restaurer l’abonnement',close:'Fermer',legal:'L’abonnement se renouvelle automatiquement jusqu’à ce que tu le résilies. Tu peux le résilier à tout moment dans les réglages d’abonnement de Google Play ou de l’App Store, au moins 24 heures avant la fin.',manage:'Gérer l’abonnement',web:'Plus est disponible dans l’app.'},
- it:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Più spazio per i ricordi.',f1:'Tutti i messaggeri: drago, fenice e farfalle',f2:'Tutte le carte: amore, compleanno, Natale, matrimonio, grazie e 5 dorate',f3:'3 foto per lettera invece di 1',f4:'Programma lettere fino a 1 anno prima (gratis: 30 giorni)',f5:'Lettera di gruppo fino a 20 amici (gratis: 3)',f6:'Ogni nuovo messaggero e carta inclusi',end:'Se disdici, tornano i prezzi normali. Ciò che hai comprato a parte resta tuo.',lockP:'Gratis con Plus',m:'{p} al mese',y:'{p} all’anno',best:'Prezzo migliore',active:'✓ Plus è attivo',restore:'Ripristina abbonamento',close:'Chiudi',legal:'L’abbonamento si rinnova automaticamente finché non lo disdici. Puoi disdirlo in qualsiasi momento nelle impostazioni abbonamenti di Google Play o dell’App Store, almeno 24 ore prima della scadenza.',manage:'Gestisci abbonamento',web:'Plus è disponibile nell’app.'},
- es:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Más espacio para tus recuerdos.',f1:'Todos los mensajeros: dragón, fénix y mariposas',f2:'Todos los papeles: amor, cumpleaños, Navidad, boda, gracias y 5 dorados',f3:'3 fotos por carta en vez de 1',f4:'Programa cartas hasta 1 año antes (gratis: 30 días)',f5:'Carta de grupo hasta 20 amigos (gratis: 3)',f6:'Cada nuevo mensajero y papel incluido',end:'Si cancelas, vuelven los precios normales. Lo que compraste por separado sigue siendo tuyo.',lockP:'Gratis con Plus',m:'{p} al mes',y:'{p} al año',best:'Mejor precio',active:'✓ Plus está activo',restore:'Restaurar suscripción',close:'Cerrar',legal:'La suscripción se renueva automáticamente hasta que la canceles. Puedes cancelarla en cualquier momento en los ajustes de suscripciones de Google Play o del App Store, al menos 24 horas antes de que termine.',manage:'Gestionar suscripción',web:'Plus está disponible en la app.'}};
+ de:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Mehr Platz für Erinnerungen.',f1:'Alle Boten: Drache, Phönix und Schmetterlinge',f2:'Alle Briefpapiere: Liebe, Geburtstag, Weihnachten, Hochzeit, Danke und 5 goldene',f3:'3 Fotos pro Brief statt 1',f4:'Briefe bis 1 Jahr im Voraus planen (gratis 30 Tage)',f6:'Jeder neue Bote und jedes neue Papier inklusive',end:'Kündigst du, gelten wieder die normalen Preise. Was du einzeln gekauft hast, bleibt dir.',lockP:'Mit Plus gratis',m:'{p} pro Monat',y:'{p} pro Jahr',best:'Bester Preis',active:'✓ Plus ist aktiv',restore:'Abo wiederherstellen',close:'Schliessen',legal:'Das Abo verlängert sich automatisch, bis du es kündigst. Kündigen kannst du jederzeit in den Abo-Einstellungen deines Stores, spätestens 24 Stunden vor Ablauf.',manage:'Abo verwalten',web:'Plus gibt es in der App.'},
+ en:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'More room for memories.',f1:'All messengers: dragon, phoenix and butterflies',f2:'All letter papers: love, birthday, Christmas, wedding, thank you and 5 golden ones',f3:'3 photos per letter instead of 1',f4:'Plan letters up to 1 year ahead (free: 30 days)',f6:'Every new messenger and paper included',end:'If you cancel, normal prices apply again. Anything you bought separately stays yours.',lockP:'Free with Plus',m:'{p} per month',y:'{p} per year',best:'Best price',active:'✓ Plus is active',restore:'Restore subscription',close:'Close',legal:'The subscription renews automatically until you cancel. You can cancel at any time in your store’s subscription settings, at least 24 hours before it ends.',manage:'Manage subscription',web:'Plus is available in the app.'},
+ fr:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Plus de place pour tes souvenirs.',f1:'Tous les messagers : dragon, phénix et papillons',f2:'Tous les papiers : amour, anniversaire, Noël, mariage, merci et 5 dorés',f3:'3 photos par lettre au lieu d’1',f4:'Programme tes lettres jusqu’à 1 an à l’avance (gratuit : 30 jours)',f6:'Chaque nouveau messager et papier inclus',end:'Si tu résilies, les prix normaux s’appliquent à nouveau. Ce que tu as acheté séparément reste à toi.',lockP:'Gratuit avec Plus',m:'{p} par mois',y:'{p} par an',best:'Meilleur prix',active:'✓ Plus est actif',restore:'Restaurer l’abonnement',close:'Fermer',legal:'L’abonnement se renouvelle automatiquement jusqu’à ce que tu le résilies. Tu peux le résilier à tout moment dans les réglages d’abonnement de ton store, au moins 24 heures avant la fin.',manage:'Gérer l’abonnement',web:'Plus est disponible dans l’app.'},
+ it:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Più spazio per i ricordi.',f1:'Tutti i messaggeri: drago, fenice e farfalle',f2:'Tutte le carte: amore, compleanno, Natale, matrimonio, grazie e 5 dorate',f3:'3 foto per lettera invece di 1',f4:'Programma lettere fino a 1 anno prima (gratis: 30 giorni)',f6:'Ogni nuovo messaggero e carta inclusi',end:'Se disdici, tornano i prezzi normali. Ciò che hai comprato a parte resta tuo.',lockP:'Gratis con Plus',m:'{p} al mese',y:'{p} all’anno',best:'Prezzo migliore',active:'✓ Plus è attivo',restore:'Ripristina abbonamento',close:'Chiudi',legal:'L’abbonamento si rinnova automaticamente finché non lo disdici. Puoi disdirlo in qualsiasi momento nelle impostazioni abbonamenti del tuo store, almeno 24 ore prima della scadenza.',manage:'Gestisci abbonamento',web:'Plus è disponibile nell’app.'},
+ es:{menu:'✦ Waxwing Plus',t:'Waxwing Plus',s:'Más espacio para tus recuerdos.',f1:'Todos los mensajeros: dragón, fénix y mariposas',f2:'Todos los papeles: amor, cumpleaños, Navidad, boda, gracias y 5 dorados',f3:'3 fotos por carta en vez de 1',f4:'Programa cartas hasta 1 año antes (gratis: 30 días)',f6:'Cada nuevo mensajero y papel incluido',end:'Si cancelas, vuelven los precios normales. Lo que compraste por separado sigue siendo tuyo.',lockP:'Gratis con Plus',m:'{p} al mes',y:'{p} al año',best:'Mejor precio',active:'✓ Plus está activo',restore:'Restaurar suscripción',close:'Cerrar',legal:'La suscripción se renueva automáticamente hasta que la canceles. Puedes cancelarla en cualquier momento en los ajustes de suscripciones de tu tienda, al menos 24 horas antes de que termine.',manage:'Gestionar suscripción',web:'Plus está disponible en la app.'}};
+Object.assign(PLT,spr('PLT',PLT.en));
 const PLX=()=>PLT[lang]||PLT.en;
 let PLUS=LS.getItem('fp_plus')==='1';window.__wxPlus=PLUS;
 function isPlus(){return PLUS}
@@ -1272,7 +1278,7 @@ async function plusRestore(){if(!IS_APP||!IAP.on){toast(SH().none);return}toast(
 // Fenster
 {const d=document.createElement('div');d.className='sheet';d.id='plus';d.innerHTML='<div class="sh"><div class="grab"></div><div style="text-align:center;font-size:34px;color:var(--gold2);margin-top:4px">✦</div><h3 id="plT" style="text-align:center"></h3><p id="plS" style="color:var(--mut);text-align:center;margin:2px 0 10px"></p><ul id="plF" style="list-style:none;padding:0;margin:0 0 6px;line-height:1.9"></ul><div id="plA" style="display:none;text-align:center;color:var(--gold2);font-weight:600;margin:10px 0"></div><div id="plB"><button class="pbtn" id="bPlY"><span id="tPlY"></span></button><button class="sbtn" id="bPlM"><span id="tPlM"></span></button></div><p id="plL" style="color:var(--mut);font-size:11.5px;line-height:1.45;margin:12px 4px 0;text-align:center"></p><button class="sbtn" id="bPlR"><span id="tPlR"></span></button><button class="sbtn" id="bPlC"><span id="tPlC"></span></button></div>';
  document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.classList.remove('on')}}
-function plusShow(){const t=PLX();$('plT').textContent=t.t;$('plS').textContent=t.s;$('plF').innerHTML=[t.f1,t.f2,t.f3,t.f7,t.f4,t.f5,t.f6].map(x=>'<li style="display:flex;gap:9px;line-height:1.4;margin:7px 0"><span style="color:var(--gold2)">✓</span><span>'+x+'</span></li>').join('');
+function plusShow(){const t=PLX();$('plT').textContent=t.t;$('plS').textContent=t.s;$('plF').innerHTML=[t.f1,t.f2,SL().f,t.f3,t.f7,t.f4,t.f6].map(x=>'<li style="display:flex;gap:9px;line-height:1.4;margin:7px 0"><span style="color:var(--gold2)">✓</span><span>'+x+'</span></li>').join('');
  $('tPlY').innerHTML=fmt(t.y,{p:plPrice('y')})+' <small style="opacity:.75;font-weight:500">· '+t.best+'</small>';$('tPlM').textContent=fmt(t.m,{p:plPrice('m')});$('plL').textContent=t.end+' '+t.legal;$('tPlR').textContent=t.restore;$('tPlC').textContent=t.close;
  $('plA').textContent=t.active;$('plA').style.display=isPlus()?'block':'none';$('plB').style.display=isPlus()?'none':'block'}
 function openPlus(){plusShow();$('plus').classList.add('on')}
@@ -1284,15 +1290,14 @@ function plusMenu(){const e=$('tPmPlus');if(e)e.textContent=isPlus()?PLX().activ
 plusMenu();plusInit();window.__fpPlus=setPlus;
 new MutationObserver(()=>{if($('pm').classList.contains('on'))plusMenu()}).observe($('pm'),{attributes:true,attributeFilter:['class']});
 
-// ---- Plus: Briefe weiter im Voraus planen und grössere Gruppenbriefe ----
-const PL_DAYS_FREE=30,PL_DAYS_PLUS=365,PL_GRP_FREE=3,PL_GRP_PLUS=20;
+// ---- Plus: Briefe weiter im Voraus planen ----
+const PL_DAYS_FREE=30,PL_DAYS_PLUS=365;
 function plusAt(){const i=$('iAt');if(!i)return;const d=new Date(Date.now()+(isPlus()?PL_DAYS_PLUS:PL_DAYS_FREE)*864e5),z=n=>String(n).padStart(2,'0');i.max=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T23:59'}
 plusAt();
 {const sd=$('bSend').onclick;$('bSend').onclick=function(){
  if(whenK==='own'&&$('iAt').value){const t=+new Date($('iAt').value),lim=Date.now()+(isPlus()?PL_DAYS_PLUS:PL_DAYS_FREE)*864e5+864e5;if(t>lim){if(!isPlus()){openPlus();return}toast(PLX().far);return}}
- const hs=$('iTo').value.trim().split(/[,;\s]+/).filter(Boolean);if(hs.length>=2&&hs.every(h=>h.startsWith('@'))){const mx=isPlus()?PL_GRP_PLUS:PL_GRP_FREE;if(hs.length>mx){if(!isPlus()){openPlus();return}toast(fmt(PLX().grp,{n:mx}));return}}
  return sd.apply(this,arguments)}}
-Object.assign(PLT.de,{far:'So weit im Voraus geht es nicht.',grp:'Höchstens {n} Empfänger.'});Object.assign(PLT.en,{far:'That is too far ahead.',grp:'At most {n} recipients.'});Object.assign(PLT.fr,{far:'C’est trop loin à l’avance.',grp:'{n} destinataires au maximum.'});Object.assign(PLT.it,{far:'Troppo in anticipo.',grp:'Al massimo {n} destinatari.'});Object.assign(PLT.es,{far:'Es demasiado adelantado.',grp:'Como máximo {n} destinatarios.'});
+Object.assign(PLT.de,{far:'So weit im Voraus geht es nicht.'});Object.assign(PLT.en,{far:'That is too far ahead.'});Object.assign(PLT.fr,{far:'C’est trop loin à l’avance.'});Object.assign(PLT.it,{far:'Troppo in anticipo.'});Object.assign(PLT.es,{far:'Es demasiado adelantado.'});
 
 // ---------- Richtiges Menü (statt dem @ oben) ----------
 const MNT={
@@ -1301,6 +1306,7 @@ const MNT={
  fr:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus est actif',plusS:'Tous les messagers et papiers, 3 photos',me:'Mon nom',meS:'Pour que tes amis puissent t’écrire',box:'Boîte aux lettres',boxS:'Toutes les lettres ouvertes',abc:'Mon alphabet',abcS:'Ta propre écriture',inv:'Inviter des amis',lang:'Langue',snd:'Son',on:'activé',off:'désactivé',rest:'Restaurer les achats',close:'Fermer'},
  it:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus è attivo',plusS:'Tutti i messaggeri e le carte, 3 foto',me:'Il mio nome',meS:'Così gli amici possono scriverti',box:'Cassetta della posta',boxS:'Tutte le lettere aperte',abc:'Il mio alfabeto',abcS:'La tua scrittura',inv:'Invita amici',lang:'Lingua',snd:'Suono',on:'attivo',off:'spento',rest:'Ripristina acquisti',close:'Chiudi'},
  es:{t:'Menú',plus:'Waxwing Plus',plusOn:'Plus está activo',plusS:'Todos los mensajeros y papeles, 3 fotos',me:'Mi nombre',meS:'Para que tus amigos te escriban',box:'Buzón',boxS:'Todas las cartas abiertas',abc:'Mi alfabeto',abcS:'Tu propia letra',inv:'Invitar amigos',lang:'Idioma',snd:'Sonido',on:'activado',off:'desactivado',rest:'Restaurar compras',close:'Cerrar'}};
+Object.assign(MNT,spr('MNT',MNT.en));
 const MN=()=>MNT[lang]||MNT.en;
 {const st=document.createElement('style');st.textContent=`
 #menu .mi{display:flex;align-items:center;gap:14px;width:100%;padding:13px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;font-size:16px}
@@ -1359,6 +1365,7 @@ const BXT={
  fr:{lockT:'Disponible uniquement avec Waxwing Plus',lockX:'Avec Plus, ta boîte aux lettres garde toutes les lettres que tu as reçues, et tu peux les enregistrer en joli livre PDF.',lockN:'Tu as déjà reçu {n} lettres.',see:'✦ Voir Plus',pdf:'Enregistrer en PDF',making:'Création du PDF … {n}/{m}',done:'Le PDF est prêt',fail:'Impossible de créer le PDF',cover:'Mes lettres',from:'De {n}',none:'Pas encore de lettres'},
  it:{lockT:'Disponibile solo con Waxwing Plus',lockX:'Con Plus la tua cassetta conserva tutte le lettere ricevute e puoi salvarle come un bel libro PDF.',lockN:'Hai già ricevuto {n} lettere.',see:'✦ Scopri Plus',pdf:'Salva come PDF',making:'Creo il PDF … {n}/{m}',done:'Il PDF è pronto',fail:'Impossibile creare il PDF',cover:'Le mie lettere',from:'Da {n}',none:'Ancora nessuna lettera'},
  es:{lockT:'Solo disponible con Waxwing Plus',lockX:'Con Plus tu buzón guarda todas las cartas que has recibido y puedes guardarlas como un bonito libro PDF.',lockN:'Ya has recibido {n} cartas.',see:'✦ Ver Plus',pdf:'Guardar como PDF',making:'Creando PDF … {n}/{m}',done:'El PDF está listo',fail:'No se pudo crear el PDF',cover:'Mis cartas',from:'De {n}',none:'Todavía no hay cartas'}};
+Object.assign(BXT,spr('BXT',BXT.en));
 const BX=()=>BXT[lang]||BXT.en;
 Object.assign(PLT.de,{f7:'Briefkasten mit allen Briefen, als PDF-Buch speicherbar'});Object.assign(PLT.en,{f7:'Mailbox with all your letters, savable as a PDF book'});Object.assign(PLT.fr,{f7:'Boîte aux lettres avec toutes tes lettres, en livre PDF'});Object.assign(PLT.it,{f7:'Cassetta con tutte le lettere, salvabile come libro PDF'});Object.assign(PLT.es,{f7:'Buzón con todas tus cartas, guardable como libro PDF'});
 function boxLetters(){const all=[];for(const k in DB)(DB[k].L||[]).forEach(l=>{if(l.dir==='in'&&l.op)all.push([k,l])});all.sort((a,b)=>(b[1].a||b[1].c)-(a[1].a||a[1].c));return all}
@@ -1410,12 +1417,185 @@ async function boxPdf(){const all=boxLetters(),t=BX();if(!all.length){toast(t.no
   else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(t.done)}
   window.__lastPdf=blob}catch(e){console.warn('pdf',e);toast(t.fail)}}
 
+
+// ---------- Rechtliches und Sicherheit: AGB, Datenschutz, Konto löschen, Melden, Blockieren ----------
+const LEGAL_BASE='https://cuborama-app.github.io/federpost/';
+const LGT={
+ de:{priv:'Datenschutz',terms:'AGB',agree:'Wenn du Waxwing nutzt, gelten unsere {t} und die Erklärung zum {p}.',del:'Konto löschen',delS:'Name, @Name und alle Briefe',delX:'Dein Konto wird sofort und für immer gelöscht: dein Name, dein @Name, deine E-Mail und alle Briefe auf dem Server, die du geschickt oder bekommen hast. Auch Link-Briefe gehen dann nicht mehr auf, wenn sie Fotos oder lange Handschrift haben.',delAbo:'Ein laufendes Plus-Abo endet dadurch nicht. Kündige es zuerst in den Abo-Einstellungen deines Stores.',delPw:'Zur Sicherheit: dein Passwort',delGo:'Endgültig löschen',delSure:'Wirklich? Nochmals tippen',delRun:'Wird gelöscht …',delOk:'Dein Konto ist gelöscht.',delErr:'Löschen hat nicht geklappt. Prüfe deine Verbindung und versuch es nochmals.',cancel:'Abbrechen',opt:'Optionen',rep:'Melden',repS:'Was stimmt nicht?',r1:'Beleidigung oder Drohung',r2:'Sexueller Inhalt',r3:'Spam oder Betrug',r4:'Etwas anderes',repOk:'Danke. Wir prüfen die Meldung.',blk:'Blockieren',ublk:'Blockierung aufheben',blkOk:'{n} kann dir nicht mehr schreiben.',ublkOk:'{n} kann dir wieder schreiben.',blkL:'Blockierte Personen',blkN:'Du hast niemanden blockiert.',nosend:'Dieser Brief kann nicht zugestellt werden.'},
+ en:{priv:'Privacy Policy',terms:'Terms of Use',agree:'By using Waxwing you accept our {t} and {p}.',del:'Delete account',delS:'Name, @name and all letters',delX:'Your account is deleted immediately and for good: your name, your @name, your email and all letters on the server that you sent or received. Link letters with photos or long handwriting will no longer open.',delAbo:'This does not end a running Plus subscription. Please cancel it first in your store’s subscription settings.',delPw:'To be safe: your password',delGo:'Delete for good',delSure:'Are you sure? Tap again',delRun:'Deleting …',delOk:'Your account has been deleted.',delErr:'Deleting didn’t work. Check your connection and try again.',cancel:'Cancel',opt:'Options',rep:'Report',repS:'What’s wrong?',r1:'Insult or threat',r2:'Sexual content',r3:'Spam or scam',r4:'Something else',repOk:'Thank you. We will review your report.',blk:'Block',ublk:'Unblock',blkOk:'{n} can no longer write to you.',ublkOk:'{n} can write to you again.',blkL:'Blocked people',blkN:'You haven’t blocked anyone.',nosend:'This letter can’t be delivered.'},
+ fr:{priv:'Protection des données',terms:'Conditions d’utilisation',agree:'En utilisant Waxwing, tu acceptes nos {t} et notre politique de {p}.',del:'Supprimer le compte',delS:'Nom, @nom et toutes les lettres',delX:'Ton compte est supprimé tout de suite et pour toujours : ton nom, ton @nom, ton e-mail et toutes les lettres sur le serveur que tu as envoyées ou reçues. Les lettres par lien avec photos ou longue écriture ne s’ouvriront plus.',delAbo:'Un abonnement Plus en cours ne s’arrête pas ainsi. Résilie-le d’abord dans les réglages d’abonnement de ton store.',delPw:'Par sécurité : ton mot de passe',delGo:'Supprimer pour toujours',delSure:'Vraiment ? Touche encore une fois',delRun:'Suppression …',delOk:'Ton compte est supprimé.',delErr:'La suppression n’a pas marché. Vérifie ta connexion et réessaie.',cancel:'Annuler',opt:'Options',rep:'Signaler',repS:'Quel est le problème ?',r1:'Insulte ou menace',r2:'Contenu sexuel',r3:'Spam ou arnaque',r4:'Autre chose',repOk:'Merci. Nous examinons ton signalement.',blk:'Bloquer',ublk:'Débloquer',blkOk:'{n} ne peut plus t’écrire.',ublkOk:'{n} peut de nouveau t’écrire.',blkL:'Personnes bloquées',blkN:'Tu n’as bloqué personne.',nosend:'Cette lettre ne peut pas être livrée.'},
+ it:{priv:'Protezione dei dati',terms:'Condizioni d’uso',agree:'Usando Waxwing accetti le nostre {t} e l’informativa sulla {p}.',del:'Elimina account',delS:'Nome, @nome e tutte le lettere',delX:'Il tuo account viene eliminato subito e per sempre: il tuo nome, il tuo @nome, la tua e-mail e tutte le lettere sul server che hai inviato o ricevuto. Le lettere via link con foto o scrittura lunga non si apriranno più.',delAbo:'Un abbonamento Plus attivo non termina così. Disdicilo prima nelle impostazioni abbonamenti del tuo store.',delPw:'Per sicurezza: la tua password',delGo:'Elimina per sempre',delSure:'Davvero? Tocca di nuovo',delRun:'Eliminazione …',delOk:'Il tuo account è stato eliminato.',delErr:'Eliminazione non riuscita. Controlla la connessione e riprova.',cancel:'Annulla',opt:'Opzioni',rep:'Segnala',repS:'Che cosa non va?',r1:'Insulto o minaccia',r2:'Contenuto sessuale',r3:'Spam o truffa',r4:'Altro',repOk:'Grazie. Esamineremo la segnalazione.',blk:'Blocca',ublk:'Sblocca',blkOk:'{n} non può più scriverti.',ublkOk:'{n} può scriverti di nuovo.',blkL:'Persone bloccate',blkN:'Non hai bloccato nessuno.',nosend:'Questa lettera non può essere consegnata.'},
+ es:{priv:'Política de privacidad',terms:'Condiciones de uso',agree:'Al usar Waxwing aceptas nuestras {t} y la {p}.',del:'Eliminar cuenta',delS:'Nombre, @nombre y todas las cartas',delX:'Tu cuenta se elimina de inmediato y para siempre: tu nombre, tu @nombre, tu correo y todas las cartas del servidor que has enviado o recibido. Las cartas por enlace con fotos o escritura larga ya no se abrirán.',delAbo:'Una suscripción Plus activa no termina así. Cancélala primero en los ajustes de suscripciones de tu tienda.',delPw:'Por seguridad: tu contraseña',delGo:'Eliminar para siempre',delSure:'¿Seguro? Toca otra vez',delRun:'Eliminando …',delOk:'Tu cuenta se ha eliminado.',delErr:'No se pudo eliminar. Comprueba tu conexión e inténtalo de nuevo.',cancel:'Cancelar',opt:'Opciones',rep:'Denunciar',repS:'¿Qué ocurre?',r1:'Insulto o amenaza',r2:'Contenido sexual',r3:'Spam o estafa',r4:'Otra cosa',repOk:'Gracias. Revisaremos tu denuncia.',blk:'Bloquear',ublk:'Desbloquear',blkOk:'{n} ya no puede escribirte.',ublkOk:'{n} puede escribirte de nuevo.',blkL:'Personas bloqueadas',blkN:'No has bloqueado a nadie.',nosend:'Esta carta no se puede entregar.'}};
+Object.assign(LGT,spr('LGT',LGT.en));
+const LG=()=>LGT[lang]||LGT.en;
+const legalUrl=p=>LEGAL_BASE+p+'.html#'+(['de','en','fr','it','es'].includes(lang)?lang:'en');
+function openLegal(p){S.tap();window.open(legalUrl(p),'_blank')}
+// Zeile mit antippbaren Links (Anmeldung und Plus-Fenster)
+function legalLine(el,tpl){el.textContent='';String(tpl).split(/(\{t\}|\{p\})/).forEach(x=>{if(x!=='{t}'&&x!=='{p}'){el.appendChild(document.createTextNode(x));return}
+ const a=document.createElement('button');a.type='button';a.style.cssText='border:0;background:none;padding:4px 0;font:inherit;color:var(--gold2);text-decoration:underline';a.textContent=x==='{t}'?LG().terms:LG().priv;a.onclick=()=>openLegal(x==='{t}'?'agb':'datenschutz');el.appendChild(a)})}
+{const p=document.createElement('p');p.id='regLegal';p.className='hint';p.style.textAlign='center';const b=$('bHave');b.parentNode.insertBefore(p,b);
+ if(!WEB_ONLY_READ){const o=openReg;openReg=function(after){o(after);legalLine(p,LG().agree)}}}
+{const p=document.createElement('p');p.id='plLegal';p.className='hint';p.style.textAlign='center';$('plL').after(p);const o=plusShow;plusShow=function(){o();legalLine(p,'{t} · {p}')}}
+
+// Blockierte Personen: Liste liegt auf dem Server (gilt auch auf einem neuen Handy), Kopie auf dem Gerät
+let BLK={};try{BLK=JSON.parse(LS.getItem('fp_blk')||'{}')||{}}catch(e){BLK={}}
+const isBlk=uid=>!!(uid&&BLK[uid]);
+const saveBlk=()=>LS.setItem('fp_blk',JSON.stringify(BLK));
+async function blkSync(){if(!myH)return;try{const C=await cloud(),F=C.F,s=await F.getDocsFromServer(F.collection(C.db,'blocks',C.uid,'list'));const o={};s.forEach(d=>{o[d.id]=d.data().name||'?'});BLK=o;saveBlk();renderList()}catch(e){console.warn('blocks',e)}}
+async function blkSet(uid,name,on){const C=await cloud(),F=C.F,r=F.doc(C.db,'blocks',C.uid,'list',uid);
+ if(on){await F.setDoc(r,{name:String(name||'?').slice(0,40),created:F.serverTimestamp()});BLK[uid]=name||'?'}else{await F.deleteDoc(r);delete BLK[uid]}saveBlk()}
+
+// Ein Fenster für Optionen, Melden, Blockierte und Konto löschen
+{const d=document.createElement('div');d.className='sheet';d.id='safe';d.innerHTML='<div class="sh"><div class="grab"></div><h3 id="sfT"></h3><div id="sfB"></div><button class="sbtn" id="bSfC"></button></div>';document.body.appendChild(d);
+ d.onclick=e=>{if(e.target===d)d.classList.remove('on')};$('bSfC').onclick=()=>{S.tap();d.classList.remove('on')}}
+const safeOff=()=>$('safe').classList.remove('on');
+function safeOpen(title,sub){$('sfT').textContent=title;$('sfB').textContent='';$('bSfC').textContent=LG().cancel;if(sub)safeText(sub);$('safe').classList.add('on')}
+function safeText(t){const p=document.createElement('p');p.style.cssText='color:var(--mut);font-size:14px;line-height:1.5;margin:4px 0 10px';p.textContent=t;$('sfB').appendChild(p);return p}
+function safeBtn(t,fn,red){const b=document.createElement('button');b.className='sbtn';if(red)b.style.cssText='border-color:#a33a3a;color:#ff9a9a';b.textContent=t;b.onclick=()=>{S.tap();fn(b)};$('sfB').appendChild(b);return b}
+function chatOptions(){const k=curChat,c=DB[k];if(!c||!c.uid)return;const t=LG(),n=dn(k);safeOpen(n);
+ safeBtn(t.rep,()=>reportOpen(k));
+ const on=!isBlk(c.uid);safeBtn(on?t.blk:t.ublk,async b=>{b.disabled=true;try{await blkSet(c.uid,n,on);safeOff();toast(fmtN(on?t.blkOk:t.ublkOk,n));renderList()}catch(e){console.warn(e);b.disabled=false;toast(ct().off)}},on)}
+const fmtN=(s,n)=>s.replace('{n}',()=>n);
+function reportOpen(k){const c=DB[k],t=LG();safeOpen(t.rep+': '+dn(k),t.repS);
+ [['abuse',t.r1],['sexual',t.r2],['spam',t.r3],['other',t.r4]].forEach(([r,x])=>safeBtn(x,async b=>{b.disabled=true;try{const C=await cloud(),F=C.F;
+  const last=c.L.filter(l=>l.dir==='in'&&l.cid).sort((a,z)=>z.c-a.c)[0];
+  await F.setDoc(F.doc(F.collection(C.db,'reports')),{from:C.uid,against:c.uid,reason:r,letter:last?last.cid:'',created:F.serverTimestamp()});
+  const done=isBlk(c.uid);safeOpen(t.rep,t.repOk);$('bSfC').textContent=T.close;if(!done)safeBtn(t.blk,async b2=>{b2.disabled=true;try{await blkSet(c.uid,dn(k),true);safeOff();toast(fmtN(t.blkOk,dn(k)))}catch(e){b2.disabled=false;toast(ct().off)}},true)}
+  catch(e){console.warn(e);b.disabled=false;toast(ct().off)}}))}
+function blockedOpen(){const t=LG(),ids=Object.keys(BLK);safeOpen(t.blkL,ids.length?'':t.blkN);$('bSfC').textContent=T.close;
+ ids.forEach(u=>safeBtn(BLK[u]+' · '+t.ublk,async b=>{b.disabled=true;const n=BLK[u];try{await blkSet(u,n,false);toast(fmtN(t.ublkOk,n));blockedOpen()}catch(e){b.disabled=false;toast(ct().off)}}))}
+// Knopf oben rechts im Chat (nur bei echten Personen)
+{const b=document.createElement('button');b.className='ib';b.id='bCOpt';b.innerHTML='<svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>';b.onclick=()=>{S.tap();chatOptions()};
+ $('cNm').closest('.hd').appendChild(b);const o=renderChat;renderChat=function(){o();const c=DB[curChat];b.style.display=c&&c.uid?'':'none';b.setAttribute('aria-label',LG().opt)}}
+
+// Konto löschen: zuerst alle Daten auf dem Server, dann die Anmeldung, zuletzt die Daten auf dem Handy
+async function delAll(F,db,docs){for(let i=0;i<docs.length;i+=200){const part=docs.slice(i,i+200);
+  try{const b=F.writeBatch(db);part.forEach(r=>b.delete(r));await b.commit()}
+  catch(e){for(const r of part)await F.deleteDoc(r).catch(x=>{if(!/bodies\//.test(r.path))throw x})}}}// Umschlag ohne Inhalt: Inhalt fehlt schon
+async function accountDelete(pw){const C=await cloud(),{F,db,uid,Au,auth}=C,u=auth.currentUser;
+ if(u&&u.email)await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw));
+ const get=(col,f)=>F.getDocsFromServer(F.query(F.collection(db,col),F.where(f,'==',uid)));
+ const ls=[...(await get('letters','from')).docs,...(await get('letters','to')).docs];
+ await delAll(F,db,ls.map(d=>F.doc(db,'bodies',d.id)));await delAll(F,db,ls.map(d=>d.ref));
+ await delAll(F,db,(await get('links','from')).docs.map(d=>d.ref));
+ await delAll(F,db,(await F.getDocsFromServer(F.collection(db,'blocks',uid,'list'))).docs.map(d=>d.ref));
+ await F.deleteDoc(F.doc(db,'push',uid)).catch(e=>console.warn('push',e));
+ await delAll(F,db,(await get('handles','uid')).docs.map(d=>d.ref));
+ await F.deleteDoc(F.doc(db,'users',uid));
+ try{await Au.deleteUser(u)}catch(e){if(u&&u.email)throw e;console.warn('anonym',e);await Au.signOut(auth)}// anonyme Anmeldung enthält keine Personendaten
+ try{const LN=APPX&&APPX.Plugins&&APPX.Plugins.LocalNotifications;if(LN){const p=await LN.getPending();if(p.notifications.length)await LN.cancel(p)}}catch(e){}
+ try{await F.terminate(db);await F.clearIndexedDbPersistence(db)}catch(e){console.warn('cache',e)}
+ // Käufe, Sprache und Ton bleiben, alles andere weg
+ Object.keys(localStorage).filter(k=>k.startsWith('fp_')&&!['fp_own','fp_plus','fp_lang','fp_snd','fp_webdev','fp_wel','fp_inst','fp_instl','fp_seal'].includes(k)).forEach(k=>localStorage.removeItem(k))}
+function deleteOpen(){const t=LG();safeOpen(t.del,t.delX);if(isPlus())safeText(t.delAbo).style.color='#ffb4a0';let pw=null,armed=false;
+ if(isSecured()){const l=document.createElement('label');l.textContent=t.delPw;pw=document.createElement('input');pw.className='f';pw.type='password';pw.autocomplete='current-password';$('sfB').append(l,pw)}
+ const err=document.createElement('div');err.className='err';$('sfB').appendChild(err);
+ safeBtn(t.delGo,async b=>{if(pw&&!pw.value){pw.focus();return}if(!armed){armed=true;b.textContent=t.delSure;return}
+  b.disabled=true;$('bSfC').disabled=true;b.textContent=t.delRun;err.textContent='';
+  try{await accountDelete(pw?pw.value:'');safeText(t.delOk);toast(t.delOk);setTimeout(()=>location.reload(),1500)}
+  catch(e){console.warn('Konto löschen',e);armed=false;b.disabled=false;$('bSfC').disabled=false;b.textContent=t.delGo;const c=String(e&&e.code||'');err.textContent=/wrong-password|invalid-credential|too-many/.test(c)?accErr(e):t.delErr}},true)}
+// ---------- Eigenes Siegel: 1 bis 3 Initialen statt W (einmaliger Kauf, mit Plus inklusive) ----------
+const SLT={
+ de:{t:'Mein Siegel',chip:'Siegel',s:'Setz deine Initialen auf das rote Wachssiegel. Wer deinen Brief bekommt, bricht dein persönliches Siegel.',l:'Deine Initialen (1 bis 3 Zeichen)',save:'Siegel speichern',reset:'Wieder das W nehmen',ok:'Dein Siegel ist bereit.',f:'Eigenes Siegel mit deinen Initialen'},
+ en:{t:'My seal',chip:'Seal',s:'Put your initials on the red wax seal. Whoever gets your letter breaks your personal seal.',l:'Your initials (1 to 3 characters)',save:'Save seal',reset:'Go back to the W',ok:'Your seal is ready.',f:'Your own seal with your initials'},
+ fr:{t:'Mon sceau',chip:'Sceau',s:'Mets tes initiales sur le sceau de cire rouge. La personne qui reçoit ta lettre brise ton sceau personnel.',l:'Tes initiales (1 à 3 caractères)',save:'Enregistrer le sceau',reset:'Reprendre le W',ok:'Ton sceau est prêt.',f:'Ton propre sceau avec tes initiales'},
+ it:{t:'Il mio sigillo',chip:'Sigillo',s:'Metti le tue iniziali sul sigillo di ceralacca rosso. Chi riceve la lettera rompe il tuo sigillo personale.',l:'Le tue iniziali (da 1 a 3 caratteri)',save:'Salva sigillo',reset:'Torna alla W',ok:'Il tuo sigillo è pronto.',f:'Il tuo sigillo con le tue iniziali'},
+ es:{t:'Mi sello',chip:'Sello',s:'Pon tus iniciales en el sello de lacre rojo. Quien reciba tu carta romperá tu sello personal.',l:'Tus iniciales (de 1 a 3 caracteres)',save:'Guardar sello',reset:'Volver a la W',ok:'Tu sello está listo.',f:'Tu propio sello con tus iniciales'}};
+Object.assign(SLT,spr('SLT',SLT.en));
+const SL=()=>SLT[lang]||SLT.en;
+const cleanSeal=s=>[...(String(s||'').toUpperCase().match(/[\p{L}\p{N}&]/gu)||[])].slice(0,3).join('');
+const mySeal=()=>owns('seal')?cleanSeal(LS.getItem('fp_seal')):'';
+const sealCtx=document.createElement('canvas').getContext('2d');
+// Schriftgrösse so, dass auch «MWM» oder 3 japanische Zeichen in den Ring passen
+function sealFit(t){sealCtx.font='italic 600 46px "Cormorant Garamond",serif';return Math.min(46,46*58/Math.max(1,sealCtx.measureText(t).width))}
+function sealText(el,txt){const t=cleanSeal(txt)||'W',z=t==='W'?46:sealFit(t);el.textContent=t;el.setAttribute('font-size',z.toFixed(1));el.setAttribute('y',(60+z*.34).toFixed(1))}
+const sealDraw=txt=>document.querySelectorAll('#seal text').forEach(e=>sealText(e,txt));
+{const o=showEnvelope;showEnvelope=function(){const l=letter;o();sealDraw(l&&l.sl);if(l&&l.cid&&!l.x&&!l.ink)ensureBody(l).then(()=>{if(letter===l)sealDraw(l.sl)})}}
+function sealOpen(){const t=SL();safeOpen(t.t,t.s);const B=$('sfB');
+ const pv=document.createElement('div');pv.style.cssText='display:flex;justify-content:center;margin:4px 0 10px';
+ pv.innerHTML='<svg viewBox="0 0 120 120" style="width:150px;height:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))"><defs><radialGradient id="wx2" cx="40%" cy="35%"><stop offset="0" stop-color="#d8414b"/><stop offset="1" stop-color="#7a0f1a"/></radialGradient></defs><circle cx="60" cy="60" r="50" fill="url(#wx2)"/><circle cx="60" cy="60" r="36" fill="none" stroke="#4a0810" stroke-width="2.5" opacity=".55"/><text x="60" text-anchor="middle" fill="#4a0810" opacity=".75" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600"></text></svg>';
+ const tx=pv.querySelector('text'),l=document.createElement('label'),i=document.createElement('input');l.textContent=t.l;l.htmlFor='iSeal';i.id='iSeal';i.className='f';i.maxLength=6;i.autocomplete='off';i.spellcheck=false;i.setAttribute('autocapitalize','characters');i.style.cssText='text-align:center;font-size:22px;letter-spacing:3px';
+ i.value=cleanSeal(LS.getItem('fp_seal'))||cleanSeal(String(me||'').split(/\s+/).filter(Boolean).map(w=>[...w][0]).join(''));
+ const show=()=>sealText(tx,i.value);i.oninput=show;i.onblur=()=>{i.value=cleanSeal(i.value);show()};B.append(pv,l,i);show();
+ const has=owns('seal'),b=document.createElement('button');b.className='pbtn';b.textContent=has?t.save:fmt(SH().buyBtn,{p:priceOf('seal')});
+ const done=()=>{LS.setItem('fp_seal',cleanSeal(i.value));safeOff();toast(t.ok);sealLbl()};
+ b.onclick=()=>{S.tap();if(!cleanSeal(i.value)){i.focus();return}if(owns('seal'))done();else buy('seal',done)};B.appendChild(b);
+ if(!has)safeBtn('✦ '+PLX().lockP,()=>{safeOff();openPlus()});
+ else if(mySeal())safeBtn(t.reset,()=>{LS.removeItem('fp_seal');safeOff();sealLbl()})}
+{const b=document.createElement('button');b.className='chip';b.id='bSeal';b.onclick=()=>{S.tap();sealOpen()};$('bSig').after(b)}
+function sealLbl(){$('bSeal').textContent='● '+SL().chip+': '+(mySeal()||'W');$('bSeal').classList.toggle('on',!!mySeal())}
+{const o=sheetTexts;sheetTexts=function(){o();sealLbl()}}
+
+// Menü: Einträge unten anfügen
+{const o=menuDraw,IC={seal:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.4"/><path d="M9.4 10.2l1.4 4 1.2-3 1.2 3 1.4-4"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',lock:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',ban:'<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',del:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'};
+ menuDraw=function(){o();const t=LG(),add=(k,title,sub,fn)=>{const b=document.createElement('button');b.className='mi';b.innerHTML='<svg class="mic" viewBox="0 0 24 24">'+IC[k]+'</svg><span><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';b.onclick=()=>{S.tap();$('menu').classList.remove('on');fn()};$('mnL').appendChild(b)};
+  add('seal',SL().t,SL().f,sealOpen);if(myH)add('ban',t.blkL,'',blockedOpen);add('lock',t.priv,'',()=>openLegal('datenschutz'));add('doc',t.terms,'',()=>openLegal('agb'));if(myH)add('del',t.del,t.delS,deleteOpen)}}
+blkSync();
+
+// ---------- Handy-App (Capacitor): Benachrichtigung, Teilen, Zurück-Taste ----------
+const CAPX=window.Capacitor,NATIVE=!!(CAPX&&CAPX.isNativePlatform&&CAPX.isNativePlatform()),PL=(CAPX&&CAPX.Plugins)||{};
+if(NATIVE){
+ // Teilen über das Handy-Menü
+ if(PL.Share)try{Object.defineProperty(navigator,'share',{configurable:true,value:o=>PL.Share.share({title:o.title,text:o.text,url:o.url,dialogTitle:o.title})})}catch(e){}
+ // Benachrichtigung zur Ankunftszeit, auch wenn die App zu ist
+ const LN=PL.LocalNotifications;let lnOk=null;
+ const nid=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)%2000000000+1};
+ async function lnAllowed(ask){if(!LN)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted'&&ask)p=await LN.requestPermissions();lnOk=p.display==='granted'}catch(e){lnOk=false}return lnOk}
+ async function lnPlan(l){if(!LN||l.dir!=='in'||l.op||!(l.a>Date.now()+5000))return;if(LS.getItem('fp_pushok')==='1')return;// Server-Push übernimmt
+if(lnOk===null)await lnAllowed(false);if(!lnOk)return;
+  const owl=l.m==='owl';try{await LN.schedule({notifications:[{id:nid(l.cid||l.id),title:fmt(T.nT,{m:CN(l.m)}),body:fmt(T.nS,{f:l.f||'?'}),schedule:{at:new Date(l.a),allowWhileIdle:true},smallIcon:'ic_stat_federpost',iconColor:'#d8b77a',extra:{k:l.k||''}}]})}catch(e){console.warn('LN',e)}}
+ const _arm=arm;arm=function(l){_arm(l);lnPlan(l)};
+ const _mo2=markOpened;markOpened=function(l){_mo2(l);if(LN)LN.cancel({notifications:[{id:nid(l.cid||l.id)}]}).catch(()=>{})};
+ // Erlaubnis fragen, sobald man einen @Namen hat (nicht schon beim ersten Start)
+ if(myH)lnAllowed(true);
+ const _go=$('bGo').onclick;$('bGo').onclick=async()=>{await _go();if(myH)lnAllowed(true)};
+ if(LN)LN.addListener('localNotificationActionPerformed',a=>{const k=a&&a.notification&&a.notification.extra&&a.notification.extra.k;if(k&&DB[k]){closeXP();openChat(k)}});
+ // Push vom Server (nur wenn der Server-Teil mit Blaze läuft): Token beim eigenen Profil speichern
+ const FM=PL.FirebaseMessaging;
+ async function pushInit(){if(!FM||!myH)return;try{let p=await FM.checkPermissions();if(p.receive!=='granted')p=await FM.requestPermissions();if(p.receive!=='granted')return;
+   const {token}=await FM.getToken();if(!token||LS.getItem('fp_ptok')===token)return;const C=await cloud();await C.F.setDoc(C.F.doc(C.db,'push',C.uid),{tokens:C.F.arrayUnion(token),lang},{merge:true});LS.setItem('fp_ptok',token)}catch(e){console.warn('push',e)}}
+ if(FM){FM.addListener('notificationReceived',()=>{LS.setItem('fp_pushok','1');renderList();if(curChat)renderChat()});
+  FM.addListener('notificationActionPerformed',a=>{LS.setItem('fp_pushok','1');const d=a&&a.notification&&a.notification.data||{};const k=d.k;if(k&&DB[k]){closeXP();openChat(k)}})}
+ setTimeout(pushInit,1500);const _go2=$('bGo').onclick;$('bGo').onclick=async()=>{await _go2();setTimeout(pushInit,500)};
+ // Zurück-Taste (Android)
+ if(PL.App){PL.App.addListener('backButton',()=>{
+  if($('lang1')){PL.App.minimizeApp();return}
+  if($('lg').style.display==='flex'){$('lg').style.display='none';return}
+  if($('wr').classList.contains('on')){closeWr();return}
+  if($('abc').classList.contains('on')){$('bAbcDone').click();return}
+  for(const id of ['safe','plus','buy','app','menu','pm','reg','sheet'])if($(id).classList.contains('on')){$(id).classList.remove('on');return}
+  if($('xbar').classList.contains('on')){closeXP();return}
+  if(curChat){$('bBack').click();return}
+  PL.App.minimizeApp()});
+  PL.App.addListener('resume',()=>{renderList();if(curChat)renderChat()})}
+}
+// ---------- Erster Start: Sprache wählen (Pflicht) ----------
+function setLang(k){lang=k;T=L[k];LS.setItem('fp_lang',k);document.documentElement.lang=k;texts();if(NATIVE)countInstall()}
+if(!LS.getItem('fp_lang')&&!WEB_ONLY_READ){
+ const st=document.createElement('style');st.textContent='#lang1{position:fixed;inset:0;z-index:20;overflow-y:auto;background:#380b25;color:#f4eee3;padding:calc(34px + env(safe-area-inset-top)) 20px calc(34px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}#lang1 h1{font:italic 600 46px "Cormorant Garamond",serif;margin:0 0 4px}#lang1 p{margin:0 0 22px;opacity:.8;font-size:16px}#lang1 div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px}#lang1 button{min-height:54px;padding:8px 6px;border:1px solid rgba(244,238,227,.28);border-radius:16px;background:rgba(244,238,227,.07);color:inherit;font:600 16px Inter,sans-serif}#lang1 button.on{grid-column:1/-1;background:#f4eee3;color:#380b25;border-color:#f4eee3}';document.head.appendChild(st);
+ const d=document.createElement('section');d.id='lang1';const h=document.createElement('h1'),p=document.createElement('p'),g=document.createElement('div');h.textContent='Waxwing';p.textContent=MN().lang+(lang==='en'?'':' · Language');d.append(h,p,g);
+ [lang,...Object.keys(L).filter(k=>k!==lang)].forEach((k,i)=>{const b=document.createElement('button');b.textContent=L[k].n;b.lang=k;if(!i)b.className='on';b.onclick=()=>{S.tap();setLang(k);d.remove();if(!myH)openReg()};g.appendChild(b)});
+ document.body.appendChild(d)}
+// Anonyme Zählung: eine Zeile pro Installation (Sprache, Android/iPhone, Datum), ohne Verbindung zum Konto. Erneuter Versuch beim nächsten Start.
+let cntBusy=false;
+async function countInstall(){if(cntBusy||!LS.getItem('fp_lang')||LS.getItem('fp_instl')===lang)return;cntBusy=true;
+ try{const C=await cloud(),F=C.F;let id=LS.getItem('fp_inst');const sent=LS.getItem('fp_instl'),now=lang;
+  if(!id){id=[...crypto.getRandomValues(new Uint8Array(20))].map(v=>'abcdefghijkmnpqrstuvwxyz23456789'[v%32]).join('');LS.setItem('fp_inst',id)}
+  const r=F.doc(C.db,'installs',id);
+  if(!sent)try{await F.setDoc(r,{lang:now,os:APP_OS,created:F.serverTimestamp()})}catch(e){if(!String(e&&e.code).includes('permission'))throw e;await F.updateDoc(r,{lang:now})}
+  else await F.updateDoc(r,{lang:now});
+  LS.setItem('fp_instl',now)}catch(e){console.warn('Statistik',e)}finally{cntBusy=false}}
+
+// Links zeigen immer auf die öffentliche Seite (in der App gibt es keine eigene Adresse)
+function pubBase(){return NATIVE?'https://cuborama-app.github.io/federpost/':location.href.split('#')[0]}
+
 // ---------- Start ----------
 const clock=new THREE.Clock();let tt=0;
 function frame(){const dt=Math.min(clock.getDelta(),.05);tt+=dt;if($('xbar').classList.contains('on')){update(tt,dt);renderer.render(scene,camera)}requestAnimationFrame(frame)}
 mood(false);load();texts();requestAnimationFrame(frame);
 setInterval(()=>{if(!$('xbar').classList.contains('on')){renderList();if(curChat)renderChat()}},30000);
-{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',Object.assign({dir:'in',m:inc.m,x:inc.x||'',ink:inc.i||'',sig:inc.s||'',p:inc.p||'',a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0},inc.k?{k:inc.k,pn:inc.n||0}:{}));save();renderList();(inc.k?mediaFetch(l):Promise.resolve()).then(()=>{save();setTimeout(()=>playLetter(l),400)})}}
+if(NATIVE)setTimeout(countInstall,4000);
+{const inc=readLink();if(inc){if(!me&&inc.t){me=inc.t;LS.setItem('fp_me',me)}const l=add(inc.f||'?',Object.assign({dir:'in',m:inc.m,x:inc.x||'',ink:inc.i||'',sig:inc.s||'',sl:cleanSeal(inc.w),p:inc.p||'',a:inc.a||inc.c,c:inc.c,f:inc.f,t:inc.t,op:0},inc.k?{k:inc.k,pn:inc.n||0}:{}));save();renderList();(inc.k?mediaFetch(l):Promise.resolve()).then(()=>{save();setTimeout(()=>playLetter(l),400)})}}
 window.__fp={playLetter,openWindow,breakSeal,openChat,openSheet,get phase(){return phase},DB:()=>DB,cloud,ensureBody};
 
 </script>
