@@ -214,7 +214,6 @@ textarea{width:100%;border:0;border-radius:6px;padding:16px;font-family:Caveat,c
  <div id="logForm" style="display:none"><label id="lLogM"></label><input class="f" id="iLogM" type="email" autocomplete="email"><label id="lLogP"></label><input class="f" id="iLogP" type="password" autocomplete="current-password"><div class="err" id="logErr"></div><button class="pbtn" id="bLogin"><span id="tLogin"></span></button><button class="sbtn" id="bForgot" style="border:0;height:36px"><span id="tForgot"></span></button></div>
  <button class="sbtn" id="bHave"><span id="tHave"></span></button><button class="sbtn" id="bLater"><span id="tLater"></span></button></div></div>
 <div class="sheet" id="pm"><div class="sh"><div class="grab"></div><h3 id="pmT"></h3><div class="hdl" id="pmH"></div><div id="pmN" style="text-align:center;color:var(--mut);margin-bottom:8px"></div>
- <div id="qrBox" style="display:none;text-align:center;margin:4px 0 8px"><canvas id="qr" style="width:176px;height:176px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)"></canvas><p id="qrT" class="hint" style="margin-top:8px"></p></div>
  <div id="acc"><h4 id="accT"></h4><p id="accS"></p><div id="accForm"><label id="lAccM"></label><input class="f" id="iAccM" type="email" autocomplete="email"><label id="lAccP"></label><input class="f" id="iAccP" type="password" autocomplete="new-password"><div class="err" id="accErr"></div><button class="sbtn" id="bAccSave" style="border-color:var(--gold);color:var(--gold2)"><span id="tAccSave"></span></button></div></div>
  <button class="pbtn" id="bInv"><svg class="i"><use href="#i-share"/></svg><span id="tInv"></span></button><button class="sbtn" id="bPmAbc"><span id="tPmAbc"></span></button><button class="sbtn" id="bPmClose"><span id="tPmClose"></span></button></div></div>
 <div id="wr"><div class="wrbar"><button class="chip" id="bWrDone" style="border-color:var(--gold);color:var(--gold2)"><span id="tWrDone"></span></button><span style="flex:1"></span><button class="chip" id="bWrUndo" aria-label="undo"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span id="tWrUndo" style="display:none"></span></button><button class="chip" id="bWrFmt"><span id="tWrFmt"></span></button><button class="chip" id="bWrClr"><span id="tWrClr"></span></button></div><button class="wrnav" id="bWrUp" aria-label="up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="wrnav" id="bWrDn" aria-label="down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1100,11 +1099,6 @@ function welcome(){if(LS.getItem('fp_wel'))return;LS.setItem('fp_wel','1');const
 
 // ---- 4. QR-Code im @-Menü ----
 const QRURL='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm';let QRM=null;
-async function drawQR(text){try{if(!QRM)QRM=(await import(QRURL)).default;const q=QRM(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),c=$('qr'),px=Math.floor(220/(n+4))*(window.devicePixelRatio>1?2:1);
- c.width=c.height=px*(n+4);const g=c.getContext('2d');g.fillStyle='#f6ecd8';g.fillRect(0,0,c.width,c.height);g.fillStyle='#1e2747';
- for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){g.beginPath();g.roundRect?g.roundRect((x+2)*px,(y+2)*px,px,px,px*.3):g.rect((x+2)*px,(y+2)*px,px,px);g.fill()}
- $('qrBox').style.display='block';$('qrT').textContent=XX().qr}catch(e){console.warn('qr',e);$('qrBox').style.display='none'}}
-{const m=$('bMe').onclick;$('bMe').onclick=()=>{m();if(myH)drawQR((typeof pubBase==='function'?pubBase():location.href.split('#')[0].split('?')[0])+'#u='+myH)}}
 // Im Browser: Einladung über QR/Link zeigt, wer schreiben will
 if(WEB_ONLY_READ){const m=location.hash.match(/^#u=([a-z0-9_.]{3,20})$/);if(m)setTimeout(()=>{openApp();$('apT').textContent=fmt(XX().add,{h:m[1]});$('apS').textContent=fmt(XX().addS,{h:m[1]})},600)}
 
@@ -1278,18 +1272,17 @@ async function plusRestore(){if(!IS_APP||!IAP.on){toast(SH().none);return}toast(
 // Fenster
 {const d=document.createElement('div');d.className='sheet';d.id='plus';d.innerHTML='<div class="sh"><div class="grab"></div><div style="text-align:center;font-size:34px;color:var(--gold2);margin-top:4px">✦</div><h3 id="plT" style="text-align:center"></h3><p id="plS" style="color:var(--mut);text-align:center;margin:2px 0 10px"></p><ul id="plF" style="list-style:none;padding:0;margin:0 0 6px;line-height:1.9"></ul><div id="plA" style="display:none;text-align:center;color:var(--gold2);font-weight:600;margin:10px 0"></div><div id="plB"><button class="pbtn" id="bPlY"><span id="tPlY"></span></button><button class="sbtn" id="bPlM"><span id="tPlM"></span></button></div><p id="plL" style="color:var(--mut);font-size:11.5px;line-height:1.45;margin:12px 4px 0;text-align:center"></p><button class="sbtn" id="bPlR"><span id="tPlR"></span></button><button class="sbtn" id="bPlC"><span id="tPlC"></span></button></div>';
  document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.classList.remove('on')}}
-function plusShow(){const t=PLX();$('plT').textContent=t.t;$('plS').textContent=t.s;$('plF').innerHTML=[t.f1,t.f2,t.f3,t.f4,t.f5,t.f6].map(x=>'<li style="display:flex;gap:9px;line-height:1.4;margin:7px 0"><span style="color:var(--gold2)">✓</span><span>'+x+'</span></li>').join('');
+function plusShow(){const t=PLX();$('plT').textContent=t.t;$('plS').textContent=t.s;$('plF').innerHTML=[t.f1,t.f2,t.f3,t.f7,t.f4,t.f5,t.f6].map(x=>'<li style="display:flex;gap:9px;line-height:1.4;margin:7px 0"><span style="color:var(--gold2)">✓</span><span>'+x+'</span></li>').join('');
  $('tPlY').innerHTML=fmt(t.y,{p:plPrice('y')})+' <small style="opacity:.75;font-weight:500">· '+t.best+'</small>';$('tPlM').textContent=fmt(t.m,{p:plPrice('m')});$('plL').textContent=t.end+' '+t.legal;$('tPlR').textContent=t.restore;$('tPlC').textContent=t.close;
  $('plA').textContent=t.active;$('plA').style.display=isPlus()?'block':'none';$('plB').style.display=isPlus()?'none':'block'}
 function openPlus(){plusShow();$('plus').classList.add('on')}
 $('bPlY').onclick=()=>{S.tap();plusBuy('y')};$('bPlM').onclick=()=>{S.tap();plusBuy('m')};$('bPlR').onclick=()=>{S.tap();plusRestore()};$('bPlC').onclick=()=>{S.tap();$('plus').classList.remove('on')};
 // Eintrag im Menü
-{const b=document.createElement('button');b.className='sbtn';b.id='bPmPlus';b.style.cssText='border-color:var(--gold);color:var(--gold2)';b.innerHTML='<span id="tPmPlus"></span>';b.style.cssText+=';margin:4px 0 14px';const r=$('qrBox');r.parentNode.insertBefore(b,r);b.style.display='none';
+{const b=document.createElement('button');b.className='sbtn';b.id='bPmPlus';b.style.cssText='border-color:var(--gold);color:var(--gold2)';b.innerHTML='<span id="tPmPlus"></span>';b.style.cssText+=';margin:4px 0 14px';const r=$('bInv');r.parentNode.insertBefore(b,r);b.style.display='none';
  b.onclick=()=>{S.tap();$('pm').classList.remove('on');openPlus()}}
 function plusMenu(){const e=$('tPmPlus');if(e)e.textContent=isPlus()?PLX().active:PLX().menu}
 plusMenu();plusInit();window.__fpPlus=setPlus;
 new MutationObserver(()=>{if($('pm').classList.contains('on'))plusMenu()}).observe($('pm'),{attributes:true,attributeFilter:['class']});
-{const st=document.createElement('style');st.textContent='#qr{display:block;margin:0 auto}';document.head.appendChild(st)}
 
 // ---- Plus: Briefe weiter im Voraus planen und grössere Gruppenbriefe ----
 const PL_DAYS_FREE=30,PL_DAYS_PLUS=365,PL_GRP_FREE=3,PL_GRP_PLUS=20;
@@ -1303,11 +1296,11 @@ Object.assign(PLT.de,{far:'So weit im Voraus geht es nicht.',grp:'Höchstens {n}
 
 // ---------- Richtiges Menü (statt dem @ oben) ----------
 const MNT={
- de:{t:'Menü',plus:'Waxwing Plus',plusOn:'Plus ist aktiv',plusS:'Alle Boten und Papiere, 3 Fotos',me:'Mein Name & QR-Code',meS:'Damit dir Freunde schreiben können',box:'Briefkasten',boxS:'Alle geöffneten Briefe',abc:'Mein ABC',abcS:'Deine eigene Handschrift',inv:'Freunde einladen',lang:'Sprache',snd:'Ton',on:'an',off:'aus',rest:'Käufe wiederherstellen',close:'Schliessen'},
- en:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus is active',plusS:'All messengers and papers, 3 photos',me:'My name & QR code',meS:'So friends can write to you',box:'Mailbox',boxS:'All opened letters',abc:'My alphabet',abcS:'Your own handwriting',inv:'Invite friends',lang:'Language',snd:'Sound',on:'on',off:'off',rest:'Restore purchases',close:'Close'},
- fr:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus est actif',plusS:'Tous les messagers et papiers, 3 photos',me:'Mon nom & code QR',meS:'Pour que tes amis puissent t’écrire',box:'Boîte aux lettres',boxS:'Toutes les lettres ouvertes',abc:'Mon alphabet',abcS:'Ta propre écriture',inv:'Inviter des amis',lang:'Langue',snd:'Son',on:'activé',off:'désactivé',rest:'Restaurer les achats',close:'Fermer'},
- it:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus è attivo',plusS:'Tutti i messaggeri e le carte, 3 foto',me:'Il mio nome & codice QR',meS:'Così gli amici possono scriverti',box:'Cassetta della posta',boxS:'Tutte le lettere aperte',abc:'Il mio alfabeto',abcS:'La tua scrittura',inv:'Invita amici',lang:'Lingua',snd:'Suono',on:'attivo',off:'spento',rest:'Ripristina acquisti',close:'Chiudi'},
- es:{t:'Menú',plus:'Waxwing Plus',plusOn:'Plus está activo',plusS:'Todos los mensajeros y papeles, 3 fotos',me:'Mi nombre y código QR',meS:'Para que tus amigos te escriban',box:'Buzón',boxS:'Todas las cartas abiertas',abc:'Mi alfabeto',abcS:'Tu propia letra',inv:'Invitar amigos',lang:'Idioma',snd:'Sonido',on:'activado',off:'desactivado',rest:'Restaurar compras',close:'Cerrar'}};
+ de:{t:'Menü',plus:'Waxwing Plus',plusOn:'Plus ist aktiv',plusS:'Alle Boten und Papiere, 3 Fotos',me:'Mein Name',meS:'Damit dir Freunde schreiben können',box:'Briefkasten',boxS:'Alle geöffneten Briefe',abc:'Mein ABC',abcS:'Deine eigene Handschrift',inv:'Freunde einladen',lang:'Sprache',snd:'Ton',on:'an',off:'aus',rest:'Käufe wiederherstellen',close:'Schliessen'},
+ en:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus is active',plusS:'All messengers and papers, 3 photos',me:'My name',meS:'So friends can write to you',box:'Mailbox',boxS:'All opened letters',abc:'My alphabet',abcS:'Your own handwriting',inv:'Invite friends',lang:'Language',snd:'Sound',on:'on',off:'off',rest:'Restore purchases',close:'Close'},
+ fr:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus est actif',plusS:'Tous les messagers et papiers, 3 photos',me:'Mon nom',meS:'Pour que tes amis puissent t’écrire',box:'Boîte aux lettres',boxS:'Toutes les lettres ouvertes',abc:'Mon alphabet',abcS:'Ta propre écriture',inv:'Inviter des amis',lang:'Langue',snd:'Son',on:'activé',off:'désactivé',rest:'Restaurer les achats',close:'Fermer'},
+ it:{t:'Menu',plus:'Waxwing Plus',plusOn:'Plus è attivo',plusS:'Tutti i messaggeri e le carte, 3 foto',me:'Il mio nome',meS:'Così gli amici possono scriverti',box:'Cassetta della posta',boxS:'Tutte le lettere aperte',abc:'Il mio alfabeto',abcS:'La tua scrittura',inv:'Invita amici',lang:'Lingua',snd:'Suono',on:'attivo',off:'spento',rest:'Ripristina acquisti',close:'Chiudi'},
+ es:{t:'Menú',plus:'Waxwing Plus',plusOn:'Plus está activo',plusS:'Todos los mensajeros y papeles, 3 fotos',me:'Mi nombre',meS:'Para que tus amigos te escriban',box:'Buzón',boxS:'Todas las cartas abiertas',abc:'Mi alfabeto',abcS:'Tu propia letra',inv:'Invitar amigos',lang:'Idioma',snd:'Sonido',on:'activado',off:'desactivado',rest:'Restaurar compras',close:'Cerrar'}};
 const MN=()=>MNT[lang]||MNT.en;
 {const st=document.createElement('style');st.textContent=`
 #menu .mi{display:flex;align-items:center;gap:14px;width:100%;padding:13px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;font-size:16px}
@@ -1353,6 +1346,69 @@ $('bMnC').onclick=()=>{S.tap();$('menu').classList.remove('on')};
   if(dy>110||(fast&&dy>40)){s.style.transform='translateY(100%)';setTimeout(()=>{closeSh(id);s.style.transition='';s.style.transform=''},230)}
   else{s.style.transform='';setTimeout(()=>{s.style.transition=''},260)}};
  document.addEventListener('touchend',end);document.addEventListener('touchcancel',end)}
+
+// ---- App: echtes Teilen-Menü (WhatsApp, SMS, Mail …) statt nur Link kopieren ----
+// Die Android-App kennt navigator.share nicht. Darum nehmen wir das Teilen-Plugin der App.
+{const SP=IS_APP&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share;
+ if(SP)navigator.share=async d=>{try{await SP.share({title:d.title||'Waxwing',text:d.text||'',url:d.url||undefined,dialogTitle:d.title||'Waxwing'})}catch(e){/* abgebrochen: nichts tun */}}}
+
+// ---- Plus: Briefkasten mit allen Briefen + als PDF speichern ----
+const BXT={
+ de:{lockT:'Nur mit Waxwing Plus erhältlich',lockX:'Mit Plus sammelt dein Briefkasten alle Briefe, die du bekommen hast, und du kannst sie als schönes PDF-Buch speichern.',lockN:'Du hast schon {n} Briefe bekommen.',see:'✦ Plus ansehen',pdf:'Als PDF speichern',making:'PDF wird erstellt … {n}/{m}',done:'PDF ist fertig',fail:'PDF konnte nicht erstellt werden',cover:'Meine Briefe',from:'Von {n}',none:'Noch keine Briefe'},
+ en:{lockT:'Only available with Waxwing Plus',lockX:'With Plus your mailbox keeps every letter you have received, and you can save them as a beautiful PDF book.',lockN:'You have already received {n} letters.',see:'✦ See Plus',pdf:'Save as PDF',making:'Creating PDF … {n}/{m}',done:'PDF is ready',fail:'The PDF could not be created',cover:'My letters',from:'From {n}',none:'No letters yet'},
+ fr:{lockT:'Disponible uniquement avec Waxwing Plus',lockX:'Avec Plus, ta boîte aux lettres garde toutes les lettres que tu as reçues, et tu peux les enregistrer en joli livre PDF.',lockN:'Tu as déjà reçu {n} lettres.',see:'✦ Voir Plus',pdf:'Enregistrer en PDF',making:'Création du PDF … {n}/{m}',done:'Le PDF est prêt',fail:'Impossible de créer le PDF',cover:'Mes lettres',from:'De {n}',none:'Pas encore de lettres'},
+ it:{lockT:'Disponibile solo con Waxwing Plus',lockX:'Con Plus la tua cassetta conserva tutte le lettere ricevute e puoi salvarle come un bel libro PDF.',lockN:'Hai già ricevuto {n} lettere.',see:'✦ Scopri Plus',pdf:'Salva come PDF',making:'Creo il PDF … {n}/{m}',done:'Il PDF è pronto',fail:'Impossibile creare il PDF',cover:'Le mie lettere',from:'Da {n}',none:'Ancora nessuna lettera'},
+ es:{lockT:'Solo disponible con Waxwing Plus',lockX:'Con Plus tu buzón guarda todas las cartas que has recibido y puedes guardarlas como un bonito libro PDF.',lockN:'Ya has recibido {n} cartas.',see:'✦ Ver Plus',pdf:'Guardar como PDF',making:'Creando PDF … {n}/{m}',done:'El PDF está listo',fail:'No se pudo crear el PDF',cover:'Mis cartas',from:'De {n}',none:'Todavía no hay cartas'}};
+const BX=()=>BXT[lang]||BXT.en;
+Object.assign(PLT.de,{f7:'Briefkasten mit allen Briefen, als PDF-Buch speicherbar'});Object.assign(PLT.en,{f7:'Mailbox with all your letters, savable as a PDF book'});Object.assign(PLT.fr,{f7:'Boîte aux lettres avec toutes tes lettres, en livre PDF'});Object.assign(PLT.it,{f7:'Cassetta con tutte le lettere, salvabile come libro PDF'});Object.assign(PLT.es,{f7:'Buzón con todas tus cartas, guardable como libro PDF'});
+function boxLetters(){const all=[];for(const k in DB)(DB[k].L||[]).forEach(l=>{if(l.dir==='in'&&l.op)all.push([k,l])});all.sort((a,b)=>(b[1].a||b[1].c)-(a[1].a||a[1].c));return all}
+{const st=document.createElement('style');st.textContent='.boxlock{grid-column:1/-1;text-align:center;padding:30px 18px;max-width:440px;margin:0 auto}.boxlock .st{font-size:38px;color:var(--gold2)}.boxlock h4{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;margin:8px 0;color:var(--gold2)}.boxlock p{color:var(--mut);line-height:1.5;margin:8px 0}#bBoxPdf{margin:0 0 12px;grid-column:1/-1}';document.head.appendChild(st)}
+{const _ob=openBox;openBox=function(){
+ if(!isPlus()){S.tap();const t=BX(),n=boxLetters().length;$('boxT').textContent=XX().box;$('boxN').textContent='';
+  $('boxG').innerHTML='<div class="boxlock"><div class="st">✦</div><h4>'+esc(t.lockT)+'</h4><p>'+esc(t.lockX)+'</p>'+(n?'<p><b>'+esc(fmt(t.lockN,{n}))+'</b></p>':'')+'<button class="pbtn" id="bBoxPlus">'+esc(t.see)+'</button></div>';
+  $('bBoxPlus').onclick=()=>{S.tap();$('box').classList.remove('on');openPlus()};$('box').classList.add('on');return}
+ _ob();const g=$('boxG');if(boxLetters().length){const b=document.createElement('button');b.className='sbtn';b.id='bBoxPdf';b.textContent='⤓ '+BX().pdf;b.onclick=()=>{S.tap();boxPdf()};g.insertBefore(b,g.firstChild)}}}
+$('bBox').onclick=()=>{if(WEB_ONLY_READ){openApp();return}openBox()};
+
+// PDF: jede Seite wird als Bild gezeichnet und in ein kleines PDF gepackt (keine fremde Bibliothek nötig)
+const PG_W=1240,PG_H=1754,PT_W=419.53,PT_H=595.28;
+function pdfBuild(jpegs){const enc=new TextEncoder(),parts=[],offs=[];let pos=0;const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);pos+=b.length};
+ const N=jpegs.length,obj=(i,f)=>{offs[i]=pos;put(i+' 0 obj\n');f();put('\nendobj\n')};put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+ obj(1,()=>put('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,()=>put('<< /Type /Pages /Count '+N+' /Kids ['+jpegs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>'));
+ jpegs.forEach((j,i)=>{const p=3+i*3,c=p+1,im=p+2,cs='q '+PT_W+' 0 0 '+PT_H+' 0 0 cm /Im0 Do Q';
+  obj(p,()=>put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PT_W+' '+PT_H+'] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+c+' 0 R >>'));
+  obj(c,()=>put('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'));
+  obj(im,()=>{put('<< /Type /XObject /Subtype /Image /Width '+PG_W+' /Height '+PG_H+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.length+' >>\nstream\n');put(j);put('\nendstream')})});
+ const total=3+N*3,xref=pos;let x='xref\n0 '+total+'\n0000000000 65535 f \n';for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+ put(x+'trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
+const b64ToU8=d=>{const s=atob(d.split(',')[1]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+const loadImg=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+function pgNew(bg){const c=document.createElement('canvas');c.width=PG_W;c.height=PG_H;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,PG_W,PG_H);x.strokeStyle='rgba(120,90,40,.25)';x.lineWidth=3;x.strokeRect(46,46,PG_W-92,PG_H-92);return[c,x]}
+function wrapLines(x,txt,w){const out=[];String(txt||'').split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const t=line?line+' '+wd:wd;if(x.measureText(t).width>w&&line){out.push(line);line=wd}else line=t});out.push(line)});return out}
+async function letterPages(k,l){const p=l.p&&PBG[l.p]?l.p:'classic',bg=PBG[p],fg=PINK[p],pages=[];let [c,x]=pgNew(bg);const M=120,W=PG_W-2*M;let y=170;
+ const fin=()=>{x.fillStyle=fg;x.globalAlpha=.45;x.font='italic 600 26px "Cormorant Garamond", Georgia, serif';x.textAlign='center';x.fillText('Waxwing',PG_W/2,PG_H-80);x.globalAlpha=1;x.textAlign='left';pages.push(c)};
+ const room=h=>{if(y+h>PG_H-150){fin();[c,x]=pgNew(bg);y=150}};
+ const dt=new Date(l.a||l.c).toLocaleDateString(lang,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ x.fillStyle=fg;x.font='italic 600 64px "Cormorant Garamond", Georgia, serif';x.fillText(fmt(BX().from,{n:dn(k)}),M,y);y+=56;x.globalAlpha=.6;x.font='32px "Cormorant Garamond", Georgia, serif';x.fillText(dt,M,y);x.globalAlpha=1;y+=80;
+ if(l.x){const F='40px "Cormorant Garamond", Georgia, serif';x.font=F;for(const ln of wrapLines(x,l.x,W)){room(56);x.font=F;x.fillStyle=fg;x.fillText(ln,M,y);y+=56}y+=30}
+ if(l.ink){try{const st=inkDec(l.ink),ar=inkAR(l.ink)||1;let w=W,h=w*ar;const maxH=PG_H-300;if(h>maxH){w=w*maxH/h;h=maxH}room(h);const ic=document.createElement('canvas');ic.width=Math.round(w);ic.height=Math.round(h);
+  inkDraw(ic.getContext('2d'),st,ic.width,null,ic.width*inkLW(l.ink)*1.1,fg);x.drawImage(ic,M,y);y+=h+30}catch(e){console.warn('pdf ink',e)}}
+ if(l.sig){try{const st=inkDec(l.sig),ic=document.createElement('canvas');ic.width=420;ic.height=Math.round(420*(inkAR(l.sig)||.35));inkDraw(ic.getContext('2d'),st,ic.width,null,ic.width*.012,fg);room(ic.height);x.drawImage(ic,PG_W-M-ic.width,y);y+=ic.height+20}catch(e){}}
+ const ph=(l.ph||[]).slice(0,3);if(ph.length){const gap=30,pw=(W-gap*(ph.length-1))/ph.length;let rowH=0;const imgs=[];for(const s of ph)imgs.push(await loadImg(s));
+  imgs.forEach(im=>{if(im)rowH=Math.max(rowH,pw*im.height/im.width)});rowH=Math.min(rowH,PG_H-320);room(rowH+40);
+  imgs.forEach((im,i)=>{if(!im)return;let w=pw,h=pw*im.height/im.width;if(h>rowH){w=w*rowH/h;h=rowH}const px=M+i*(pw+gap)+(pw-w)/2;x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=18;x.fillRect(px-12,y-12,w+24,h+48);x.shadowBlur=0;x.drawImage(im,px,y,w,h)});y+=rowH+60}
+ fin();return pages}
+async function boxPdf(){const all=boxLetters(),t=BX();if(!all.length){toast(t.none);return}
+ try{const cnv=[];{const [c,x]=pgNew('#f6ecd8');x.textAlign='center';x.fillStyle='#1e2747';x.font='italic 600 120px "Cormorant Garamond", Georgia, serif';x.fillText(t.cover,PG_W/2,PG_H*.42);
+   x.font='40px "Cormorant Garamond", Georgia, serif';x.globalAlpha=.7;x.fillText(me||'',PG_W/2,PG_H*.42+90);x.fillText(fmt(XX().boxN,{n:all.length}),PG_W/2,PG_H*.42+150);x.globalAlpha=1;x.font='italic 600 34px "Cormorant Garamond", Georgia, serif';x.fillStyle='#c1121f';x.fillText('Waxwing',PG_W/2,PG_H-120);cnv.push(c)}
+  let i=0;for(const [k,l] of all.slice().reverse()){i++;toast(fmt(t.making,{n:i,m:all.length}));const L2=Object.assign({},l);if((L2.cid&&L2.pn)||L2.k)await mediaFetch(L2);(await letterPages(k,L2)).forEach(c=>cnv.push(c))}
+  const jp=cnv.map(c=>b64ToU8(c.toDataURL('image/jpeg',.82))),blob=pdfBuild(jp),d=new Date(),z=n=>String(n).padStart(2,'0'),name='Waxwing-Briefe-'+d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.pdf';
+  const FS=IS_APP&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Filesystem,SH2=IS_APP&&window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share;
+  if(FS&&SH2){const b64=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.readAsDataURL(blob)});
+   const w=await FS.writeFile({path:name,data:b64,directory:'CACHE'});toast(t.done);try{await SH2.share({title:t.cover,files:[w.uri],dialogTitle:t.pdf})}catch(e){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast(t.done)}
+  window.__lastPdf=blob}catch(e){console.warn('pdf',e);toast(t.fail)}}
 
 // ---------- Start ----------
 const clock=new THREE.Clock();let tt=0;
